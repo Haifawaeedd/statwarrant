@@ -273,3 +273,28 @@ def test_result_set_needs_outcomes():
         sw.ResultSet([sw.declare().analyze(estimate=1, se=1)])
     with pytest.raises(ValueError, match="same label"):
         sw.ResultSet([make("x", 1), make("x", 2)])
+
+
+# ------------------------------------------------------------------ robustness against long inputs
+def test_long_digit_runs_are_fast():
+    import time
+    t0 = time.perf_counter()
+    OS.check("1" * 4000, record=False)
+    assert time.perf_counter() - t0 < 5
+
+
+def test_number_pattern_reads_the_same_strings():
+    import re
+    from statwarrant.claims import _NUM
+    old = re.compile(r"-?\d*\.?\d+(?:e[+-]?\d+)?")
+    new = re.compile(_NUM)
+    for s in ["1", "12", "1.5", ".5", "-0.25", "3e-4", "1.", "10.25e+3", "-.5", "007"]:
+        assert old.fullmatch(s) is not None or new.fullmatch(s) is None
+        assert (old.fullmatch(s) is None) == (new.fullmatch(s) is None), s
+
+
+def test_very_long_text_is_refused_with_a_reason():
+    with pytest.raises(ValueError, match="split it into sentences"):
+        OS.check("word " * 2000, record=False)
+    with pytest.raises(TypeError):
+        OS.check(None, record=False)

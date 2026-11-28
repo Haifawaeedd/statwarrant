@@ -497,7 +497,8 @@ _WORD_PATTERNS = [
 
 _COMPILED = [(name, re.compile(p)) for name, p in _WORD_PATTERNS]
 
-_NUM = r"-?\d*\.?\d+(?:e[+-]?\d+)?"
+# Unambiguous form of -?\d*\.?\d+ (same strings): the old form backtracked on long digit runs (0.7.0).
+_NUM = r"-?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?"
 # Exact aliases only: no conversion, dimensional algebra, or inference from free text.
 # In particular, one-letter abbreviations such as "m" are too ambiguous here.
 _SIMPLE_UNIT_GROUPS = {
@@ -2500,8 +2501,18 @@ _ACTION = {
 }
 
 
+MAX_SENTENCE_CHARS = 5000
+
+
 def check_sentence(sentence: str, ctx: Context) -> CheckResult:
     """Look for possible problems in one English sentence. Never approves the sentence."""
+    if not isinstance(sentence, str):
+        raise TypeError("the sentence must be a string")
+    if len(sentence) > MAX_SENTENCE_CHARS:
+        # The checker is written for sentences and short conclusions; very long inputs would
+        # take a long time (some patterns are quadratic in the length). Split them first.
+        raise ValueError(f"text of {len(sentence)} characters is too long to check as one sentence "
+                         f"(limit {MAX_SENTENCE_CHARS}); split it into sentences first")
     hits, residual, covered, idx, original = _scan(sentence, ctx)
     known = _known(ctx)
     favour = _favour(original, ctx)

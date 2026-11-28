@@ -33,6 +33,9 @@ a group.
   MedLitSpin rules: conflicts on 14 of 30 spun (19 before) and 1 of 30 neutral (2 before)
   conclusions; the 8 conflicts on primary-result claims remain. These changes were written after
   seeing these data, so the new figures are development data.
+* **Robustness.** Long digit runs no longer make the checker backtrack (about 20 s for 800 digits
+  before); `check()` refuses text over 5,000 characters with a reason; the MCP server takes at most
+  200 sentences or assertions per call. See "Security and robustness" in KNOWN_ISSUES.md.
 * `docs/STATISTICAL_SPEC.md`: what each test does, the defaults and why, and what statwarrant
   does not do. Tests: `tests/test_070.py`.
 

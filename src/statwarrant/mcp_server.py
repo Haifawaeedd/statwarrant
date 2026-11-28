@@ -127,6 +127,8 @@ def build_server():
         not_established, contradicted or to_verify, with a reason. A verdict concerns the statistical
         proposition only, never the wording of the sentence."""
         res = result_of(result)
+        if len(assertions) > MAX_ITEMS:
+            raise ValueError(f"at most {MAX_ITEMS} assertions per call")
         verdicts = [res.verify(a.model_dump()).to_dict() for a in assertions]
         return {"verdicts": verdicts,
                 "note": "Verdicts concern the statistical propositions only. They do not approve a sentence."}
@@ -135,11 +137,16 @@ def build_server():
     def check_sentences(result: ResultInput, sentences: List[str]) -> Dict[str, Any]:
         """statwarrant's own pattern-based checker on exact wording (English). Lists conflicts, parts to
         verify and words not checked. Warnings only: no warning is not a clearance."""
+        if len(sentences) > MAX_ITEMS:
+            raise ValueError(f"at most {MAX_ITEMS} sentences per call")
         res = result_of(result)
         return {"checks": [res.check(s, record=False).to_dict() for s in sentences],
                 "note": "Warnings only. No warning is not a clearance; unchecked words are listed."}
 
     return server
+
+
+MAX_ITEMS = 200  # per call; each sentence is also limited in length by the checker
 
 
 def main(argv: Optional[List[str]] = None) -> None:
