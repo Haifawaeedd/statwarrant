@@ -1,9 +1,35 @@
-# Known issues in statwarrant 0.6.2 (experimental alpha)
+# Known issues in statwarrant 0.7.0 (experimental alpha)
 
 These are known, unresolved issues. The examples are targeted checks, not estimates
 of how often errors occur. Use statwarrant as an aid, not an automated validator;
 independently check calculations and the full text of research claims.
 
+
+## New in 0.7.0, with limitations
+
+Regression tests: `tests/test_070.py`.
+
+* **Which group is non-inferior** is read from the words of the declared contrast ("aspirin
+  minus low-molecular-weight heparin"). Pronouns, abbreviations and drug classes are not
+  matched; such claims go to review unless non-inferiority holds (or fails) for both groups.
+  Negated and hedged non-inferiority claims always go to review.
+* **The margin is on the scale of the analysis.** For `ratio=True`, pass the log of the ratio
+  margin; the report states the ratio it was read as.
+* **Other outcomes** are recognised from a fixed English vocabulary weighted towards clinical
+  trials (survival, response, recurrence, toxicity, quality of life, mortality, and
+  abbreviations such as OS and PFS), and only when the declared outcome is itself in that
+  vocabulary. Outcomes outside it ("radiation dermatitis", "Ki67") are not recognised, so a
+  claim about such a secondary outcome is still judged against the declared result.
+* **Subgroups** are recognised from cue words ("subgroup", "only in", "particularly in",
+  "-positive", "high-risk", "elderly", "patients who"). "In women" or "in patients with X"
+  alone are not treated as subgroups, because they often describe the whole trial population.
+* **`ResultSet` links by words.** "Survival" alone names both overall and progression-free
+  survival, so such a clause is left unlinked. Clauses are split at full stops, semicolons and
+  "but"/"whereas"/"while"/"although"/"however"; a split can separate a claim from its subject.
+* **Effect on the MedLitSpin benchmark.** Conflicts on spun abstracts fell from 19 to 14 and on
+  neutral rewrites from 2 to 1; all 8 conflicts on claims about the primary result remain. The
+  five that went to review were all claims about secondary outcomes or subgroups. These rules
+  were written after seeing that benchmark, so this is development data.
 
 ## Language-model reader (0.6.0 and later)
 
@@ -13,9 +39,9 @@ independently check calculations and the full text of research claims.
 * **Hedged claims depend on the route.** In the rule checker a hedge does not protect a direction or
   significance word: "may improve survival" is a conflict when the interval includes zero. In
   `verify()` and `review()`, an assertion with polarity "hedged" is never cleared and is sent to review.
-* **Sign of a difference stated "in favour of" a group.** A correct sentence that reports a positive
-  difference "in favour of" the treatment, when the declared contrast gives a negative estimate, can
-  be marked as a conflict (number and range).
+* **Sign of a difference stated "in favour of" a group (fixed in 0.7.0).** Numbers written for the
+  favoured group are now read with the sign the wording implies, when the group can be matched to
+  the declared contrast; otherwise they go to review.
 * **Bare difference claims.** "The groups differed" or "the population means differ", without
   "significantly", is not judged; it is neither flagged nor confirmed (found in an outside
   benchmark, 0.6.1).
@@ -72,8 +98,8 @@ Regression tests are in `tests/test_significance_both_orders_051.py`. Limitation
   test is named only in another sentence, is still treated as the zero test; check such
   p-values by hand.
 * A benefit reported as a positive number for a lower-is-better outcome ("1.9 mmHg in
-  favour of the drug", when the estimate is -1.9) is compared as a signed value and gives a
-  conflict. Report the signed difference, or check such numbers by hand.
+  favour of the drug", when the estimate is -1.9) was compared as a signed value and gave a
+  conflict. Fixed in 0.7.0 when the group matches the declared contrast.
 * In the reader experiment the rule checker caught 46% of misleading constructed sentences
   as conflicts in 0.5.1 and 92% in 0.5.2 (measured on the same templated sentences used
   while writing the rules, so very optimistic). Reversed direction is caught only when the
