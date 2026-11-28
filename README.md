@@ -15,11 +15,16 @@ importance, and it can flag common misreadings in a sentence you are about to wr
 > and the sentence linter's accuracy has not been measured. Use it as an aid to careful
 > reporting, not as a validator, and check its output. Reports of wrong results are very welcome.
 
-> **0.6.2 — public trial.** Please try it on your own results and tell us where it is
+> **0.7.0 — public trial.** Please try it on your own results and tell us where it is
 > wrong. The sentence checker is pattern-based and partial: a **conflict** is an apparent
 > contradiction that can itself be mistaken; **not verified** lists some parts it could
 > not check. No warning is never an approval. Always check group order, outcome, contrast and the complete
 > sentence yourself. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+
+> **New in 0.7.0.** A non-inferiority test against a declared margin (`ni_margin=`),
+> claims about other outcomes and subgroups sent to review instead of being judged against the
+> declared result, `ResultSet` for several declared results, and "in favour of" read correctly.
+> See [CHANGELOG.md](CHANGELOG.md) and [docs/STATISTICAL_SPEC.md](docs/STATISTICAL_SPEC.md).
 
 > **New in 0.6.0.** Structured claims (`res.verify`), an optional language-model reader
 > (`res.review`), an MCP server for Claude, ChatGPT and other assistants, the test for
@@ -127,9 +132,9 @@ result. **Not verified** lists parts it recognised but could not check, for you 
 pip install statwarrant
 ```
 
-Pin the version you used (for example `pip install statwarrant==0.6.2`), so your analysis
+Pin the version you used (for example `pip install statwarrant==0.7.0`), so your analysis
 can be reproduced. Requires Python 3.9+, NumPy 1.22+ and SciPy 1.11+. To install a tagged
-commit from GitHub instead: `pip install "git+https://github.com/Haifawaeedd/statwarrant@v0.6.2"`.
+commit from GitHub instead: `pip install "git+https://github.com/Haifawaeedd/statwarrant@v0.7.0"`.
 If an earlier development snapshot is installed, add `--force-reinstall` so it is not
 reused silently.
 
@@ -349,6 +354,43 @@ from 45% to 58%. Its decisions are read from a (1 - 2a) interval, which the repo
 The choice is part of the plan fingerprint (when not the default), so declare it before
 analysis. See VALIDATION.md for the size check by simulation.
 
+### Non-inferiority (0.7.0)
+
+```python
+plan = sw.declare(better="lower", outcome="death at 90 days",
+                  contrast="aspirin minus low-molecular-weight heparin",
+                  ni_margin=0.75, ni_margin_source="trial's pre-specified non-inferiority margin",
+                  alpha=0.038)                     # the trial's 96.2% interval
+res = plan.analyze(ci=(-0.27, 0.38), ci_level=0.962)
+res.check("Aspirin was noninferior to heparin (P<0.001 for noninferiority).")   # consistent
+res.verify(Assertion("noninferior"))                                            # supported
+```
+
+With contrast "A minus B" and margin m, A is non-inferior to B when the end of the (1 - alpha)
+interval on A's worse side lies inside the margin (one-sided test at alpha / 2, the CONSORT
+convention); B to A is tested too. The margin is on the scale of the analysis (for
+`ratio=True`, the log of the ratio margin) and needs a source. The rule checker reads which
+group a sentence calls non-inferior from the group names in the contrast; when it cannot,
+the claim goes to review. A non-inferiority p-value that differs from the recomputed one is
+sent to review, because the trial's own analysis may differ; it is a conflict only when it
+implies non-inferiority that the interval does not show.
+
+### Several outcomes and subgroups (0.7.0)
+
+A claim about another outcome ("significantly increased the R0 resection rate", when the
+declared outcome is overall survival) or a subgroup ("in HER-2-positive patients") is no longer
+judged against the declared result: it is sent to review. To judge it, declare its own result:
+
+```python
+rs = sw.ResultSet({"OS": os_result, "PFS": pfs_result, "OS, HER-2-positive": her2_result})
+for c in rs.check(conclusion_text):
+    print(c.result, c.link, c.check.level)    # link: "named", "primary" or "ambiguous"
+```
+
+Each clause is checked against the result whose declared outcome (and subgroup) it names; a
+clause that names none is checked against the first result, and one that names several
+equally is sent to review. Linking uses words, not meaning; see KNOWN_ISSUES.md.
+
 ### Structured claims
 
 ```python
@@ -360,7 +402,7 @@ res.verify(Assertion(kind="at_least", value=3, direction="positive")) # not_esta
 ```
 
 Kinds: `nonzero`, `no_effect`, `equivalent`, `important`, `at_least`, `at_most`, `about`,
-`causal`, `generalization`. Directions refer to the declared contrast ("positive": its first
+`causal`, `generalization`, `noninferior` (0.7.0; with `ni_margin` declared). Directions refer to the declared contrast ("positive": its first
 term is larger). A verdict concerns the statistical proposition only, never the wording of a
 sentence. Denials and hedges (`polarity="denied"` or `"hedged"`) are never cleared.
 
@@ -418,7 +460,9 @@ Tools: `analyze_result`, `verify_assertions`, `check_sentences`, all read-only.
   researchers; until it is, treat it as an experimental aid. The test corpus in
   `tests/test_sentences.py` was annotated by the maintainers and guards against
   regressions only. Sentences it handles wrongly are the most useful feedback you can give.
-* It handles one effect at a time; multiple comparisons are not adjusted.
+* It judges each claim against one declared effect (`ResultSet` links clauses to several);
+  multiple comparisons are not adjusted. For an interim-adjusted interval, declare the
+  matching alpha (for example 0.038 for a 96.2% interval).
 * `res.check()` stores each sentence in the report by default. Remove them before sharing a
   report with confidential text, or use `res.check(sentence, record=False)`. To remove all
   previously stored checks from future reports, use `res.checked.clear()`; this does not

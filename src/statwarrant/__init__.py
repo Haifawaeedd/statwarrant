@@ -17,6 +17,8 @@ from .adapters import AdapterMismatch
 from .assertions import Assertion, Verdict
 from .claims import CheckResult, Claim, Claims, Part
 from .design import DesignPoint, DesignTable, design_point
+from .multi import LinkedCheck, ResultSet
+from .noninferiority import NonInferiority
 from .plan import Plan, Result, declare
 
 
@@ -36,6 +38,9 @@ __all__ = [
     "DesignPoint",
     "DesignTable",
     "design_point",
+    "ResultSet",
+    "LinkedCheck",
+    "NonInferiority",
     "evaluate",
     "__version__",
 ]

@@ -122,6 +122,8 @@ otherwise null. If the number is in other units (percent, standard deviations), 
 polarity: "asserted" for a plain claim; "denied" when the sentence says it is false or not shown ("not \
 significant", "no evidence that"); "hedged" for "may", "might", "suggests", "a trend towards".
 "There is no difference" is kind no_effect, polarity asserted (not nonzero denied).
+"X was non-inferior to Y" is kind noninferior, direction "positive" if X is the first term of the declared \
+contrast and "negative" if X is the second; a p-value "for non-inferiority" is not a nonzero claim.
 quote: the exact words of the sentence the item was read from.
 List only claims the sentence makes. Do not repeat a claim.
 

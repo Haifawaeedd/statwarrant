@@ -74,6 +74,10 @@ def build_server():
         alpha: float = 0.05
         interval_policy: Literal["single", "standard"] = "single"
         met_method: Literal["split", "relevance"] = "split"
+        ni_margin: Optional[float] = Field(None, description="Non-inferiority margin m > 0 on the scale of the "
+                                           "analysis (log scale for ratios); tests whether either group is "
+                                           "non-inferior to the other.")
+        ni_margin_source: Optional[str] = Field(None, description="Required with ni_margin: where it comes from.")
 
     class AssertionInput(BaseModel):
         """One claim a sentence makes about the effect, read by you."""
@@ -91,7 +95,7 @@ def build_server():
         plan = sw.declare(sesoi=r.sesoi, sesoi_source=r.sesoi_source, alpha=r.alpha,
                           interval_policy=r.interval_policy, units=r.units, scope=r.scope, better=r.better,
                           outcome=r.outcome, contrast=r.contrast, design=r.design, subgroup=r.subgroup,
-                          met_method=r.met_method)
+                          met_method=r.met_method, ni_margin=r.ni_margin, ni_margin_source=r.ni_margin_source)
         kw = {"estimand": r.estimand, "ratio": r.ratio}
         if r.ci_lower is not None or r.ci_upper is not None:
             if r.ci_lower is None or r.ci_upper is None:
@@ -110,9 +114,12 @@ def build_server():
         minimal-effect tests, every threshold at once, and a Markdown report. Read-only."""
         res = result_of(result)
         d = res.to_dict()
-        return {"allowed": d["claims"]["allowed"], "blocked": d["claims"]["blocked"], "notes": d["claims"]["notes"],
+        out = {"allowed": d["claims"]["allowed"], "blocked": d["claims"]["blocked"], "notes": d["claims"]["notes"],
                 "evidence": d["evidence"], "thresholds": d["thresholds"], "not_verified": d["not_verified"],
                 "report_markdown": res.to_markdown()}
+        if "noninferiority" in d:
+            out["noninferiority"] = d["noninferiority"]
+        return out
 
     @server.tool(title="Verify structured claims", annotations=ro, structured_output=True)
     def verify_assertions(result: ResultInput, assertions: List[AssertionInput]) -> Dict[str, Any]:
@@ -120,6 +127,8 @@ def build_server():
         not_established, contradicted or to_verify, with a reason. A verdict concerns the statistical
         proposition only, never the wording of the sentence."""
         res = result_of(result)
+        if len(assertions) > MAX_ITEMS:
+            raise ValueError(f"at most {MAX_ITEMS} assertions per call")
         verdicts = [res.verify(a.model_dump()).to_dict() for a in assertions]
         return {"verdicts": verdicts,
                 "note": "Verdicts concern the statistical propositions only. They do not approve a sentence."}
@@ -128,11 +137,16 @@ def build_server():
     def check_sentences(result: ResultInput, sentences: List[str]) -> Dict[str, Any]:
         """statwarrant's own pattern-based checker on exact wording (English). Lists conflicts, parts to
         verify and words not checked. Warnings only: no warning is not a clearance."""
+        if len(sentences) > MAX_ITEMS:
+            raise ValueError(f"at most {MAX_ITEMS} sentences per call")
         res = result_of(result)
         return {"checks": [res.check(s, record=False).to_dict() for s in sentences],
                 "note": "Warnings only. No warning is not a clearance; unchecked words are listed."}
 
     return server
+
+
+MAX_ITEMS = 200  # per call; each sentence is also limited in length by the checker
 
 
 def main(argv: Optional[List[str]] = None) -> None:

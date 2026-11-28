@@ -34,6 +34,9 @@ KINDS = {
     "about": "the effect is about (approximately) a stated size",
     "causal": "the treatment or factor caused the effect",
     "generalization": "the effect holds beyond the population, data or conditions studied, or for every individual",
+    "noninferior": ("one group is non-inferior (not worse by more than the margin) to the other; direction 'positive' "
+                    "(or none) means the first group of the contrast is non-inferior to the second, 'negative' the "
+                    "second to the first"),
 }
 
 DIRECTIONS = ("positive", "negative")
@@ -207,6 +210,21 @@ def _judge(a: Assertion, ctx: Context):
             return TO_VERIFY, (f"{fmt(v)} lies inside the {z}; the point estimate is {fmt(ev.estimate)}. A single "
                                f"value is a description, not a finding: report the interval with it.")
         return CONTRADICTED, f"{fmt(v)} lies outside the {z}."
+
+    if a.kind == "noninferior":
+        ni = getattr(ctx, "ni", None)
+        if ni is None:
+            return TO_VERIFY, ("No non-inferiority margin was declared, so non-inferiority cannot be judged; declare "
+                               "ni_margin= with its source. The test of difference from zero answers another question.")
+        from .noninferiority import FIRST, SECOND, contrast_arms
+        arm = SECOND if s < 0 else FIRST
+        names = contrast_arms(ctx.contrast) or ("the first group of the contrast", "the second group of the contrast")
+        text = ni.describe(arm, names)
+        if ni.established(arm):
+            return SUPPORTED, text
+        if ni.inferior(arm):
+            return CONTRADICTED, text
+        return NOT_ESTABLISHED, text
 
     if a.kind == "causal":
         if not ev.differs_from_zero:
