@@ -1,5 +1,12 @@
 # Known issues in statwarrant 0.7.0 (experimental alpha)
 
+The sentence checker can bind a narrow set of complete comparisons that name
+the declared outcome and both groups (including some significant higher/lower
+and longer/shorter templates). It does not infer aliases, missing endpoints,
+unmatched scopes, adjusted models, or multi-clause comparison order. Exact
+equality wording is separate from practical equivalence; other paraphrases
+can still be missed. Review or no warning is not approval.
+
 These are known, unresolved issues. The examples are targeted checks, not estimates
 of how often errors occur. Use statwarrant as an aid, not an automated validator;
 independently check calculations and the full text of research claims.
@@ -244,9 +251,12 @@ wording, so this mainly measures noise on real text.
   your life") are not recognised.
 * **p-values from rounded intervals.** Recomputed from the printed interval, 3 of 7
   published two-sided p-values differ at their printed precision (for example 0.727
-  against 0.69). statwarrant does not compare a sentence's p-value with tolerance for
-  this rounding. Do not assume rounding is the cause; check the original analysis,
-  model, confidence level and precision.
+  against 0.69). With a CI input, when an exact written zero-test p-value differs
+  from the Wald reconstruction but does not establish the opposite decision at the
+  declared alpha, the checker sends it to review rather than declaring a numeric
+  conflict. Inequalities and explicitly different test types keep their existing
+  checks. Do not assume rounding is the cause; check the original analysis, model,
+  confidence level and precision.
 
 ## Third user trial (new data, sentences frozen before checking)
 

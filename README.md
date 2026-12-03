@@ -384,7 +384,7 @@ judged against the declared result: it is sent to review. To judge it, declare i
 ```python
 rs = sw.ResultSet({"OS": os_result, "PFS": pfs_result, "OS, HER-2-positive": her2_result})
 for c in rs.check(conclusion_text):
-    print(c.result, c.link, c.check.level)    # link: "named", "primary" or "ambiguous"
+    print(c.result, c.link, c.check.level)    # link: "named", "primary", "ambiguous" or "unmatched"
 ```
 
 Each clause is checked against the result whose declared outcome (and subgroup) it names; a

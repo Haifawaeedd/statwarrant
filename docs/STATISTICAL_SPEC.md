@@ -91,9 +91,17 @@ Carlin, 2014). They describe the design, never correct the estimate.
 Written claims are judged with the tests above, by three routes: a rule-based sentence checker
 (English patterns), structured assertions (`res.verify`), and an optional language-model reader
 that only extracts assertions. A verdict concerns the statistical proposition, never the wording.
+For fully matched templates the text checker binds the stated direction to the
+declared order of the two groups before adjudication. An explicit claim of exact
+equality is reported separately from equivalence within the declared bounds.
 Ambiguous wording goes to review ("to verify"), never to "consistent". Since 0.7.0, claims in a
 clause about another outcome or a subgroup are sent to review rather than judged against the
 declared result; `ResultSet` links clauses to several declared results.
+It matches recognized endpoints and subgroup names jointly before testing a claim.
+If no declared result fits the explicit scope, `unmatched` means review without a
+statistical judgment; a tie is `ambiguous`. This remains a wording heuristic, not
+a general solution for detecting all endpoints or subgroup paraphrases. Statistics
+inside parentheses or square brackets are kept with their clause.
 
 ## 7. What statwarrant does not do
 
