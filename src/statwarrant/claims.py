@@ -255,6 +255,7 @@ class Context:
     design: Optional[str] = None
     subgroup: Optional[str] = None
     ni: Optional[object] = None  # NonInferiority, when a margin was declared (0.7.0)
+    p_reconstructed_from_ci: bool = False
 
     def u(self, x: float) -> str:
         return f"{fmt(x)} {self.units}" if self.units else fmt(x)
@@ -2056,6 +2057,21 @@ def _judge_number(h: _Hit, ctx: Context, sign: Optional[int], known) -> Tuple[st
                 if other is not None and oq is not None and oq != 0 and holds(oq):
                     return CHECK, (f"Does not match the zero test (p = {fmt_p(q, 4)}) but matches the {oname} named "
                                    f"elsewhere in the sentence (p = {fmt_p(oq, 4)}); name the test next to the p-value.")
+        if (ctx.p_reconstructed_from_ci and named in (None, "zero") and 0 < x <= 1
+                and op not in ("<", "<=", ">", ">=")):
+            # A published interval need not invert the same test that reported p.
+            # Keep definite decision disagreements under the declared model; a
+            # number rounded to alpha does not assert either decision by itself.
+            half_unit = 0.5 * 10.0 ** written.as_tuple().exponent
+            opposite = (x - half_unit >= ev.alpha if ev.differs_from_zero
+                        else x + half_unit < ev.alpha)
+            info = f"The Wald reconstruction from the supplied interval gives p = {fmt_p(q, 4)}"
+            if opposite:
+                return CONFLICT, (f"{info}, on the opposite side of alpha = {fmt_p(ev.alpha, 4)} "
+                                  f"from the written p = {s}. Check that the interval and p-value "
+                                  "come from the same test.")
+            return CHECK, (f"{info}, not the written p = {s}. Check the original test, "
+                           "model and precision; the interval alone does not verify exact agreement.")
         return CONFLICT, f"The {name} gives p = {fmt_p(q, 4)}, which is not {'' if op in ('=', 'of', 'was', 'is', ':') else op + ' '}{s}."
 
     if h.category == "percentage":

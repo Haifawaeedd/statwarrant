@@ -251,9 +251,12 @@ wording, so this mainly measures noise on real text.
   your life") are not recognised.
 * **p-values from rounded intervals.** Recomputed from the printed interval, 3 of 7
   published two-sided p-values differ at their printed precision (for example 0.727
-  against 0.69). statwarrant does not compare a sentence's p-value with tolerance for
-  this rounding. Do not assume rounding is the cause; check the original analysis,
-  model, confidence level and precision.
+  against 0.69). With a CI input, when an exact written zero-test p-value differs
+  from the Wald reconstruction but does not establish the opposite decision at the
+  declared alpha, the checker sends it to review rather than declaring a numeric
+  conflict. Inequalities and explicitly different test types keep their existing
+  checks. Do not assume rounding is the cause; check the original analysis, model,
+  confidence level and precision.
 
 ## Third user trial (new data, sentences frozen before checking)
 

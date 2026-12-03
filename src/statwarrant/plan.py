@@ -356,7 +356,7 @@ class Plan:
         comparison_origin_is_zero = null == 0.0 and not source.startswith("scipy:")
         ctx = Context(ev, self.units, self.scope, self.better, baseline, self.outcome,
                       self.contrast, comparison_origin_is_zero, design=self.design, subgroup=self.subgroup,
-                      ni=ni)
+                      ni=ni, p_reconstructed_from_ci=raw is not None and raw.get("ci") is not None)
         claims = build_claims(ctx)
         if null is not None and null != 0.0:
             claims.notes.insert(0, f"The effect is the difference from the test's null value {null:.12g} "
