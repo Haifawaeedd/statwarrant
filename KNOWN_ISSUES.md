@@ -1,5 +1,12 @@
 # Known issues in statwarrant 0.7.0 (experimental alpha)
 
+The sentence checker can bind a narrow set of complete comparisons that name
+the declared outcome and both groups (including some significant higher/lower
+and longer/shorter templates). It does not infer aliases, missing endpoints,
+unmatched scopes, adjusted models, or multi-clause comparison order. Exact
+equality wording is separate from practical equivalence; other paraphrases
+can still be missed. Review or no warning is not approval.
+
 These are known, unresolved issues. The examples are targeted checks, not estimates
 of how often errors occur. Use statwarrant as an aid, not an automated validator;
 independently check calculations and the full text of research claims.
