@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "statwarrant",
+  "version": "0.1.0",
+  "description": "Check statistical claims against a declared result and report the evidence behind each judgment.",
+  "author": {
+    "name": "Haifaa Owayed"
+  },
+  "repository": "https://github.com/Haifawaeedd/statwarrant",
+  "license": "MIT",
+  "keywords": ["statistics", "research", "equivalence", "claim verification"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "StatWarrant",
+        "shortDescription": "Check claims against a statistical result.",
+        "longDescription": "Analyze an effect estimate or confidence interval, check a sentence, and see the evidence and assumptions behind each judgment.",
+        "category": "Productivity",
+        "capabilities": ["Read"],
+        "websiteURL": "https://github.com/Haifawaeedd/statwarrant"
+      }
+    }
+  }
+}

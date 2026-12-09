@@ -1,0 +1,17 @@
+{
+  "name": "statwarrant-tools",
+  "plugins": [
+    {
+      "name": "statwarrant",
+      "source": {
+        "source": "local",
+        "path": "./plugins/statwarrant"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
