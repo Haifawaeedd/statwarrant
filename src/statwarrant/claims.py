@@ -899,8 +899,11 @@ def _scan(sentence: str, ctx: Context):
         phrase = _normalize(ctx.outcome)[0].strip()
         outcome_spans = [m.span() for m in re.finditer(re.escape(phrase), original)] if phrase else []
 
+    # A bare integer still goes through the generic number rule below. It has no
+    # context for these patterns, which look for a number next to words or punctuation.
+    has_number_context = not text.strip().isdecimal()
     # Numbers first, so "95% CI" is not read as a percentage change.
-    for name, pat in _NUMBER_PATTERNS:
+    for name, pat in _NUMBER_PATTERNS if has_number_context else ():
         for m in list(pat.finditer(text)):
             if name == "percentage" and _DESCRIPTIVE_SHARE.search(original[:m.start()]):
                 continue  # "421 patients (27.0%)": a group's share, not an effect; left unchecked
@@ -915,7 +918,7 @@ def _scan(sentence: str, ctx: Context):
                                   "named_elsewhere": elsewhere,
                                   "clause": _bounded(original, m.start(), m.end(), _SEGMENT)}))
             blank(m.start(), m.end())
-    if ctx.units:
+    if ctx.units and has_number_context:
         unit = re.escape(ctx.units.lower().strip().rstrip("s"))
         unit_pat = re.compile(r"(?:\b(" + _QUAL + r")\s+)?(" + _NUM + r")[\s-]*" + unit + r"s?\b(?=\s*(?:\w+\s+)?"
                               + _CHANGE_WORDS + r"\b)")
