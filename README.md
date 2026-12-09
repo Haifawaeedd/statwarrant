@@ -124,7 +124,7 @@ result. **Not verified** lists parts it recognised but could not check, for you 
 | Structured claims (0.6) | `res.verify(Assertion(...))` judges one claim written as fields (kind, direction, size) with the same tests: supported, not established, contradicted or to verify. |
 | Language-model reader (0.6, optional) | `res.review(sentence, llm=...)`: any model lists the sentence's claims; statwarrant judges them. The model never decides and is not shown the numbers. |
 | AI assistants (0.6) | An MCP server (`statwarrant-mcp`) for Claude, ChatGPT, Cursor and other assistants. |
-| Relevance test (0.6) | `met_method="relevance"`: the minimal-effect test of Hodges and Lehmann (1954), with type I error exactly alpha and more power for wide bounds. |
+| Relevance test (0.6) | `met_method="relevance"`: the minimal-effect test of Hodges and Lehmann (1954), with size exactly alpha when the standard error is known and more power for wide bounds. |
 
 ## Install
 
@@ -342,14 +342,16 @@ note saying so.
 
 ```python
 sw.declare(..., met_method="split")       # default: the 95% interval beyond a bound
-sw.declare(..., met_method="relevance")   # Hodges & Lehmann (1954): type I error exactly alpha
+sw.declare(..., met_method="relevance")   # Hodges & Lehmann (1954): size exactly alpha for known SE
 ```
 
 Under `"split"` the largest type I error of the minimal-effect test is close to alpha / 2
 once the bounds are wider than about one standard error (2.5% at alpha = 0.05). The test
 for relevant differences chooses its per-side level a from the width of the bounds, so that
-the largest type I error is exactly alpha: a is alpha / 2 for bounds near zero and tends to
-alpha for wide bounds. With the README example's numbers and an effect of 6, power rises
+the largest type I error is exactly alpha when the standard error is known. With an estimated
+standard error, size may fall below alpha in small samples (see VALIDATION.md). The per-side
+level a approaches alpha / 2 for bounds near zero and alpha for wide bounds. With the README
+example's numbers and an effect of 6, power rises
 from 45% to 58%. Its decisions are read from a (1 - 2a) interval, which the report shows.
 The choice is part of the plan fingerprint (when not the default), so declare it before
 analysis. See VALIDATION.md for the size check by simulation.
