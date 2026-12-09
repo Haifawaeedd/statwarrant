@@ -66,3 +66,15 @@ def test_stdio_entry_point_starts(tmp_path):
             return {t.name for t in (await client.list_tools()).tools}
 
     assert "verify_assertions" in anyio.run(go)
+
+
+def test_noninferiority_through_the_protocol_070():
+    clot = {"ci_lower": -0.27, "ci_upper": 0.38, "ci_level": 0.962, "alpha": 0.038, "better": "lower",
+            "outcome": "death at 90 days", "contrast": "aspirin minus heparin",
+            "ni_margin": 0.75, "ni_margin_source": "trial non-inferiority margin"}
+    _, _, data = _call("analyze_result", {"result": clot})
+    assert data["noninferiority"]["first_noninferior"] is True
+    _, _, data = _call("verify_assertions", {"result": clot, "assertions": [{"kind": "noninferior"}]})
+    assert data["verdicts"][0]["status"] == "supported"
+    _, _, data = _call("check_sentences", {"result": clot, "sentences": ["Aspirin was noninferior to heparin."]})
+    assert data["checks"][0]["consistent"][0]["rule"] == "noninferiority"

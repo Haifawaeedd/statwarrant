@@ -1,5 +1,53 @@
 # Changelog
 
+## 0.7.0
+
+Closes the gaps a statistician would notice first: trials with a non-inferiority margin, claims
+about outcomes or subgroups other than the declared result, and differences written "in favour of"
+a group.
+
+* **Non-inferiority test.** `declare(ni_margin=m, ni_margin_source="...")` tests whether the first
+  group of the contrast is non-inferior to the second within m, and the reverse, with one-sided
+  tests at alpha / 2 read from the (1 - alpha) interval (the CONSORT convention). The report, the
+  claim contract, `to_dict()["noninferiority"]` and the MCP server show both decisions. The rule
+  checker judges non-inferiority claims and their p-values ("P<0.001 for noninferiority") when the
+  margin is declared, reading which group is meant from the contrast's group names; without a
+  margin they still go to review. New assertion kind `noninferior`. The margin is part of the plan
+  fingerprint only when declared, so earlier fingerprints are unchanged. Intervals at other levels
+  (a 96.2% interval after interim analyses) were already supported with `alpha=0.038` and
+  `ci_level=0.962`; the README now shows it.
+* **Claims about other outcomes and subgroups go to review.** A claim in a clause that names an
+  outcome other than the declared one ("significantly increased the R0 resection rate", declared
+  outcome overall survival) or a subgroup ("in HER-2-positive patients") was judged against the
+  declared result. Its conflicts and consistent parts are now "to verify", with the reason. See
+  KNOWN_ISSUES.md for the vocabulary used.
+* **`ResultSet`.** Several declared results (outcomes or subgroups) checked together: each clause
+  is checked against the result it names, with the link reported (`named`, `primary`,
+  `ambiguous`).
+* **Named comparisons.** Supported “higher/lower” and “longer/shorter” statements use the
+  declared group order and outcome. Ambiguous comparisons go to review.
+* **Exact equality.** Claims of an exactly zero difference receive a separate diagnostic from
+  claims of practical equivalence within a margin.
+* **Outcome and subgroup matching.** `ResultSet` matches both identifiers together and keeps
+  parenthetical statistics attached to their clause.
+* **Reconstructed p-values.** A reported point p-value can go to review when it differs from the
+  confidence-interval reconstruction but leads to the same decision at the declared alpha.
+  Opposite decisions still produce a conflict under the stated reconstruction assumptions.
+* **"In favour of".** "1.9 mmHg in favour of the new drug (95% CI 0.6 to 3.2)", with estimate -1.9
+  for "new drug minus standard drug", is read with the sign the wording implies; favouring the
+  group the result does not favour is a direction conflict. Unmatched groups go to review.
+* **Effect on earlier evaluations.** Reader experiment (405 sentences): two changes, both the
+  correct "in favour of" sentences that used to be false conflicts (now no conflict). Outside
+  benchmark: unchanged (69 of 72, 0 of 24; 36 of 36 and 48 of 48 numerical agreements).
+  MedLitSpin rules: conflicts on 14 of 30 spun (19 before) and 1 of 30 neutral (2 before)
+  conclusions; the 8 conflicts on primary-result claims remain. These changes were written after
+  seeing these data, so the new figures are development data.
+* **Robustness.** Long digit runs no longer make the checker backtrack (about 20 s for 800 digits
+  before); `check()` refuses text over 5,000 characters with a reason; the MCP server takes at most
+  200 sentences or assertions per call. See "Security and robustness" in KNOWN_ISSUES.md.
+* `docs/STATISTICAL_SPEC.md`: what each test does, the defaults and why, and what statwarrant
+  does not do. Tests: `tests/test_070.py`.
+
 ## 0.6.2
 
 Two coherence fixes from an outside review of the 0.6 paper: one proposition now gets one decision.

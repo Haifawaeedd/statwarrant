@@ -27,6 +27,7 @@ from ._version import __version__
 from .claims import CheckResult, Claims, Context, _uncertain_log_base, build_claims, check_sentence, fmt, fmt_bound, fmt_bounds, fmt_ci, fmt_p
 from .assertions import Verdict, verify as verify_assertion
 from .design import DesignTable, design_table
+from .noninferiority import check_margin, contrast_arms, evaluate_noninferiority
 
 # An estimate given with an interval may differ from the interval's midpoint by
 # rounding; beyond this share of the half-width the interval is treated as
@@ -105,6 +106,8 @@ class Plan:
     design: Optional[str] = None
     subgroup: Optional[str] = None
     met_method: str = "split"
+    ni_margin: Optional[float] = None
+    ni_margin_source: Optional[str] = None
 
     # ------------------------------------------------------------------ #
     def analyze(
@@ -291,6 +294,10 @@ class Plan:
             provenance.append(f"ratio=True analyses the log of the ratio, so the estimate, interval and thresholds reported are log ratios; the "
                               f"declared units ({self.units!r}) do not say so. Declare units such as 'log "
                               f"{self.units}' to make reports read correctly.")
+        if ratio and self.ni_margin is not None:
+            provenance.append(f"ratio=True: the non-inferiority margin {self.ni_margin:.6g} is read on the log scale, "
+                              f"that is a ratio of {math.exp(self.ni_margin):.6g}. If you meant a ratio margin, "
+                              f"declare ni_margin=math.log(ratio margin).")
         if ratio:
             provenance.append(ratio_scale_note(res.evidence.estimate, res.evidence.zero_interval,
                                                res.evidence.zero_level))
@@ -334,6 +341,10 @@ class Plan:
             if not math.isfinite(baseline) or baseline == 0:
                 raise ValueError("baseline must be a finite, non-zero number (a relative change needs a non-zero reference)")
         ev = evaluate(est, s, d, self.alpha, self.interval_policy, self.sesoi, self.met_method)
+        ni = None
+        if self.ni_margin is not None:
+            ni = evaluate_noninferiority(ev.estimate, ev.se, ev.df, self.alpha, self.ni_margin,
+                                         self.ni_margin_source, self.better)
         if baseline is not None:
             relative = [x / baseline for x in (ev.estimate, *ev.zero_interval)]
             if not all(math.isfinite(x) for x in relative):
@@ -344,7 +355,8 @@ class Plan:
         # necessarily the sign of the original named group contrast.
         comparison_origin_is_zero = null == 0.0 and not source.startswith("scipy:")
         ctx = Context(ev, self.units, self.scope, self.better, baseline, self.outcome,
-                      self.contrast, comparison_origin_is_zero, design=self.design, subgroup=self.subgroup)
+                      self.contrast, comparison_origin_is_zero, design=self.design, subgroup=self.subgroup,
+                      ni=ni, p_reconstructed_from_ci=raw is not None and raw.get("ci") is not None)
         claims = build_claims(ctx)
         if null is not None and null != 0.0:
             claims.notes.insert(0, f"The effect is the difference from the test's null value {null:.12g} "
@@ -375,6 +387,10 @@ class Plan:
             # added in 0.6.0; hashed only when not the default, so earlier plans keep their fingerprints
             if self.met_method != "split":
                 out["met_method"] = self.met_method
+            # added in 0.7.0; hashed only when given, so earlier plans keep their fingerprints
+            if self.ni_margin is not None:
+                out["ni_margin"] = self.ni_margin
+                out["ni_margin_source"] = self.ni_margin_source
         return out
 
     def fingerprint_for(self, version: int) -> str:
@@ -493,6 +509,8 @@ def declare(
     design: Optional[str] = None,
     subgroup: Optional[str] = None,
     met_method: str = "split",
+    ni_margin: Optional[Number] = None,
+    ni_margin_source: Optional[str] = None,
 ) -> Plan:
     """Fix the rules of interpretation before looking at the result.
 
@@ -535,6 +553,14 @@ def declare(
         "relevance" is the test for relevant differences of Hodges and Lehmann (1954):
         its largest type I error is exactly alpha, which gives more power for wide bounds.
         Part of the plan fingerprint when not the default.
+    ni_margin : float, optional
+        Non-inferiority margin, a positive number on the scale of the analysis (for a
+        ratio analysed as logs, the log of the ratio margin). With contrast "A minus B",
+        statwarrant then tests whether A is non-inferior to B, and B to A, with one-sided
+        tests at alpha / 2 read from the (1 - alpha) interval (the CONSORT convention).
+        Use alpha=0.038 for a 96.2% interval, for example after interim analyses.
+    ni_margin_source : str
+        Required with ``ni_margin``: where the margin comes from (usually the trial protocol).
     """
     if interval_policy not in POLICIES:
         raise ValueError(f"interval_policy must be one of {POLICIES}")
@@ -552,6 +578,10 @@ def declare(
         raise ValueError("subgroup must be a non-empty description, or omitted")
     if met_method not in MET_METHODS:
         raise ValueError(f"met_method must be one of {MET_METHODS}")
+    if ni_margin is not None:
+        ni_margin, ni_margin_source = check_margin(ni_margin, ni_margin_source)
+    elif ni_margin_source is not None:
+        raise ValueError("ni_margin_source was given without ni_margin")
 
     bounds = None
     if sesoi is not None:
@@ -588,6 +618,8 @@ def declare(
         design=design,
         subgroup=None if subgroup is None else str(subgroup),
         met_method=met_method,
+        ni_margin=ni_margin,
+        ni_margin_source=ni_margin_source,
     )
 
 
@@ -695,6 +727,8 @@ class Result:
             "reviewed_sentences": [r.to_dict() for r in self.reviews],
             "not_verified": self.not_verified(),
         }
+        if self.context.ni is not None:
+            out["noninferiority"] = self.context.ni.to_dict()
         if self.context.baseline is not None:
             out["reporting"] = {
                 "baseline": self.context.baseline,
@@ -765,6 +799,8 @@ class Result:
                          f"because: {p.sesoi_source}")
         else:
             lines.append("- **Smallest effect size of interest:** none declared")
+        if p.ni_margin is not None:
+            lines.append(f"- **Non-inferiority margin:** {fmt(p.ni_margin)}, because: {p.ni_margin_source}")
         lines.append(f"- **Alpha:** {p.alpha}; **interval policy:** {p.interval_policy}"
                      + ("; **minimal-effect test:** relevance (Hodges & Lehmann, 1954)" if p.met_method == "relevance" else ""))
         lines.append(f"- **Plan fingerprint (v{p.FINGERPRINT_VERSION}):** `{p.fingerprint[:16]}`")
@@ -787,6 +823,14 @@ class Result:
             lines.append(f"| Exceeds SESOI (MET) | {level_text(ev.met_level)} {fmt_ci(mlo, mhi)} | "
                          f"{fmt_p(ev.p_minimal_effect)} ({kind}, vs {fmt(ev.met_threshold)}) | "
                          f"{'yes' if ev.exceeds_sesoi else 'not established'} |")
+        ni = self.context.ni
+        if ni is not None:
+            nlo, nhi = ni.interval
+            names = contrast_arms(p.contrast) or ("first group", "second group")
+            for arm, name, other in (("first", names[0], names[1]), ("second", names[1], names[0])):
+                lines.append(f"| {name} non-inferior to {other} (margin {fmt(ni.margin)}) | "
+                             f"{level_text(ni.level)} {fmt_ci(nlo, nhi)} | {fmt_p(ni.p(arm))} (one-sided, vs "
+                             f"{fmt(self.plan.alpha / 2)}) | {'yes' if ni.established(arm) else 'not established'} |")
         lines += ["", "### Every threshold at once", ""]
         lines.append("Computed from the same estimate and standard error, not new tests. Decisions use test-statistic "
                      "arithmetic, not rounded display endpoints. Choosing a threshold after seeing these numbers "
