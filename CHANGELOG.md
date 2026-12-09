@@ -24,6 +24,14 @@ a group.
 * **`ResultSet`.** Several declared results (outcomes or subgroups) checked together: each clause
   is checked against the result it names, with the link reported (`named`, `primary`,
   `ambiguous`).
+* **Named comparisons.** Supported “higher/lower” and “longer/shorter” statements use the
+  declared group order and outcome. Ambiguous comparisons go to review.
+* **Exact equality.** Claims of an exactly zero difference receive a separate diagnostic from
+  claims of practical equivalence within a margin.
+* **Outcome and subgroup matching.** `ResultSet` matches both identifiers together and keeps
+  parenthetical statistics attached to their clause.
+* **Reconstructed p-values.** A mismatch against a p-value reconstructed from a confidence
+  interval goes to review because rounding or differences in method can affect the comparison.
 * **"In favour of".** "1.9 mmHg in favour of the new drug (95% CI 0.6 to 3.2)", with estimate -1.9
   for "new drug minus standard drug", is read with the sign the wording implies; favouring the
   group the result does not favour is a direction conflict. Unmatched groups go to review.
