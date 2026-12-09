@@ -83,8 +83,8 @@ def test_comparative_negation_is_not_assigned_a_sign(iris, text):
 
 
 @pytest.mark.parametrize("text", [
-    "Virginica had significantly lower petal length than versicolor.",
-    "Virginica had significantly higher petal length than versicolor.",
+    "Virginica had significantly lower petal length than versicolor extra.",
+    "Virginica had significantly higher sepal length than versicolor.",
     "The difference was statistically significant and lower for virginica than for versicolor.",
     "The difference was not significant, and petal length was lower for virginica than for versicolor.",
 ])
@@ -210,7 +210,7 @@ def test_generated_scalar_claims_remain_consistent_with_a_declared_contrast(esti
 
 
 def test_recording_serialization_and_span_contracts(iris):
-    text = "Virginica had significantly lower petal length than versicolor."
+    text = "Virginica had significantly lower petal length than versicolor after adjustment."
     out = iris.check(text, record=False)
     assert not iris.checked
     assert out.to_dict()["status"] == "warnings"

@@ -7,9 +7,9 @@ claims about the others. :class:`ResultSet` holds one result per declared outcom
 splits a text into clauses, and checks each clause against the result it names.
 
 Linking is by the words of each result's declared outcome and subgroup. It is a heuristic,
-reported with every check: a clause that names no declared result is checked against the
-primary result (the first one), where claims about other outcomes are sent to review; a clause
-that names several results equally is left unlinked and sent to review.
+reported with every check. Explicit outcomes and population scopes are matched jointly.
+Ties and unrepresented scopes are sent to review without testing against another result.
+Ordinary text with no detected scope can still fall back to the primary whole-cohort result.
 """
 
 from __future__ import annotations
@@ -18,12 +18,22 @@ import re
 from dataclasses import dataclass
 from typing import Dict, List, Mapping, Optional, Sequence, Union
 
-from .claims import CHECK, CheckResult, Part, _outcome_words
+from .claims import (
+    CHECK, MAX_SENTENCE_CHARS, CheckResult, Part, _COMPILED, _normalize, _OUTCOME_MENTION, _outcome_words,
+    _SUBGROUP_SCOPE,
+)
 
 _GENERIC = set("""rate rates score scores time to of the a an at in on for with and or by from level levels
 mean change total median patients participants""".split())
-_SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z(])")
-_CLAUSE = re.compile(r";\s+|,?\s+\b(?:but|whereas|while|although|however)\b\s+")
+_BOUNDARY = re.compile(
+    r"[()\[\]]|(?<=[.!?])\s+(?=[A-Z(])|;\s*|(?<!\s),?\s+\b(?:but|whereas|while|although|however)\b\s+"
+)
+_SUBGROUP_MENTION = next(pattern for rule, pattern in _COMPILED if rule == "subgroup")
+
+
+def _subgroup_name(name: str) -> str:
+    # Preserve every meaningful token; a shared biomarker prefix is not a match.
+    return " ".join(re.findall(r"[a-z0-9]+", name))
 
 
 def _words(text: str) -> set:
@@ -44,7 +54,7 @@ class LinkedCheck:
 
     text: str
     result: Optional[str]        # the label of the result used, or None
-    link: str                    # "named", "primary" or "ambiguous"
+    link: str                    # "named", "primary", "ambiguous" or "unmatched"
     check: CheckResult
 
     def to_dict(self) -> dict:
@@ -80,45 +90,100 @@ class ResultSet:
             raise ValueError("declare outcome='...' for the results, so claims can be linked to them")
 
     def _link(self, clause: str):
-        words = _words(clause)
-        words |= _outcome_words(clause)
-        scores = []
+        original, _ = _normalize(clause)
+        words = _name_words(original)
+        literal = f" {_subgroup_name(original)} "
+        scopes = [m for m in _SUBGROUP_MENTION.finditer(original)
+                  if not re.search(r"(?<!sub)group\b", m.group())
+                  and _SUBGROUP_SCOPE.search(original[max(0, m.start() - 25):m.end() + 60])]
+        mentions = [_outcome_words(m.group()) for m in _OUTCOME_MENTION.finditer(original)]
+        # Score detected endpoints independently before applying the population constraint.
+        # A PFS subgroup cannot be satisfied by an overall-survival subgroup result.
+        endpoint = {i for i, res in enumerate(self.results) if res.plan.outcome}
+
+        def strongest(mention, *, partial):
+            scores = {}
+            for i, res in enumerate(self.results):
+                name = _name_words(res.plan.outcome)
+                if name and (partial or mention <= name or name <= mention):
+                    score = len(name & mention)
+                    if score:
+                        scores[i] = score
+            best = max(scores.values(), default=0)
+            return {i for i, score in scores.items() if score == best}
+
+        for mention in mentions:
+            endpoint &= strongest(mention, partial=False)
+        if mentions and not endpoint:
+            # Multiple endpoints or a detected endpoint outside the declarations.
+            return None, "unmatched"
+        if not mentions:
+            endpoint = strongest(words, partial=True)
+
+        subgroup_matches = {}
         for i, res in enumerate(self.results):
-            plan = res.plan
-            o = _name_words(plan.outcome)
-            s = _name_words(plan.subgroup)
-            hit_o = len(o & words)
-            hit_s = len(s & words)
-            if plan.subgroup and not hit_s:
-                continue  # a subgroup result is used only when its subgroup is named
-            if hit_o or hit_s:
-                scores.append((hit_s, hit_o, i))
-        if not scores:
-            return 0, "primary"
-        scores.sort(reverse=True)
-        if len(scores) > 1 and scores[0][:2] == scores[1][:2]:
+            if res.plan.subgroup:
+                name, _ = _normalize(res.plan.subgroup)
+                key = _subgroup_name(name)
+                if key and f" {key} " in literal:
+                    subgroup_matches[i] = key
+        if scopes or subgroup_matches:
+            keys = set(subgroup_matches.values())
+            if len(keys) > 1:
+                return None, "ambiguous"
+            key = next(iter(keys), "")
+            if not key or any(
+                f" {key} " not in f" {_subgroup_name(m.group())} " for m in scopes
+            ):
+                return None, "unmatched"
+            eligible = endpoint & subgroup_matches.keys()
+            if not eligible:
+                return None, "unmatched"
+        else:
+            eligible = {i for i in endpoint if not self.results[i].plan.subgroup}
+            if not eligible:
+                if endpoint or self.results[0].plan.subgroup:
+                    return None, "unmatched"
+                return 0, "primary"
+        if len(eligible) != 1:
             return None, "ambiguous"
-        return scores[0][2], "named"
+        return next(iter(eligible)), "named"
 
     def clauses(self, text: str) -> List[str]:
         out = []
-        for sentence in _SENTENCE.split(text.strip()):
-            out += [c.strip() for c in _CLAUSE.split(sentence) if c and c.strip()]
+        brackets: List[str] = []
+        start = 0
+        for m in _BOUNDARY.finditer(text):
+            separator = m.group()
+            if separator in ("(", "["):
+                brackets.append(separator)
+            elif separator in (")", "]"):
+                if brackets and brackets[-1] == {")": "(", "]": "["}[separator]:
+                    brackets.pop()
+            elif not brackets:
+                clause = text[start:m.start()].strip()
+                if clause:
+                    out.append(clause)
+                start = m.end()
+        if text[start:].strip():
+            out.append(text[start:].strip())
         return out
 
     def check(self, text: str) -> List[LinkedCheck]:
         """Check every clause of ``text`` against the result it names. Warnings only, never a clearance."""
         out = []
         for clause in self.clauses(text):
+            if len(clause) > MAX_SENTENCE_CHARS:
+                raise ValueError(f"Text is longer than {MAX_SENTENCE_CHARS:,} characters; split it into sentences.")
             i, link = self._link(clause)
             if i is None:
-                res = self.results[0].check(clause, record=False)
-                parts = tuple(p if p.status == CHECK else Part(
-                    p.rule, p.text, CHECK, "This clause names more than one declared result equally, so it was "
-                    "not judged against any one of them. Against the primary result: " + p.reason,
-                    "Split the claim by outcome, or check it by hand.", p.spans) for p in res.parts)
-                res = CheckResult(res.sentence, parts, res.unchecked)
-                out.append(LinkedCheck(clause, None, link, res))
+                reason = ("More than one declared result could apply."
+                          if link == "ambiguous" else
+                          "No declared result could be matched to the outcome and population together.")
+                part = Part("result-link", clause, CHECK, reason,
+                            "Specify the outcome and population, or verify against their result by hand.",
+                            ((0, len(clause)),))
+                out.append(LinkedCheck(clause, None, link, CheckResult(clause, (part,))))
                 continue
             out.append(LinkedCheck(clause, self.labels[i], link, self.results[i].check(clause, record=False)))
         return out

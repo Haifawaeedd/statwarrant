@@ -255,6 +255,7 @@ class Context:
     design: Optional[str] = None
     subgroup: Optional[str] = None
     ni: Optional[object] = None  # NonInferiority, when a margin was declared (0.7.0)
+    p_reconstructed_from_ci: bool = False
 
     def u(self, x: float) -> str:
         return f"{fmt(x)} {self.units}" if self.units else fmt(x)
@@ -427,6 +428,11 @@ _WORD_PATTERNS = [
                         r"significantly|not (?:statistically )?significant(?:ly)?|no (?:statistically )?significant|"
                         r"non-?significant(?:ly)?|insignificant|did not reach (?:statistical )?significance|"
                         r"failed to reach (?:statistical )?significance)\b"),
+    # An assertion of exact equality is not a claim of practical equivalence.
+    ("exact_equality", r"\b(?:exactly|precisely)\s+(?:the\s+same\s+(?:effects?|population\s+means?)|"
+                       r"(?:equal|identical)\s+effects?)\b|\bidentical\s+effects?\b|"
+                       r"\b(?:effects?|population\s+means?)\s+(?:are|were|is|was)\s+"
+                       r"(?:exactly|precisely)\s+(?:equal|identical|the\s+same)\b"),
     ("equivalence", r"\b(?:equivalently|equivalent|equivalence|comparable|on par|as (?:good|effective|accurate) as|"
                     r"practically (?:the same|identical|indistinguishable)|indistinguishable|interchangeable|"
                     r"no (?:meaningful|practical|practically important|important|relevant|practically relevant|"
@@ -1199,6 +1205,19 @@ def _judge_hit(h: _Hit, ctx: Context, sign: Optional[int]) -> Tuple[str, str]:
     if cat == "neither_equivalence":
         return CHECK, ("This coordinated negation does not necessarily assert equivalence or no effect. "
                        "Check both propositions and their bounds by hand; the clause has not been verified.")
+    if cat == "exact_equality":
+        clause = h.data.get("clause", "")
+        if (not ctx.comparison_origin_is_zero or _SIGNIFICANCE_HEDGE.search(clause) or
+                re.search(r"\b(?:may|might|could|possibly|perhaps|appear|appears|seems?|assum\w*)\b", clause)):
+            return CHECK, "Check whether exact equality is being asserted, and on which comparison scale."
+        if ev.differs_from_zero:
+            return CONFLICT, f"The data show an effect different from zero ({z}); exact equality is contradicted."
+        if ev.equivalent:
+            low, high = ev.sesoi
+            return CONFLICT, (f"Equivalence within {fmt_bounds(low, high)} is supported, but the effect "
+                              "is not established to be exactly zero. State the equivalence bounds instead.")
+        return CONFLICT, f"The interval's inclusion of zero ({z}) does not establish an effect of exactly zero."
+
     if cat == "no_effect":
         neg = _sign_of(h.phrase, ctx.better)
         if neg in (1, -1):
@@ -2038,6 +2057,21 @@ def _judge_number(h: _Hit, ctx: Context, sign: Optional[int], known) -> Tuple[st
                 if other is not None and oq is not None and oq != 0 and holds(oq):
                     return CHECK, (f"Does not match the zero test (p = {fmt_p(q, 4)}) but matches the {oname} named "
                                    f"elsewhere in the sentence (p = {fmt_p(oq, 4)}); name the test next to the p-value.")
+        if (ctx.p_reconstructed_from_ci and named in (None, "zero") and 0 < x <= 1
+                and op not in ("<", "<=", ">", ">=")):
+            # A published interval need not invert the same test that reported p.
+            # Keep definite decision disagreements under the declared model; a
+            # number rounded to alpha does not assert either decision by itself.
+            half_unit = 0.5 * 10.0 ** written.as_tuple().exponent
+            opposite = (x - half_unit >= ev.alpha if ev.differs_from_zero
+                        else x + half_unit < ev.alpha)
+            info = f"The Wald reconstruction from the supplied interval gives p = {fmt_p(q, 4)}"
+            if opposite:
+                return CONFLICT, (f"{info}, on the opposite side of alpha = {fmt_p(ev.alpha, 4)} "
+                                  f"from the written p = {s}. Check that the interval and p-value "
+                                  "come from the same test.")
+            return CHECK, (f"{info}, not the written p = {s}. Check the original test, "
+                           "model and precision; the interval alone does not verify exact agreement.")
         return CONFLICT, f"The {name} gives p = {fmt_p(q, 4)}, which is not {'' if op in ('=', 'of', 'was', 'is', ':') else op + ' '}{s}."
 
     if h.category == "percentage":
@@ -2330,6 +2364,12 @@ _LABEL_STOP = re.compile(r"\b(?:and|or|not|no|never|neither|nor|without|than|fro
                          r"were|are|minus|versus|vs|compared)\b")
 
 
+# Recognize longer/shorter only inside exact comparisons, not e.g. "a longer study".
+_BOUND_COMPARATIVE_SIGNS = {"higher": 1, "greater": 1, "longer": 1, "lower": -1, "shorter": -1}
+_BOUND_ADJECTIVE = r"(?P<word>higher|lower|greater|longer|shorter)"
+_BOUND_SIGNIFICANT = r"(?:(?:statistically\s+)?significantly\s+)?"
+
+
 def _exact_comparison(text: str, ctx: Context):
     """Return a contrast-oriented sign and matched spans for a few exact sentences.
 
@@ -2363,15 +2403,18 @@ def _exact_comparison(text: str, ctx: Context):
         # Direction refers to the first group in 'higher for A than for B',
         # but to the destination in 'increased from A to B'.
         patterns = [
-            (subject + r"\s+(?:is|are|was|were)\s+(?P<word>higher|lower)\s+for\s+" + a + r"\s+than\s+for\s+" + b,
-             first_index),
+            (subject + r"\s+(?:is|are|was|were)\s+" + _BOUND_SIGNIFICANT + _BOUND_ADJECTIVE +
+             r"\s+(?P<prep>for|with|in)\s+" + a + r"\s+than\s+(?P=prep)\s+" + b, first_index),
+            (a + r"\s+(?:had|has|have)\s+" + _BOUND_SIGNIFICANT + _BOUND_ADJECTIVE +
+             r"\s+" + literal(outcome) + r"\s+than\s+" + b, first_index),
             (subject + r"\s+(?P<word>increased|decreased|rose|fell)\s+from\s+" + a + r"\s+to\s+" + b,
              second_index),
         ]
         for pattern, oriented_index in patterns:
             match = re.fullmatch(r"\s*" + pattern + ending, text)
             if match:
-                token_sign = _sign_of(match.group("word"), ctx.better)
+                word = match.group("word")
+                token_sign = _BOUND_COMPARATIVE_SIGNS.get(word) or _sign_of(word, ctx.better)
                 sign = token_sign if oriented_index == 0 else -token_sign
                 return sign, match.span("word"), (match.span("first"), match.span("second"))
     return None
@@ -2528,12 +2571,26 @@ def check_sentence(sentence: str, ctx: Context) -> CheckResult:
             for k in range(m.start(), m.end()):
                 covered[k] = True
 
+    comparison = _exact_comparison(original, ctx)
+    if comparison:
+        start, end = comparison[1]
+        literal = original[start:end]
+        literal_sign = _BOUND_COMPARATIVE_SIGNS.get(literal)
+        if literal_sign is not None and not any(h.start < end and start < h.end for h in hits):
+            hits.append(_Hit("increase" if literal_sign > 0 else "decrease", literal, start, end,
+                             {"bound_literal_sign": literal_sign}))
+            residual = _blank(residual, start, end)
+            for k in range(start, end):
+                covered[k] = True
+
+    def carrier_sign(h):
+        return h.data.get("bound_literal_sign") or _sign_of(h.phrase, ctx.better)
+
     direction_hits = [h for h in hits if (h.category in _DIRECTION_WORDS and not _names_outcome(h, ctx)) or
                       (h.category == "small" and _sign_of(h.phrase, ctx.better) is not None)]
     embedded = [h for h in hits if h.category in ("no_effect", "not_established", "not_ruled_out", "compatible",
                                                    "cannot_judge", "nonsignificance", "evidence_absent", "marginal")
                 and _sign_of(h.phrase, ctx.better) is not None]
-    comparison = _exact_comparison(original, ctx)
     if comparison and (len(direction_hits) != 1 or
                        (direction_hits[0].start, direction_hits[0].end) != comparison[1] or embedded):
         comparison = None
@@ -2759,7 +2816,7 @@ def check_sentence(sentence: str, ctx: Context) -> CheckResult:
         if h.category in _DIRECTION_WORDS and _names_outcome(h, ctx):
             continue
         if h.category in _DIRECTION_WORDS or h.category == "small":
-            sg = _sign_of(h.phrase, ctx.better)
+            sg = carrier_sign(h)
             if sg is not None:
                 carriers.append(h)
                 signs.update({sg} if sg != 0 else {1, -1})
@@ -2820,12 +2877,12 @@ def check_sentence(sentence: str, ctx: Context) -> CheckResult:
     carriers = [h for h in carriers if segment(h.start) not in negated_segments]
     affirmative = set()
     for h in carriers:
-        sg = _sign_of(h.phrase, ctx.better)
+        sg = carrier_sign(h)
         affirmative.update({sg} if sg != 0 else {1, -1})
     sign = None if not affirmative else (affirmative.pop() if len(affirmative) == 1 else 0)
     if comparison and carriers:
         sign = comparison[0]
-    if carriers and (unbound or not folded or sign == 0):
+    if carriers and (comparison or unbound or not folded or sign == 0):
         ev = ctx.evidence
         z = ctx.ci_text()
         plain = all(_affirmed(original, x, hits) for x in carriers)
