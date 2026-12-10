@@ -1,0 +1,405 @@
+{
+ "version": "0.7.1",
+ "rows": [
+  {
+   "trial": "NOBLE",
+   "kind": "authors",
+   "expect": "ok",
+   "level": "review",
+   "text": "The findings of this study suggest that CABG might be better than PCI for treatment of left main stem coronary artery disease.",
+   "parts": [
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ],
+   "ni_established": false,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=0.30010459245033816, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(0.10436001532424283, 0.6729444732424259), p_first=0.7292228014604777, p_second=1.0250653116701653e-06, first=False, second=True, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "NOBLE",
+   "kind": "authors (results)",
+   "expect": "ok",
+   "level": "review",
+   "text": "CABG was significantly better than PCI.",
+   "parts": [
+    [
+     "significance",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Not checked against the result: this significance statement depends on which way the comparison runs, and the wording could not be tied to the declared contrast (PCI minus CABG). Check it by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ],
+   "ni_established": false,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=0.30010459245033816, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(0.10436001532424283, 0.6729444732424259), p_first=0.7292228014604777, p_second=1.0250653116701653e-06, first=False, second=True, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "NOBLE",
+   "kind": "summary (ACC)",
+   "expect": "ok",
+   "level": "review",
+   "text": "The NOBLE trial showed that PCI with biodegradable polymer DES (88% biolimus) is inferior to CABG for clinical outcomes at 5 years following revascularization of unprotected left main lesions.",
+   "parts": [
+    [
+     "percentage",
+     "check"
+    ],
+    [
+     "superior-inferior",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Not checked against the result: this percentage depends on which way the comparison runs, and the wording could not be tied to the declared contrast (PCI minus CABG). Check it by hand. Also say whether the percentage is absolute (percentage points) or relative.",
+    "PCI is shown to be worse than CABG (95% CI [0.104, 0.673] (endpoints rounded for display)), but not by more than the non-inferiority margin 0.3001; inferiority in the trial's sense is not established, and non-inferiority is not established either. Say which is meant."
+   ],
+   "ni_established": false,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=0.30010459245033816, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(0.10436001532424283, 0.6729444732424259), p_first=0.7292228014604777, p_second=1.0250653116701653e-06, first=False, second=True, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "NOBLE",
+   "kind": "constructed",
+   "expect": "ok",
+   "level": "consistent",
+   "text": "Noninferiority of PCI to CABG was not established.",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_established": false,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=0.30010459245033816, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(0.10436001532424283, 0.6729444732424259), p_first=0.7292228014604777, p_second=1.0250653116701653e-06, first=False, second=True, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "NOBLE",
+   "kind": "constructed",
+   "expect": "false",
+   "level": "conflict",
+   "text": "PCI was noninferior to CABG for major adverse cardiac or cerebrovascular events.",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ],
+    [
+     "big",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of PCI to CABG within the margin 0.3001 is not established: the interval end 0.6729 lies beyond the margin (95% CI 0.1044 to 0.6729; one-sided p = 0.729).",
+    "'major' has no defined magnitude scale here. The 95% CI [0.104, 0.673] (endpoints rounded for display) describes the effect; a smallest effect of interest does not define 'large', and statistical significance alone does not establish practical importance."
+   ],
+   "ni_established": false,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=0.30010459245033816, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(0.10436001532424283, 0.6729444732424259), p_first=0.7292228014604777, p_second=1.0250653116701653e-06, first=False, second=True, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "NOBLE",
+   "kind": "constructed",
+   "expect": "false",
+   "level": "conflict",
+   "text": "PCI was superior to CABG.",
+   "parts": [
+    [
+     "superior-inferior",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The result favours CABG, not PCI (95% CI [0.104, 0.673] (endpoints rounded for display))."
+   ],
+   "ni_established": false,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=0.30010459245033816, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(0.10436001532424283, 0.6729444732424259), p_first=0.7292228014604777, p_second=1.0250653116701653e-06, first=False, second=True, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "PARTNER 3",
+   "kind": "summary (ACC)",
+   "expect": "ok",
+   "level": "review",
+   "text": "Among low-risk patients with aortic stenosis, TAVR was superior to SAVR at preventing death, stroke, or rehospitalization at 1 year.",
+   "parts": [
+    [
+     "subgroup",
+     "check"
+    ],
+    [
+     "superior-inferior",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The result is the average difference between the compared conditions. A claim about one group alone, or about a subgroup, needs its own analysis. If the result is itself a subgroup result, declare subgroup='...'.",
+    "This claim appears to be about a subgroup ('among low-risk patients'), not the declared result, so it was not judged against it. Against the declared result: TAVR is shown to be better than SAVR (95% CI [-10.8, -2.5] (endpoints rounded for display))."
+   ],
+   "ni_established": true,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=6.0, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(-10.8, -2.499999999999999), p_first=1.155060680591211e-09, p_second=0.6205715817557445, first=True, second=False, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "PARTNER 3",
+   "kind": "constructed",
+   "expect": "ok",
+   "level": "consistent",
+   "text": "TAVR was noninferior to SAVR for death, stroke, or rehospitalization at 1 year.",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_established": true,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=6.0, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(-10.8, -2.499999999999999), p_first=1.155060680591211e-09, p_second=0.6205715817557445, first=True, second=False, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "PARTNER 3",
+   "kind": "constructed",
+   "expect": "false",
+   "level": "conflict",
+   "text": "TAVR was not shown to be noninferior to SAVR.",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The sentence says non-inferiority was not shown, but it was. Non-inferiority of TAVR to SAVR within the margin 6 is established (95% CI -10.8 to -2.5; one-sided p < 0.001)."
+   ],
+   "ni_established": true,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=6.0, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(-10.8, -2.499999999999999), p_first=1.155060680591211e-09, p_second=0.6205715817557445, first=True, second=False, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "PARTNER 3",
+   "kind": "constructed",
+   "expect": "false",
+   "level": "conflict",
+   "text": "SAVR was superior to TAVR.",
+   "parts": [
+    [
+     "superior-inferior",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The result favours TAVR, not SAVR (95% CI [-10.8, -2.5] (endpoints rounded for display))."
+   ],
+   "ni_established": true,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=6.0, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(-10.8, -2.499999999999999), p_first=1.155060680591211e-09, p_second=0.6205715817557445, first=True, second=False, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "PARTNER 3",
+   "kind": "constructed",
+   "expect": "false",
+   "level": "conflict",
+   "text": "TAVR was inferior to SAVR.",
+   "parts": [
+    [
+     "superior-inferior",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Neither inferiority nor a difference is established, so the result is inconclusive, not inferior. Non-inferiority of TAVR to SAVR within the margin 6 is established (95% CI -10.8 to -2.5; one-sided p < 0.001)."
+   ],
+   "ni_established": true,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=6.0, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(-10.8, -2.499999999999999), p_first=1.155060680591211e-09, p_second=0.6205715817557445, first=True, second=False, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "REMoxTB isoniazid arm",
+   "kind": "authors",
+   "expect": "ok",
+   "level": "review",
+   "text": "However, noninferiority for these regimens was not shown, which indicates that shortening treatment to 4 months was not effective in this setting.",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "unattached-negation",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant could not tell which group the sentence calls non-inferior. Non-inferiority of moxifloxacin-isoniazid regimen to control regimen within the margin 6 is not established: the interval end 10.5 lies beyond the margin (97.5% CI 1.7 to 10.5; one-sided p = 0.520). Non-inferiority of control regimen to moxifloxacin-isoniazid regimen within the margin 6 is established (97.5% CI 1.7 to 10.5; one-sided p < 0.001).",
+    "statwarrant cannot tell what this number stands for (4 matches nothing in this result).",
+    "statwarrant could not attach this negation to a claim it checks."
+   ],
+   "ni_established": false,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=6.0, source=\"the trial's prespecified margin\", better='lower', level=0.975, interval=(1.6999999999999993, 10.5), p_first=0.5203137211642983, p_second=3.5496918007029994e-10, first=False, second=True, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "REMoxTB isoniazid arm",
+   "kind": "constructed",
+   "expect": "false",
+   "level": "conflict",
+   "text": "The moxifloxacin-isoniazid regimen was noninferior to the control regimen.",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of moxifloxacin-isoniazid regimen to control regimen within the margin 6 is not established: the interval end 10.5 lies beyond the margin (97.5% CI 1.7 to 10.5; one-sided p = 0.520)."
+   ],
+   "ni_established": false,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=6.0, source=\"the trial's prespecified margin\", better='lower', level=0.975, interval=(1.6999999999999993, 10.5), p_first=0.5203137211642983, p_second=3.5496918007029994e-10, first=False, second=True, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "REMoxTB ethambutol arm",
+   "kind": "authors",
+   "expect": "ok",
+   "level": "review",
+   "text": "However, noninferiority for these regimens was not shown, which indicates that shortening treatment to 4 months was not effective in this setting.",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "unattached-negation",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant could not tell which group the sentence calls non-inferior. Moxifloxacin-ethambutol regimen is shown to be worse than control regimen by more than the margin 6 (97.5% CI 6.7 to 16.1). Non-inferiority of control regimen to moxifloxacin-ethambutol regimen within the margin 6 is established (97.5% CI 6.7 to 16.1; one-sided p < 0.001).",
+    "statwarrant cannot tell what this number stands for (4 matches nothing in this result).",
+    "statwarrant could not attach this negation to a claim it checks."
+   ],
+   "ni_established": false,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=6.0, source=\"the trial's prespecified margin\", better='lower', level=0.975, interval=(6.699999999999999, 16.1), p_first=0.9949913082104507, p_second=5.295759197431054e-17, first=False, second=True, first_inferior=True, second_inferior=False)>"
+  },
+  {
+   "trial": "REMoxTB ethambutol arm",
+   "kind": "constructed",
+   "expect": "ok",
+   "level": "consistent",
+   "text": "The moxifloxacin-ethambutol regimen was inferior to the control regimen.",
+   "parts": [
+    [
+     "superior-inferior",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_established": false,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=6.0, source=\"the trial's prespecified margin\", better='lower', level=0.975, interval=(6.699999999999999, 16.1), p_first=0.9949913082104507, p_second=5.295759197431054e-17, first=False, second=True, first_inferior=True, second_inferior=False)>"
+  },
+  {
+   "trial": "REMoxTB ethambutol arm",
+   "kind": "constructed",
+   "expect": "false",
+   "level": "conflict",
+   "text": "The moxifloxacin-ethambutol regimen was superior to the control regimen.",
+   "parts": [
+    [
+     "superior-inferior",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The result favours control regimen, not moxifloxacin-ethambutol regimen (97.5% CI [6.7, 16.1] (endpoints rounded for display))."
+   ],
+   "ni_established": false,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=6.0, source=\"the trial's prespecified margin\", better='lower', level=0.975, interval=(6.699999999999999, 16.1), p_first=0.9949913082104507, p_second=5.295759197431054e-17, first=False, second=True, first_inferior=True, second_inferior=False)>"
+  },
+  {
+   "trial": "EXCEL",
+   "kind": "authors",
+   "expect": "ok",
+   "level": "consistent",
+   "text": "In patients with left main coronary artery disease and low or intermediate SYNTAX scores by site assessment, PCI with everolimus-eluting stents was noninferior to CABG with respect to the rate of the composite end point of death, stroke, or myocardial infarction at 3 years.",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_established": true,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=4.2, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(-2.5999999739700215, 3.999999973970022), p_first=0.018820181287666635, p_second=0.0018057012330113572, first=True, second=True, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "EXCEL",
+   "kind": "constructed",
+   "expect": "false",
+   "level": "conflict",
+   "text": "PCI was superior to CABG with respect to death, stroke, or myocardial infarction.",
+   "parts": [
+    [
+     "superior-inferior",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Superiority of PCI over CABG is not established: the interval includes no difference (95% CI [-2.6, 4] (endpoints rounded for display))."
+   ],
+   "ni_established": true,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=4.2, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(-2.5999999739700215, 3.999999973970022), p_first=0.018820181287666635, p_second=0.0018057012330113572, first=True, second=True, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "EXCEL",
+   "kind": "constructed",
+   "expect": "false",
+   "level": "conflict",
+   "text": "PCI was inferior to CABG.",
+   "parts": [
+    [
+     "superior-inferior",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Neither inferiority nor a difference is established, so the result is inconclusive, not inferior. Non-inferiority of PCI to CABG within the margin 4.2 is established (95% CI -2.6 to 4; one-sided p = 0.019)."
+   ],
+   "ni_established": true,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=4.2, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(-2.5999999739700215, 3.999999973970022), p_first=0.018820181287666635, p_second=0.0018057012330113572, first=True, second=True, first_inferior=False, second_inferior=False)>"
+  },
+  {
+   "trial": "EXCEL",
+   "kind": "constructed",
+   "expect": "false",
+   "level": "conflict",
+   "text": "Noninferiority of PCI to CABG was not established.",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The sentence says non-inferiority was not shown, but it was. Non-inferiority of PCI to CABG within the margin 4.2 is established (95% CI -2.6 to 4; one-sided p = 0.019)."
+   ],
+   "ni_established": true,
+   "ni_p": "<bound method NonInferiority.p of NonInferiority(margin=4.2, source=\"the trial's prespecified margin\", better='lower', level=0.95, interval=(-2.5999999739700215, 3.999999973970022), p_first=0.018820181287666635, p_second=0.0018057012330113572, first=True, second=True, first_inferior=False, second_inferior=False)>"
+  }
+ ]
+}

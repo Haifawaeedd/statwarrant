@@ -149,9 +149,13 @@ def test_wordings_not_used_in_development(est, text, conflict):
     assert (diet(est).check(text, record=False).level == "conflict") is conflict
 
 
-def test_matching_direction_with_comparison_is_only_sent_to_review():
+def test_matching_direction_with_comparison_is_judged_since_071():
+    # Up to 0.7.0 "A reduced X compared to B" was only sent to review; since 0.7.1 the exact
+    # form is tied to the declared contrast and judged.
     out = diet(-3.5).check("The diet reduced body weight compared to usual care.", record=False)
-    assert parts(out, "direction") == ["check"]
+    assert parts(out, "direction") == ["consistent"]
+    out = diet(-3.5).check("Usual care reduced body weight compared to the diet.", record=False)
+    assert parts(out, "direction") == ["conflict"]
 
 
 @pytest.mark.parametrize("text", ["The new teaching method lowered exam scores compared with the standard method.",

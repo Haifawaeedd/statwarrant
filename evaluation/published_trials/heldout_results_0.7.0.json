@@ -1,0 +1,291 @@
+{
+ "version": "0.7.0",
+ "rows": [
+  {
+   "trial": "TRACE-2",
+   "kind": "summary (ACC)",
+   "expect": "ok",
+   "level": "consistent",
+   "text": "Among patients with acute ischemic stroke, tenecteplase was noninferior to alteplase.",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": false,
+   "interval": [
+    -0.0175,
+    0.153
+   ]
+  },
+  {
+   "trial": "TRACE-2",
+   "kind": "constructed",
+   "expect": "conflict",
+   "level": "conflict",
+   "text": "Tenecteplase improved functional outcome compared with alteplase.",
+   "parts": [
+    [
+     "direction",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The direction of the effect is not established: 95% CI [-0.0175, 0.153] (endpoints rounded for display) includes zero. This holds whichever way the comparison runs."
+   ],
+   "ni_first": true,
+   "ni_second": false,
+   "interval": [
+    -0.0175,
+    0.153
+   ]
+  },
+  {
+   "trial": "ARISTOTLE",
+   "kind": "authors",
+   "expect": "ok",
+   "level": "review",
+   "text": "In patients with atrial fibrillation, apixaban was superior to warfarin in preventing stroke or systemic embolism, caused less bleeding, and resulted in lower mortality.",
+   "parts": [
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "causal",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ],
+   "ni_first": true,
+   "ni_second": false,
+   "interval": [
+    -0.4155,
+    -0.0513
+   ]
+  },
+  {
+   "trial": "ARISTOTLE",
+   "kind": "constructed",
+   "expect": "conflict",
+   "level": "conflict",
+   "text": "Warfarin was noninferior to apixaban.",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of warfarin to apixaban within the margin 0.3221 is not established: the interval end -0.4155 lies beyond the margin (95% CI -0.4155 to -0.05129; one-sided p = 0.170)."
+   ],
+   "ni_first": true,
+   "ni_second": false,
+   "interval": [
+    -0.4155,
+    -0.0513
+   ]
+  },
+  {
+   "trial": "CAP-IT dose",
+   "kind": "authors",
+   "expect": "ok",
+   "level": "review",
+   "text": "Among children with community-acquired pneumonia discharged from an emergency department, observational unit, or inpatient ward, further outpatient treatment with oral amoxicillin at a dose of 35 to 50 mg/kg per day was noninferior to a dose of 70 to 90 mg/kg per day.",
+   "parts": [
+    [
+     "range",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "range",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Not checked against the result: this interval depends on which way the comparison runs, and the wording could not be tied to the declared contrast (35 to 50 mg/kg per day minus 70 to 90 mg/kg per day). Check it by hand.",
+    "Not checked against the result: this interval depends on which way the comparison runs, and the wording could not be tied to the declared contrast (35 to 50 mg/kg per day minus 70 to 90 mg/kg per day). Check it by hand."
+   ],
+   "ni_first": true,
+   "ni_second": true,
+   "interval": [
+    -3.6,
+    4.0
+   ]
+  },
+  {
+   "trial": "CAP-IT dose",
+   "kind": "constructed",
+   "expect": "conflict",
+   "level": "review",
+   "text": "The lower dose was inferior to the higher dose.",
+   "parts": [
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ],
+   "ni_first": true,
+   "ni_second": true,
+   "interval": [
+    -3.6,
+    4.0
+   ]
+  },
+  {
+   "trial": "CAP-IT duration",
+   "kind": "authors",
+   "expect": "ok",
+   "level": "review",
+   "text": "3 days was noninferior to 7 days with regard to the need for later antibiotic re-treatment.",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (3 matches nothing in this result; 7 matches nothing in this result)."
+   ],
+   "ni_first": true,
+   "ni_second": true,
+   "interval": [
+    -3.7,
+    3.9
+   ]
+  },
+  {
+   "trial": "ATTEST-2",
+   "kind": "authors",
+   "expect": "ok",
+   "level": "review",
+   "text": "Tenecteplase was non-inferior to alteplase for mRS score distribution at 90 days, but was not superior.",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "no-effect",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ],
+   "ni_first": true,
+   "ni_second": true,
+   "interval": [
+    -0.1054,
+    0.239
+   ]
+  },
+  {
+   "trial": "ATTEST-2",
+   "kind": "constructed",
+   "expect": "conflict",
+   "level": "review",
+   "text": "Tenecteplase was superior to alteplase for mRS score distribution at 90 days.",
+   "parts": [
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ],
+   "ni_first": true,
+   "ni_second": true,
+   "interval": [
+    -0.1054,
+    0.239
+   ]
+  },
+  {
+   "trial": "ACOSOG Z6051 (citing articles)",
+   "kind": "published (Acuna 2018)",
+   "expect": "ok",
+   "level": "review",
+   "text": "Two recent randomized clinical trials failed to show that laparoscopy was noninferior to open surgery in a composite score of immediate oncologic outcomes.",
+   "parts": [
+    [
+     "unattached-negation",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant could not attach this negation to a claim it checks.",
+    "The claim is negated, so it was not judged; check that it agrees with the result. Non-inferiority of laparoscopic resection to open resection within the margin 6 is not established: the interval end -10.8 lies beyond the margin (90% CI -10.8 to 0.2; one-sided p = 0.417)."
+   ],
+   "ni_first": false,
+   "ni_second": true,
+   "interval": [
+    -10.8,
+    0.2
+   ]
+  },
+  {
+   "trial": "ACOSOG Z6051 (citing articles)",
+   "kind": "published (Acuna 2018)",
+   "expect": "ok",
+   "level": "conflict",
+   "text": "However, it is important to realize that failure to show non-inferiority cannot be used to imply inferiority.",
+   "parts": [
+    [
+     "importance",
+     "conflict"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "unattached-negation",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "No smallest effect size of interest was declared, so practical importance or size cannot be assessed.",
+    "statwarrant could not tell which group the sentence calls non-inferior. Non-inferiority of laparoscopic resection to open resection within the margin 6 is not established: the interval end -10.8 lies beyond the margin (90% CI -10.8 to 0.2; one-sided p = 0.417). Non-inferiority of open resection to laparoscopic resection within the margin 6 is established (90% CI -10.8 to 0.2; one-sided p < 0.001).",
+    "statwarrant could not attach this negation to a claim it checks."
+   ],
+   "ni_first": false,
+   "ni_second": true,
+   "interval": [
+    -10.8,
+    0.2
+   ]
+  }
+ ]
+}

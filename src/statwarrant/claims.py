@@ -34,7 +34,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Dict, List, Optional, Tuple
 
 from ._core import Evidence, level_text, sesoi_bound_direction
-from .noninferiority import FIRST, SECOND, arm_in, contrast_arms
+from .noninferiority import FIRST, SECOND, _same_word, arm_in, contrast_arms, label_owner_mismatch, label_text, numeric_label_at, numeric_labels, unit_mismatch
 
 CONSISTENT = "consistent"
 CHECK = "check"
@@ -385,12 +385,32 @@ _RATIO_OBJECT = re.compile(r"\b(?:odds|risks?|hazards?|rates?|likelihood|chances
 
 _WORD_PATTERNS = [
     ("_skip", r"\bfalse (?:positives?|negatives?)\b|\bscope:"),
+    # "it is important to note / realize ...": a figure of speech, not a claim of importance (0.7.1)
+    ("_skip", r"\b(?:it\s+is\s+|it's\s+)?(?:important|crucial|essential)\s+to\s+(?:note|realize|realise|remember|"
+              r"recognize|recognise|emphasize|emphasise|consider|understand|keep\s+in\s+mind|stress|acknowledge|"
+              r"point\s+out|bear\s+in\s+mind)\b"),
     # naming a procedure is not a claim about its outcome
     ("_skip", r"\b(?:equivalence|minim(?:al|um)[- ]effects?) (?:and|or) (?:equivalence|minim(?:al|um)[- ]effects?) "
               r"(?:tests?|testing|analys[ie]s)\b"),
     ("_skip", r"\b(?:equivalence|minimal[- ]effects?|non-?inferiority) (?:tests?|testing|analys[ie]s|procedures?|"
               r"bounds?|margins?|regions?)\b|\btost\b"),
+    # 0.7.1: a negated non-inferiority claim, read as one claim so the negation is not left over
+    ("noninferiority_negated",
+     r"\b(?:fail(?:ed|s)?|unable|did\s+not\s+manage)\s+to\s+(?:meet|show|demonstrate|establish|reach|prove|confirm)\s+"
+     r"(?:the\s+)?(?:(?:pre-?specified|predefined|pre-?defined)\s+)?(?:(?:criterion|criteria|threshold|margin|"
+     r"boundary)\s+(?:for|of)\s+)?non-?inferiority\b|"
+     r"\b(?:did|does|do)\s+not\s+(?:show|demonstrate|establish|meet|reach|prove|confirm)\s+(?:the\s+)?"
+     r"(?:(?:criterion|criteria|threshold|margin|boundary)\s+(?:for|of)\s+)?non-?inferiority\b|"
+     r"\b(?:was|were|is|are)\s+not\s+(?:shown|demonstrated|proven|found|established)\s+to\s+be\s+non-?inferior\b|"
+     r"\b(?:was|were|is|are)\s+not\s+non-?inferior\b|"
+     r"\b(?:fail(?:ed|s)?|unable)\s+to\s+(?:show|demonstrate|establish|prove|confirm)\s+that\s+[^.;]*?\bnon-?inferior\b|"
+     r"\bnon-?inferiority\b[^.;]*?\b(?:(?:was|were|is|are|has\s+been|have\s+been)\s+not|could\s+not\s+be|"
+     r"cannot\s+be)\s+(?:established|shown|demonstrated|met|proven|confirmed|achieved|reached)\b"),
     ("noninferiority", r"\b(?:non-?inferior(?:ity)?|not inferior|no (?:less|worse) (?:effective|than))\b"),
+    # 0.7.1: "A was superior to B", "A was inferior to B": a comparison of the two declared groups
+    ("relative_claim", r"\b(?:was|were|is|are|be|been|being|proved|proven|appeared|seemed)\s+(?:to\s+be\s+)?"
+                       r"(?:(?:statistically\s+)?significantly\s+|clearly\s+|clinically\s+)?(?:superior|inferior)\s+"
+                       r"(?:to|than)\b"),
     ("ratio", r"\b(?:doubl(?:e|ed|es|ing)|tripl(?:e|ed|es|ing)|quadrupl(?:e|ed|es|ing)|halv(?:e|ed|es|ing)|"
               r"(?:twice|thrice|(?:two|three|four|five|ten) times)(?=\s+(?:as|the|that|higher|larger|greater|more|"
               r"lower|smaller|less|fewer)\b)|(?:two|three|four|five|ten)[- ]?fold|(?:by|in) half|half (?:as|the))\b"),
@@ -470,7 +490,7 @@ _WORD_PATTERNS = [
                   r"guarantee[sd]?|guaranteeing)\b"),
     ("generalization", r"\b(?:in general|generally|always|universally|for everyone|for everybody|everyone|everybody|"
                        r"nobody|no one|none of the \w+|"
-                       r"for all\b|all (?:of )?(?:the )?"
+                       r"for all\b(?!-)|all (?:of )?(?:the )?"
                        # one describing word is allowed ("all medical questions"), but not a count ("all three groups")
                        r"(?:(?!(?:\d+|two|three|four|five|six|seven|eight|nine|ten|other|these|those|our|their|both)\b)"
                        r"[a-z][a-z-]*\s+)?(?:students|users|patients|people|participants|learners|"
@@ -907,6 +927,9 @@ def _scan(sentence: str, ctx: Context):
         for m in list(pat.finditer(text)):
             if name == "percentage" and _DESCRIPTIVE_SHARE.search(original[:m.start()]):
                 continue  # "421 patients (27.0%)": a group's share, not an effect; left unchecked
+            if name == "range" and _group_label_range(original, m.start(), m.end(), ctx):
+                blank(m.start(), m.end())  # "a dose of 35 to 50 mg/kg per day": a group's name (0.7.1)
+                continue
             if name != "_skip":
                 # context: the words before the match and inside it, up to its first number
                 first = min((m.start(i) for i in range(1, (m.lastindex or 0) + 1) if m.group(i) is not None),
@@ -972,6 +995,9 @@ def _scan(sentence: str, ctx: Context):
 
     for name, pat in _COMPILED:
         for m in list(pat.finditer(text)):
+            if name in _DIRECTION and _attribute_word(original, m.start(), m.end()):
+                blank(m.start(), m.end())  # "gram-negative", "lower-limb", "HER2 negative tumours": a label
+                continue
             clause = _bounded(original, m.start(), m.end(), _SEGMENT)
             if name == "ratio" and not _RATIO_OBJECT.search(clause):
                 continue  # "halved dropout": a ratio about something else; left unchecked
@@ -1158,10 +1184,61 @@ _TIME_POINT_AFTER = re.compile(r"(?:-\s*(day|week|month|year|hour)\b|\s+(day|wee
 _DESCRIPTIVE_SHARE = re.compile(r"\b\d[\d,]*\s+(?:[a-z-]+\s+){0,2}?" + _COUNT_NOUNS + r"\s*\(\s*$")
 
 
+_ATTRIBUTE_NOUNS = re.compile(r"\s+(?:patients?|participants?|cases?|bacteri(?:a|um|al|aemia|emia)|organisms?|rods?|cocci|"
+                              r"tumou?rs?|nodes?|margins?|cultures?|controls?|status|disease|subtypes?|cells?|"
+                              r"strains?|isolates?|infections?|samples?|swabs?|screens?|individuals?|women|men)\b")
+
+
+def _group_label_range(original: str, start: int, end: int, ctx: "Context") -> bool:
+    """A range that is the name of a declared group ("35 to 50 mg/kg per day"), not an interval."""
+    if not ctx.contrast:
+        return False
+    labels = numeric_labels(ctx.contrast)
+    span = original[start:end]
+    first = re.search(r"\d", span)
+    if not first:
+        return False
+    here = numeric_label_at(original, start + first.start())
+    return bool(here and here[2] and here[0] != here[1] and here in labels)
+
+
+def _attribute_word(original: str, start: int, end: int) -> bool:
+    """A direction word used as part of a name or label, not as a claim (0.7.1).
+
+    "gram-negative bacteremia", "HER2-negative tumours", "lower-limb fracture", "higher-dose
+    arm", "glucose-lowering drugs", "gram negative", "negative cultures".
+    """
+    if start >= 2 and original[start - 1] == "-" and original[start - 2].isalnum():
+        return True
+    if end + 1 < len(original) and original[end] == "-" and original[end + 1].isalpha():
+        return True
+    if re.search(r"\bgram\s+$", original[:start]):
+        return True
+    word = original[start:end]
+    if re.fullmatch(r"(?:positive|negative)(?:ly)?", word) and _ATTRIBUTE_NOUNS.match(original, end):
+        return True
+    return False
+
+
+_LABEL_UNIT = re.compile(r"[\s-]*(?:days?|weeks?|months?|years?|hours?|h|mg(?:/kg)?|g|doses?|cycles?|sessions?|fractions?)\b")
+
+
 def _descriptive_count(original: str, start: int, end: int, ctx: "Context") -> bool:
     """A count ("421 patients") or a time point ("at 28 days", "28-day mortality"), not an
     effect, unless its noun is the declared unit of the effect."""
     units = (ctx.units or "").lower()
+    num = original[start:end]
+    # "7 days was noninferior to 14 days", contrast "7-day treatment minus 14-day treatment":
+    # a group's name, not a result (0.7.1)
+    # The number counts as a label only with the same unit as in the contrast ("35 days" is not
+    # the group "35 mg/kg").
+    if ctx.contrast:
+        here = numeric_label_at(original, start)
+        if here and here[2] and here in numeric_labels(ctx.contrast):
+            return True
+    # "before day 7", "at week 12": a time point
+    if re.search(r"\b(?:day|week|month|year|cycle|visit|hour)\s*$", original[:start]):
+        return True
     m = _DESCRIPTIVE_COUNT.match(original, end)
     if m:
         return not (units and m.group(1).rstrip("s") in units)
@@ -1246,7 +1323,7 @@ def _judge_hit(h: _Hit, ctx: Context, sign: Optional[int]) -> Tuple[str, str]:
             "significance", "nonsignificance", "evidence_absent", "marginal"):
         return _judge_named_test(cat, named, ctx)
 
-    if cat == "noninferiority":
+    if cat in ("noninferiority", "noninferiority_negated"):
         return CHECK, ("statwarrant does not run a non-inferiority test, so this claim was not checked. Check it "
                        "against the trial's non-inferiority margin and the matching one-sided test or interval; "
                        f"the test of difference from zero ({z}, p = {fmt_p(ev.p_zero)}) answers a different "
@@ -1621,9 +1698,159 @@ def _judge_neither(h: _Hit, ctx: Context) -> Tuple[str, str]:
 
 _NI_CLAUSE_START = re.compile(r";|\.(?!\d)|\b(?:but|whereas|while|although|however)\b|,\s+(?:and|but)\b")
 _NI_NEGATION = re.compile(r"\b(?:not|no|never|neither|nor|failed|fail|fails|cannot|could not|did not|was not|were not|"
-                          r"lack(?:s|ed)?|without|unable|un(?:proven|established))\b")
+                          r"lack(?:s|ed)?|unable|un(?:proven|established))\b"
+                          # "without" negates only what follows it closely: "without establishing
+                          # noninferiority", not "Without moxifloxacin, rifapentine was noninferior".
+                          r"|\bwithout\s+(?:\w+\s+){0,2}$")
 _NI_HEDGE = re.compile(r"\b(?:may|might|could|appear(?:s|ed)?|seem(?:s|ed)?|suggest(?:s|ed|ing)?|likely|possibly|"
                        r"probably|potentially|trend)\b")
+_SCALE_WORD = re.compile(r"^\s*(relative\s+risks?|risk\s+ratios?|rate\s+ratios?|odds\s+ratios?|hazard\s+ratios?|"
+                         r"percentage\s+points?|percent\b|%|mg/l\b|events?\s+per)", re.IGNORECASE)
+
+
+def _scale_family(text: str) -> Optional[str]:
+    t = text.lower()
+    if re.search(r"ratio|relative\s+risk", t):
+        return "ratio"
+    if re.search(r"percent|%|point", t):
+        return "difference in percentage points"
+    if re.search(r"mg/l|events?\s+per", t):
+        return t.strip()
+    return None
+
+
+def _scale_clash(after: str, units: Optional[str]) -> Optional[str]:
+    """'0.05 relative risk' when the result is in percentage points (0.7.1)."""
+    m = _SCALE_WORD.match(after)
+    if not m or not units:
+        return None
+    said, declared = _scale_family(m.group(1)), _scale_family(units)
+    if said == "ratio" and declared != "ratio":
+        return m.group(1).strip()
+    if said and said not in ("ratio", "difference in percentage points"):
+        return m.group(1).strip()    # mg/L, events per ...: not a scale of a difference
+    return None
+
+
+# A population named in a comparison claim ("Among patients with cellulitis, ..."): bound only when
+# it matches the declared scope (0.7.1).
+_POPULATION = re.compile(r"\b(?:among|in|for|within)\s+(?:the\s+|those\s+)?(?:[a-z-]+\s+)?(?:patients|participants|people|"
+                         r"persons|subjects|children|adults|women|men|infants|individuals|cases)\s+"
+                         r"(?:with|at|who|aged|undergoing|receiving|treated|having|in)\b[^,;.]*", re.IGNORECASE)
+_POPULATION_STOP = {"patients", "participants", "people", "persons", "subjects", "individuals", "cases", "with",
+                    "who", "were", "had", "having", "receiving", "undergoing", "treated", "aged"}
+
+
+def _unbound_population(original: str, ctx: "Context"):
+    """Population phrases that cannot be tied to the declared scope: [(start, end, text, reason)]."""
+    out = []
+    for m in _POPULATION.finditer(original):
+        text = m.group(0).strip()
+        words = {_stem(w) for w in _content_words(text)} - {_stem(w) for w in _POPULATION_STOP}
+        if not words:
+            continue
+        if ctx.scope:
+            scope = {_stem(w) for w in _content_words(ctx.scope)}
+            if words & scope:
+                continue
+            why = f"it does not match the declared scope ({ctx.scope})"
+        else:
+            why = "no scope (population) was declared; declare scope='...' to check it"
+        out.append((m.start(), m.end(), text, why))
+    return out
+
+
+def _stem(w: str) -> str:
+    w = w.lower()
+    return re.sub(r"(?:ing|ed|es|e|s|d)$", "", w) if len(w) > 3 else w
+
+
+_OUTCOME_NAMED = re.compile(
+    r"\b(?:for|with\s+respect\s+to|in\s+terms\s+of|regarding|on|at\s+(?:preventing|reducing|lowering))\s+"
+    r"(?:the\s+)?(?:(?:rates?|risks?|incidence|occurrence)\s+of\s+)?(?P<o>[a-z0-9][a-z0-9\-/]*(?:\s+[a-z][a-z\-/]*){0,6})")
+_OUTCOME_NOT = re.compile(r"^(?:patients?|participants?|people|persons?|women|men|children|adults|infants|those|"
+                          r"subjects|individuals|everyone|all|each|both|either|this|these|that|use|treatment|"
+                          r"the\s+treatment)\b(?!-)")
+_TIMING = re.compile(r"\b(early|late|post-therapy|post-treatment|posttreatment|end-of-treatment|end of treatment|"
+                     r"test-of-cure|test of cure|follow-up|long-term|short-term|final|interim)\b")
+_TIME_POINT = re.compile(r"\b(\d+(?:\.\d+)?)\s*-?\s*(day|week|month|year|hour)s?\b")
+# "for the (initial and long-term) treatment of pulmonary embolism": the indication, not an outcome
+_INDICATION = re.compile(r"\b(?:treatment|management|therapy|care)\s+of\b")
+_OUTCOME_STOP = {"the", "of", "at", "within", "by", "after", "rate", "rates", "risk", "incidence", "outcome",
+                 "outcomes", "composite", "end", "point", "endpoint", "day", "days", "week", "weeks", "month",
+                 "months", "year", "years", "and", "or", "a", "an", "in", "to", "with", "per", "any", "cause",
+                 "all", "from", "for", "on", "as", "assessed", "measured", "primary", "secondary", "total"}
+
+
+def _content_words(text: str) -> set:
+    return {w for w in re.findall(r"[a-z][a-z\-]+", text.lower())
+            for w in ([w] + w.split("-")) if w not in _OUTCOME_STOP and len(w) > 2}
+
+
+def _names_other_outcome(after: str, ctx: "Context") -> Optional[str]:
+    """The outcome a comparison claim names after the comparator ("... noninferior to B for
+    mortality"), when it shares no word with the declared outcome (0.7.1). None otherwise."""
+    if not ctx.outcome:
+        return None
+    declared = _content_words(ctx.outcome)
+    found = [m for m in _OUTCOME_NAMED.finditer(after.lower())
+             if not _OUTCOME_NOT.match(m.group("o")) and "primary" not in m.group(0)
+             and not _INDICATION.search(m.group("o"))
+             and not re.fullmatch(r"\d+(?:\.\d+)?\s*-?\s*(?:day|week|month|year|hour)s?", m.group("o").strip())]
+    named = [m.group("o") for m in _OUTCOME_NAMED.finditer(after.lower())
+             if not _OUTCOME_NOT.match(m.group("o")) and "primary" not in m.group(0)
+             and not _INDICATION.search(m.group("o"))
+             and not re.fullmatch(r"\d+(?:\.\d+)?\s*-?\s*(?:day|week|month|year|hour)s?", m.group("o").strip())]
+    if not named:
+        return None
+    if not declared:
+        # a generic declared outcome ("primary composite outcome"): a named specific outcome
+        # cannot be tied to it
+        return named[0].strip() if _content_words(" ".join(named)) else None
+    # words of the outcome phrase, not of the group names ("3-day treatment ... for mortality")
+    tail = after.lower()[found[0].start():] if found else after.lower()
+    said = _content_words(tail) - (_content_words(ctx.contrast) - declared if ctx.contrast else set())
+    if any(_same_word(d, s) or _stem(d) == _stem(s) for d in declared for s in said):
+        groups0 = numeric_labels(ctx.contrast) if ctx.contrast else set()
+        times_said = [(float(n), u) for n, u in _TIME_POINT.findall(tail)
+                      if (float(n), float(n), u) not in groups0]
+        if times_said and not _TIME_POINT.search(ctx.outcome.lower()) and not re.search(r"\d", ctx.outcome):
+            return f"{named[0].strip()} (a time point the declared outcome ({ctx.outcome}) does not have)"
+        timing = set(_TIMING.findall(tail)) - set(_TIMING.findall(ctx.outcome.lower()))
+        if timing:
+            return f"{named[0].strip()} (timing '{sorted(timing)[0]}' is not in the declared outcome)"
+        # the declared outcome, but at another time point ("death at 180 days" for "death at 90 days")
+        want = {(float(n), u) for n, u in _TIME_POINT.findall(ctx.outcome.lower())}
+        groups = numeric_labels(ctx.contrast) if ctx.contrast else set()
+        got = {(float(n), u) for n, u in _TIME_POINT.findall(after.lower())
+               if (float(n), float(n), u) not in groups}  # "7 days" may name a group, not a time point
+        if want and got and not (got & want):
+            m = _TIME_POINT.search(after.lower())
+            return f"{named[0].strip()} (time point {m.group(0)}, declared: {ctx.outcome})"
+        return None
+    return named[0].strip()
+
+
+def _mask_arm_negations(text: str, ctx: "Context") -> str:
+    """Blank negation words that are part of a declared group's name (0.7.1).
+
+    "rifapentine without moxifloxacin" in the contrast "rifapentine without moxifloxacin minus
+    control" names a group; its "without" does not negate the claim. Only the declared name,
+    written out in full, is masked; positions are kept.
+    """
+    arms = contrast_arms(ctx.contrast) if ctx.contrast else None
+    if not arms:
+        return text
+    for name in arms:
+        if not _NEGATION.search(name.lower()):
+            continue
+        pat = re.compile(r"\b" + r"[\s-]+".join(re.escape(w) for w in name.split()) + r"\b", re.IGNORECASE)
+        for m in list(pat.finditer(text)):
+            seg = _NEGATION.sub(lambda n: "_" * len(n.group(0)), m.group(0).lower())
+            text = text[:m.start()] + seg + text[m.end():]
+    return text
+
+
 _NI_OF = re.compile(r"\b(?:non-?inferiority|noninferiority)\s+of\s+(.+?)\s+(?:to|over|versus|vs\.?|compared (?:with|to)|"
                     r"relative to)\s+(.+)$")
 
@@ -1656,10 +1883,37 @@ def _ni_arm(h: "_Hit", original: str, ctx: Context) -> Optional[str]:
         if b and not a:
             return SECOND if b == FIRST else FIRST
         return None
-    subject = arm_in(before, arms)
-    comparator = arm_in(re.split(r"\b(?:in|for|on|at|with)\b", after, maxsplit=1)[0], arms)
-    if subject and comparator and subject == comparator:
+    return _subject_arm(before, after, arms)
+
+
+_COMPARED = re.compile(r"^(.*?)\b(?:compared\s+(?:with|to)|versus|vs\.?|relative\s+to|as\s+opposed\s+to)\b(.*)$")
+
+
+def _subject_arm(before: str, after: str, arms) -> Optional[str]:
+    """The group a comparison is about: its subject before the verb, else the mirror of the
+    group it is compared with after it. None when the words do not settle it (0.7.1)."""
+    m = _COMPARED.match(before)
+    if m and not m.group(1).strip(" ,;:") and "," in m.group(2):
+        # fronted comparator: "Compared with B, A was noninferior" (A is the subject)
+        comp_text, subj_text = m.group(2).split(",", 1)
+        c, s = arm_in(comp_text, arms), arm_in(subj_text, arms)
+        if s and s != c:
+            return s
+        if c and not s:
+            return SECOND if c == FIRST else FIRST
         return None
+    if m:  # "laparoscopic resection compared with open resection failed to ..."
+        s, c = arm_in(m.group(1), arms), arm_in(m.group(2), arms)
+        if s and c and s != c:
+            return s
+        if s and not c:
+            return s
+        if c and not s:
+            return SECOND if c == FIRST else FIRST
+    subject = arm_in(before, arms)
+    comparator = arm_in(after, arms)
+    if subject and comparator:
+        return subject if subject != comparator else None
     if subject:
         return subject
     if comparator:
@@ -1673,6 +1927,9 @@ _NI_TEST_AFTER = re.compile(r"\s*(?:tests?|testing|analys[ie]s|margins?|hypothes
 def _ni_test_mention(h: "_Hit", original: str) -> bool:
     """'P<0.001 for noninferiority', 'the noninferiority test': the test named, not a claim."""
     before, after = _ni_clause(original, h.start, h.end)
+    # "met the criterion for noninferiority" is a claim that the test succeeded, not its name (0.7.1)
+    if re.search(r"\b(?:criteri(?:on|a)|threshold|requirements?|standard|conditions?)\s+for\s*$", before):
+        return False
     return bool(re.search(r"\bfor\s*$", before) or _NI_TEST_AFTER.match(after))
 
 
@@ -1749,6 +2006,11 @@ def _outcome_words(text: str) -> set:
     return words
 
 
+_POPULATION_CUE = re.compile(r"\b(?:patients|participants|people|persons|adults|children|infants|women|men|those|"
+                             r"individuals|cases|hospitali[sz]ed|admitted|diagnosed|presenting|living)\s+"
+                             r"(?:[a-z-]+\s+){0,3}?(?:with|having|after|following)\s+(?:[a-z0-9-]+\s+){0,3}$")
+
+
 def _other_outcomes(original: str, ctx: Context):
     """Mentions of an outcome that is not the declared one: (start, end, text)."""
     # Only outcomes statwarrant can name on both sides are compared: when the declared outcome is
@@ -1758,6 +2020,9 @@ def _other_outcomes(original: str, ctx: Context):
     declared = _outcome_words(ctx.outcome)
     out = []
     for m in _OUTCOME_MENTION.finditer(original):
+        # "patients with bloodstream infection": who was studied, not what was measured (0.7.1)
+        if _POPULATION_CUE.search(original[max(0, m.start() - 60):m.start()]):
+            continue
         said = _outcome_words(m.group(0))
         if not said or said <= declared or (declared and declared <= said):
             out.append((m.start(), m.end(), None))  # the declared outcome itself
@@ -1778,7 +2043,7 @@ _SUBGROUP_SCOPE = re.compile(r"\bsub(?:groups?|sets?)\b|\bonly\s+(?:for|among|in
 # Rules whose verdicts depend on which result a claim is about.
 _SCOPE_EXEMPT = {"interval-level", "alpha-level", "certainty", "generalization", "causal", "subgroup",
                  "bayesian-wording", "probability-misreading", "unattached-negation", "other-outcome",
-                 "noninferiority"}
+                 "noninferiority", "noninferiority-negated"}
 
 
 def _ni_names(ctx: Context) -> Tuple[str, str]:
@@ -1790,33 +2055,125 @@ def _judge_noninferiority(h: "_Hit", original: str, ctx: Context) -> Tuple[str, 
     names = _ni_names(ctx)
     if _ni_test_mention(h, original):
         return CONSISTENT, "Names the non-inferiority test; any claim or p-value about it is judged separately."
+    _arms = contrast_arms(ctx.contrast) if ctx.contrast else None
+    _mm = unit_mismatch(original, _arms) or label_owner_mismatch(original, _arms)
+    if _mm:
+        return CHECK, (f"The sentence writes {label_text(_mm)}, which is not a group of the declared contrast "
+                       f"({ctx.contrast}), so the groups it names are not the declared ones. "
+                       "Not judged; check which comparison the sentence is about.")
+    _other = _names_other_outcome(_ni_clause(original, h.start, h.end)[1], ctx)
+    if _other:
+        return CHECK, (f"The claim is about '{_other}', which does not look like the declared outcome "
+                       f"({ctx.outcome}). Not judged against this result; declare that outcome's result to check it.")
+    _pop = None if ctx.subgroup else next(iter(_unbound_population(original, ctx)), None)
+    if _pop:
+        return CHECK, (f"The claim is about '{_pop[2]}', and {_pop[3]}. Not judged: a result for the whole trial "
+                       f"does not show the claim for a subgroup.")
     before, after = _ni_clause(original, h.start, h.end)
+    before, after = _mask_arm_negations(before, ctx), _mask_arm_negations(after, ctx)
     own = h.phrase.lower()
-    negated = bool(_NI_NEGATION.search(before) or
-                   re.match(r"\s*(?:was|were|is|has|had|have)?\s*(?:been\s+)?(?:not|never)\b", after) or
-                   re.match(r"\s*\w*\s*(?:was|were|is)\s+not\b", after)) and not own.startswith("not ")
-    if own.startswith("not ") and _NI_NEGATION.search(before):
+    if h.category == "noninferiority_negated":
         negated = True
-    hedged = bool(_NI_HEDGE.search(before) or _NI_HEDGE.search(after[:40]))
+    else:
+        negated = bool(_NI_NEGATION.search(before) or
+                       re.match(r"\s*(?:was|were|is|has|had|have)?\s*(?:been\s+)?(?:not|never)\b", after) or
+                       re.match(r"\s*\w*\s*(?:was|were|is)\s+not\b", after)) and not own.startswith("not ")
+        if own.startswith("not ") and _NI_NEGATION.search(before):
+            negated = True
+    hedged = bool(_NI_HEDGE.search(before) or _NI_HEDGE.search(after[:40]) or _NI_HEDGE.search(own))
     arm = _ni_arm(h, original, ctx)
+    if hedged:
+        return CHECK, ("The claim is hedged, so it was not judged. " + ni.describe(arm or FIRST, names)
+                       + ("" if arm else " " + ni.describe(SECOND, names)))
+    # A negated claim says non-inferiority was NOT shown: true exactly when it was not established.
+    holds = (lambda a: not ni.established(a)) if negated else ni.established
+    what = "not established" if negated else "established"
     if arm is None:
-        both = (ni.first, ni.second)
-        if not any(both) and not negated and not hedged:
-            return CONFLICT, ("Non-inferiority is not established for either group: " + ni.describe(FIRST, names)
-                              + " " + ni.describe(SECOND, names))
-        if all(both) and not negated and not hedged:
-            return CONSISTENT, ("Non-inferiority within the margin is established for both groups. "
-                                + ni.describe(FIRST, names))
+        both = (holds(FIRST), holds(SECOND))
+        if all(both):
+            return CONSISTENT, (f"Non-inferiority is {what} for both groups. " + ni.describe(FIRST, names) + " "
+                                + ni.describe(SECOND, names))
+        if not any(both):
+            return CONFLICT, (f"Whichever group the sentence means, non-inferiority is not {what} as written. "
+                              + ni.describe(FIRST, names) + " " + ni.describe(SECOND, names))
         return CHECK, ("statwarrant could not tell which group the sentence calls non-inferior. "
                        + ni.describe(FIRST, names) + " " + ni.describe(SECOND, names))
     text = ni.describe(arm, names)
-    if hedged:
-        return CHECK, f"The claim is hedged, so it was not judged. {text}"
-    if negated:
-        return CHECK, f"The claim is negated, so it was not judged; check that it agrees with the result. {text}"
-    if ni.established(arm):
+    if holds(arm):
         return CONSISTENT, text
+    if negated and ni.established(arm):
+        return CONFLICT, "The sentence says non-inferiority was not shown, but it was. " + text
     return CONFLICT, text
+
+
+_REL_NEG = re.compile(r"\b(?:not|never|neither|nor|no\s+longer)\b|n't\b")
+
+
+def _judge_relative(h: "_Hit", original: str, ctx: Context) -> Tuple[str, str]:
+    """'A was superior / inferior to B', judged against the declared contrast (0.7.1).
+
+    superior: A better than B, shown by the zero test in that direction.
+    inferior: A worse than B. With a non-inferiority margin declared, a trial calls A inferior
+    only when A is worse by more than the margin; worse but within the margin is sent to review.
+    """
+    arms = contrast_arms(ctx.contrast)
+    ev = ctx.evidence
+    z = ctx.ci_text()
+    word = "superior" if "superior" in h.phrase.lower() else "inferior"
+    _arms = contrast_arms(ctx.contrast) if ctx.contrast else None
+    _mm = unit_mismatch(original, _arms) or label_owner_mismatch(original, _arms)
+    if _mm:
+        return CHECK, (f"The sentence writes {label_text(_mm)}, which is not a group of the declared contrast "
+                       f"({ctx.contrast}), so the groups it names are not the declared ones. "
+                       "Not judged; check which comparison the sentence is about.")
+    _other = _names_other_outcome(_ni_clause(original, h.start, h.end)[1], ctx)
+    if _other:
+        return CHECK, (f"The claim is about '{_other}', which does not look like the declared outcome "
+                       f"({ctx.outcome}). Not judged against this result; declare that outcome's result to check it.")
+    _pop = None if ctx.subgroup else next(iter(_unbound_population(original, ctx)), None)
+    if _pop:
+        return CHECK, (f"The claim is about '{_pop[2]}', and {_pop[3]}. Not judged: a result for the whole trial "
+                       f"does not show the claim for a subgroup.")
+    if not arms:
+        return CHECK, (f"'{word}' compares two groups, but no contrast 'A minus B' was declared, so the groups "
+                       "could not be matched.")
+    before, after = _ni_clause(original, h.start, h.end)
+    masked = _mask_arm_negations(before, ctx)
+    if _NI_HEDGE.search(before) or _NI_HEDGE.search(h.phrase.lower()):
+        return CHECK, f"The comparison is hedged, so it was not judged ({z})."
+    if _REL_NEG.search(masked[-25:]):
+        return CHECK, f"The comparison is negated, so it was not judged; check it against the result ({z})."
+    arm = _subject_arm(before, after, arms)
+    if arm is None:
+        return CHECK, (f"statwarrant could not tell which group the sentence calls {word}; the declared contrast "
+                       f"is {ctx.contrast} ({z}).")
+    names = _ni_names(ctx)
+    a, b = (names if arm == FIRST else names[::-1])
+    good = 1 if ctx.better == "higher" else -1       # sign of A minus B when A is better
+    better_group_sign = good if arm == FIRST else -good
+    claimed = better_group_sign if word == "superior" else -better_group_sign
+    shown = ev.differs_from_zero and ev.direction == claimed
+    if word == "superior":
+        if shown:
+            return CONSISTENT, f"{a[0].upper() + a[1:]} is shown to be better than {b} ({z})."
+        if ev.differs_from_zero:
+            return CONFLICT, f"The result favours {b}, not {a} ({z})."
+        return CONFLICT, f"Superiority of {a} over {b} is not established: the interval includes no difference ({z})."
+    # inferior
+    if ctx.ni is not None:
+        if ctx.ni.inferior(arm):
+            return CONSISTENT, ctx.ni.describe(arm, names)
+        if shown:
+            return CHECK, (f"{a[0].upper() + a[1:]} is shown to be worse than {b} ({z}), but not by more than the "
+                           f"non-inferiority margin {ctx.ni.margin:.4g}; inferiority in the trial's sense is not "
+                           f"established, and non-inferiority is not established either. Say which is meant.")
+        return CONFLICT, ("Neither inferiority nor a difference is established, so the result is inconclusive, "
+                          "not inferior. " + ctx.ni.describe(arm, names))
+    if shown:
+        return CONSISTENT, f"{a[0].upper() + a[1:]} is shown to be worse than {b} ({z})."
+    if ev.differs_from_zero:
+        return CONFLICT, f"The result favours {a}, not {b} ({z})."
+    return CONFLICT, f"A difference between the groups is not established ({z}), so '{word}' is not supported."
 
 
 def _judge_ni_p(h: "_Hit", ctx: Context, arm: str) -> Tuple[str, str]:
@@ -2362,7 +2719,11 @@ _DIRECT_SIGN_SIGNIFICANCE = re.compile(
 )
 _DIRECT_SLOPE_SIGN = re.compile(r"\s*(?:the\s+)?(?:estimated\s+)?slope\s+"
                                 r"(?:is|was)\s+(?:positive|negative)\s*[.!?]?\s*")
-_LABEL = re.compile(r"[a-z0-9]+(?:\s+[a-z0-9]+){0,3}")
+# Since 0.7.1 a label word may be hyphenated ("disease-free", "rifapentine-moxifloxacin").
+_LABEL = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*(?:\s+[a-z0-9]+(?:-[a-z0-9]+)*){0,3}")
+# A trailing time qualifier of an outcome may be left out in a sentence:
+# "disease-free survival at 4.5 years" -> "disease-free survival".
+_OUTCOME_TIME = re.compile(r"\s+(?:at|within|after|by|over|during|through)\s+.*$")
 _LABEL_STOP = re.compile(r"\b(?:and|or|not|no|never|neither|nor|without|than|from|to|for|is|was|"
                          r"were|are|minus|versus|vs|compared)\b")
 
@@ -2395,10 +2756,16 @@ def _exact_comparison(text: str, ctx: Context):
 
     if not ctx.outcome:
         return None
-    outcome = _normalize(ctx.outcome)[0].strip()
-    if not _LABEL.fullmatch(outcome) or _LABEL_STOP.search(outcome) or _sign_of(outcome, ctx.better) is not None:
+    full = _normalize(ctx.outcome)[0].strip()
+    names = []
+    for name in (full, _OUTCOME_TIME.sub("", full)):
+        if (name and name not in names and _LABEL.fullmatch(name) and not _LABEL_STOP.search(name)
+                and _sign_of(name, ctx.better) is None):
+            names.append(name)
+    if not names:
         return None
-    subject = r"(?:the\s+)?" + literal(outcome)
+    outcome_re = "(?:" + "|".join(literal(n) for n in names) + ")"
+    subject = r"(?:the\s+)?" + outcome_re
     ending = r"\s*[.!?]?\s*"
     for first_index, second_index in ((0, 1), (1, 0)):
         first, second = literal(labels[first_index]), literal(labels[second_index])
@@ -2409,7 +2776,11 @@ def _exact_comparison(text: str, ctx: Context):
             (subject + r"\s+(?:is|are|was|were)\s+" + _BOUND_SIGNIFICANT + _BOUND_ADJECTIVE +
              r"\s+(?P<prep>for|with|in)\s+" + a + r"\s+than\s+(?P=prep)\s+" + b, first_index),
             (a + r"\s+(?:had|has|have)\s+" + _BOUND_SIGNIFICANT + _BOUND_ADJECTIVE +
-             r"\s+" + literal(outcome) + r"\s+than\s+" + b, first_index),
+             r"\s+" + outcome_re + r"\s+than\s+" + b, first_index),
+            # 0.7.1: "A improved/reduced the outcome compared with B"
+            (a + r"\s+" + _BOUND_SIGNIFICANT +
+             r"(?P<word>increased|decreased|improved|reduced|lowered|raised|worsened)\s+(?:the\s+)?" + outcome_re +
+             r"\s+(?:compared\s+(?:with|to)|relative\s+to|versus|vs\.?)\s+" + b, first_index),
             (subject + r"\s+(?P<word>increased|decreased|rose|fell)\s+from\s+" + a + r"\s+to\s+" + b,
              second_index),
         ]
@@ -2538,6 +2909,8 @@ _ACTION = {
     "range": "Copy the interval from the result, lower end first.",
     "unattached_negation": "Check the negated part by hand.",
     "noninferiority": "Check the claim against the non-inferiority margin and test reported for the trial.",
+    "noninferiority_negated": "Check the claim against the non-inferiority margin and test reported for the trial.",
+    "relative_claim": "Say which group is better and whether the difference is established, with its interval.",
     "neither_equivalence": "Check both negated claims and their bounds against the result.",
     "neither_established": "Check each part against the result.",
     "ratio": "Report the estimate and interval; state ratios only on a ratio (log) scale or with a baseline.",
@@ -2655,6 +3028,19 @@ def check_sentence(sentence: str, ctx: Context) -> CheckResult:
             return _judge_number(h, c, sign, kn)
         return _judge_hit(h, c, sign)
 
+    def margin_restated(h: _Hit):
+        # "a noninferiority margin of 24%": the declared margin restated, not a result (0.7.1)
+        if (ctx.ni is not None and h.category in ("percentage", "number", "magnitude") and
+                re.search(r"\bmargins?\s*(?:of|was|is|=|:|,|was\s+set\s+at)?\s*$", original[max(0, h.start - 30):h.start])):
+            m = re.search(_NUM, h.phrase)
+            if m:
+                v = abs(float(m.group(0)))
+                if any(_close(v, m.group(0).lstrip("-"), q) for q in (ctx.ni.margin, 100 * ctx.ni.margin)):
+                    return CONSISTENT, f"Restates the declared non-inferiority margin ({ctx.ni.margin:.4g})."
+                return CHECK, (f"This looks like a non-inferiority margin, but it does not match the declared margin "
+                               f"({ctx.ni.margin:.4g}); check which margin the trial used.")
+        return None
+
     def judge(h: _Hit):
         # "1.9 mmHg in favour of the new drug": a size written as a positive number for the
         # favoured group. Judge it on the scale the wording implies (0.7.0).
@@ -2681,16 +3067,23 @@ def check_sentence(sentence: str, ctx: Context) -> CheckResult:
     def judge_with_safeguards(h: _Hit):
         if h.category == "comparison_unbound":
             return CHECK, review_reason
+        restated = margin_restated(h)
+        if restated is not None:
+            return restated
         # In a sentence that claims non-inferiority, an unnamed p-value or significance word most
         # likely belongs to that test, which statwarrant does not run: never judge it against the
         # zero test, and never suggest replacing it with the zero test's value.
-        if h.category == "noninferiority" and ctx.ni is not None:
+        if h.category in ("noninferiority", "noninferiority_negated") and ctx.ni is not None:
             return _judge_noninferiority(h, original, ctx)
+        if h.category == "relative_claim":
+            return _judge_relative(h, original, ctx)
         if (h.category in ("p_value", "significance", "nonsignificance", "marginal") and
-                h.data.get("named") in (None, "other") and any(x.category == "noninferiority" for x in hits)):
+                h.data.get("named") in (None, "other") and
+                any(x.category in ("noninferiority", "noninferiority_negated") for x in hits)):
             if ctx.ni is not None and h.category == "p_value":
                 arms = {_ni_arm(x, original, ctx) for x in hits
-                        if x.category == "noninferiority" and not _ni_test_mention(x, original)}
+                        if x.category in ("noninferiority", "noninferiority_negated") and
+                        not _ni_test_mention(x, original)}
                 if len(arms) == 1 and None not in arms:
                     return _judge_ni_p(h, ctx, arms.pop())
             return CHECK, ("The sentence claims non-inferiority, so this most likely refers to the non-inferiority "
@@ -2808,7 +3201,8 @@ def check_sentence(sentence: str, ctx: Context) -> CheckResult:
                       "different test.")
         if status == CHECK and any("unit_span" in h.data for h in hs):
             action = "Check the intended quantity, unit and any conversion by hand."
-        rule = "direction" if cat == "comparison_unbound" else cat.replace("_", "-")
+        rule = {"comparison_unbound": "direction", "noninferiority_negated": "noninferiority",
+                "relative_claim": "superior-inferior"}.get(cat, cat.replace("_", "-"))
         return min(h.start for h in hs), Part(rule, text, status, reason, action, tuple(pieces))
 
     # The direction the sentence asserts (negated phrases do not count). Size
@@ -2839,6 +3233,11 @@ def check_sentence(sentence: str, ctx: Context) -> CheckResult:
             unknown.append((h, _match_known(float(h.phrase), h.phrase, known)))
             continue
         status, reason = verdict
+        if h.category == "number" and status == CONSISTENT:
+            clash = _scale_clash(original[h.end:h.end + 30], ctx.units)
+            if clash:
+                status, reason = CHECK, (f"The number is given as a {clash}, but the declared result is in "
+                                         f"{ctx.units}; it was not checked on that scale.")
         pieces = [h]
         if "unit_span" in h.data and status != CONFLICT:
             a, b = h.data["unit_span"]
@@ -2961,6 +3360,7 @@ def check_sentence(sentence: str, ctx: Context) -> CheckResult:
                 continue
             kind, text = where[0]
             about = (f"another outcome ('{text}')" if kind == "outcome"
+                     else f"a population ('{text}')" if kind == "population"
                      else f"a subgroup ('{text}')")
             parts[i] = (pos, dataclasses.replace(
                 pt, status=CHECK, action="Check this claim against the result for that outcome or group.",
@@ -2968,7 +3368,7 @@ def check_sentence(sentence: str, ctx: Context) -> CheckResult:
                        f"against it. Against the declared result: {pt.reason}"))
 
     if parts:
-        neg = _NEGATION.search(residual)
+        neg = _NEGATION.search(_mask_arm_negations(residual, ctx))
         if neg:
             h = _Hit("unattached_negation", neg.group(0).strip(), neg.start(), neg.end())
             parts.append(part("unattached_negation", [h], CHECK,

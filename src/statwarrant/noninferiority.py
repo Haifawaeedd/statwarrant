@@ -146,14 +146,132 @@ def contrast_arms(contrast: Optional[str]) -> Optional[Tuple[str, str]]:
 _ARTICLES = set("a an the of with and or in on for to by group groups arm arms patients participants".split())
 
 
+_NUMBER_WORDS = {w: str(i) for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+    "seventeen eighteen nineteen twenty".split())}
+_NUMBER_WORDS.update({"thirty": "30", "sixty": "60", "ninety": "90"})
+
+
+# A number in a group's name is a label only together with its unit: "35 mg/kg" is not "35 days",
+# "35 mg/kg per day" is not "35 mg/kg", and "35 mg/kg per day" is not the range "35 to 50 mg/kg per day".
+_UNIT = (r"(?:mg/kg|mg/m2|mg|mcg|µg|g|kg|ml|iu|units?|%|percent|days?|weeks?|months?|years?|"
+         r"hours?|h|minutes?|min|doses?|cycles?|sessions?|fractions?|visits?|times?)"
+         r"(?:\s*(?:/|per)\s*(?:day|d|week|wk|month|dose|kg)\b|\s+(?:daily|weekly))?")
+_NUMERIC_LABEL = re.compile(
+    r"(?<![\d.])(\d+(?:\.\d+)?)(?:\s*(?:to|-|–)\s*(\d+(?:\.\d+)?))?(?:\s*-?\s*(" + _UNIT + r"))?(?![a-z0-9/])",
+    re.IGNORECASE)
+_NUMBER_WORD_RE = re.compile(r"\b(" + "|".join(sorted(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+    "seventeen eighteen nineteen twenty thirty sixty ninety".split(), key=len, reverse=True)) + r")\b", re.IGNORECASE)
+
+
+def _unit(u: Optional[str]) -> str:
+    if not u:
+        return ""
+    u = re.sub(r"\s+", " ", u.lower().replace("µg", "mcg")).strip()
+    u = re.sub(r"\s*(?:/|\bper\b)\s*", "/", u)
+    u = re.sub(r"\s+daily$", "/day", u)
+    u = re.sub(r"\s+weekly$", "/week", u)
+    u = re.sub(r"/d$", "/day", u).replace("/wk", "/week")
+    parts = u.split("/")
+    head = {"h": "hour", "min": "minute", "percent": "%"}.get(parts[0], parts[0])
+    if len(head) > 3 and head.endswith("s"):
+        head = head[:-1]                 # days -> day, doses -> dose, units -> unit
+    return "/".join([head] + parts[1:])
+
+
+def _digits(text: str) -> str:
+    """Number words as digits ("seven days" -> "7 days")."""
+    return _NUMBER_WORD_RE.sub(lambda m: _NUMBER_WORDS[m.group(1).lower()], text)
+
+
+def _label(m) -> tuple:
+    lo = float(m.group(1))
+    hi = float(m.group(2)) if m.group(2) else lo
+    return lo, hi, _unit(m.group(3))
+
+
+def numeric_labels(text: str) -> set:
+    """(low, high, unit) labels written in ``text``; a range is one label ("35 to 50 mg/kg")."""
+    return {_label(m) for m in _NUMERIC_LABEL.finditer(_digits(text or ""))}
+
+
+def unit_mismatch(text: str, arms: Optional[Tuple[str, str]]) -> Optional[tuple]:
+    """A number label in ``text`` that reuses a number of a group's label but is not that label
+    ("35 days" or "35 mg/kg per day" for the group "35 mg/kg"; "35 mg/kg per day" for the group
+    "35 to 50 mg/kg per day"), or None. A bare number without a unit is not counted."""
+    if not arms:
+        return None
+    labels = numeric_labels(arms[0]) | numeric_labels(arms[1])
+    numbers = {x for lo, hi, _ in labels for x in (lo, hi)}
+    for lab in sorted(numeric_labels(text)):
+        lo, hi, u = lab
+        if u and (lo in numbers or hi in numbers) and lab not in labels:
+            return lab
+    return None
+
+
+def label_owner_mismatch(text: str, arms: Optional[Tuple[str, str]]) -> Optional[tuple]:
+    """A group's numeric label written next to the other group's name ("tedizolid ... for 10 days"
+    when 10 days belongs to linezolid), or None (0.7.1). The nearest group word before the label
+    decides whose label it is meant to be."""
+    if not arms:
+        return None
+    la, lb = numeric_labels(arms[0]), numeric_labels(arms[1])
+    only_a, only_b = la - lb, lb - la
+    if not (only_a or only_b):
+        return None
+    # every descriptive word counts here, "standard" included: it says which group is meant
+    ta, tb = (_tokens(x, _ARTICLES) for x in arms)
+    wa, wb = ta - tb, tb - ta
+    t = _digits(text)
+    for m in _NUMERIC_LABEL.finditer(t):
+        lab = _label(m)
+        owner = "a" if lab in only_a else "b" if lab in only_b else None
+        if owner is None:
+            continue
+        near = None
+        for w in re.finditer(r"[a-z][a-z-]*", t[:m.start()].lower()):
+            word = {w.group(0)} | set(w.group(0).split("-"))
+            if _matches(wa, word) and not _matches(wb, word):
+                near = "a"
+            elif _matches(wb, word) and not _matches(wa, word):
+                near = "b"
+        if near and near != owner:
+            return lab
+    return None
+
+
+def label_text(lab: tuple) -> str:
+    lo, hi, u = lab
+    return (f"{lo:g}" if lo == hi else f"{lo:g} to {hi:g}") + (f" {u}" if u else "")
+
+
+def numeric_label_at(text: str, start: int) -> Optional[tuple]:
+    """The label covering the number that starts at ``start`` (the whole range for either end)."""
+    for m in _NUMERIC_LABEL.finditer(text):
+        if m.start() <= start < m.end():
+            return _label(m)
+    return None
+
+
+def _words(text: str) -> list:
+    """Lower-case words, number words as digits ("seven days" -> "7", "days")."""
+    return [_NUMBER_WORDS.get(w, w) for w in re.findall(r"[a-z0-9][a-z0-9-]*", text.lower())]
+
+
 def _tokens(name: str, stop: Optional[set] = None) -> set:
     stop = _NAME_STOP if stop is None else stop
-    words = re.findall(r"[a-z0-9][a-z0-9-]*", name.lower())
-    out = {w for w in words if w not in stop and len(w) > 1}
+    words = _words(name)
+    # numbers are not words here: they are matched with their unit by numeric_labels (0.7.1)
+    out = {w for w in words if w not in stop and len(w) > 1 and not w.isdigit()}
     # hyphenated names also match their parts ("low-molecular-weight heparin")
     for w in list(out):
         if "-" in w:
-            out.update(p for p in w.split("-") if p and p not in stop and len(p) > 2)
+            parts = [p for p in w.split("-") if p]
+            if any(p.isdigit() for p in parts):
+                out.discard(w)          # "7-day": a numeric label, not a word
+            out.update(p for p in parts if p not in stop and len(p) > 2 and not p.isdigit())
     return out
 
 
@@ -165,6 +283,24 @@ def _distinctive(arms: Tuple[str, str]) -> Tuple[set, set]:
     return a - b, b - a
 
 
+def _same_word(x: str, y: str) -> bool:
+    """Equal, or the same long word in another form ("laparoscopic" / "laparoscopy")."""
+    if x == y:
+        return True
+    if len(x) < 6 or len(y) < 6 or x.isdigit() or y.isdigit():
+        return False
+    k = 0
+    for cx, cy in zip(x, y):
+        if cx != cy:
+            break
+        k += 1
+    return k >= min(len(x), len(y)) - 2
+
+
+def _matches(tokens: set, words: set) -> bool:
+    return any(_same_word(t, w) for t in tokens for w in words)
+
+
 def arm_in(text: str, arms: Optional[Tuple[str, str]]) -> Optional[str]:
     """FIRST or SECOND if ``text`` names exactly one group of the contrast, else None.
 
@@ -174,10 +310,20 @@ def arm_in(text: str, arms: Optional[Tuple[str, str]]) -> Optional[str]:
     if not arms:
         return None
     a, b = _distinctive(arms)
-    words = set(re.findall(r"[a-z0-9][a-z0-9-]*", text.lower()))
+    words = set(_words(text))
     words |= {p for w in list(words) if "-" in w for p in w.split("-")}
-    in_a = bool(a & words)
-    in_b = bool(b & words)
+    in_a = _matches(a, words)
+    in_b = _matches(b, words)
+    # numeric labels: the number and its unit together ("35 mg/kg", "7 days")
+    la_, lb_ = numeric_labels(arms[0]), numeric_labels(arms[1])
+    na, nb = la_ - lb_, lb_ - la_
+    if na or nb:
+        said = numeric_labels(text)
+        # a group's number with another unit ("35 days" for "35 mg/kg") names neither group
+        if unit_mismatch(text, arms) or label_owner_mismatch(text, arms):
+            return None
+        in_a = in_a or bool(said & na)
+        in_b = in_b or bool(said & nb)
     if in_a and not in_b:
         return FIRST
     if in_b and not in_a:

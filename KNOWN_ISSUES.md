@@ -1,4 +1,4 @@
-# Known issues in statwarrant 0.7.0 (experimental alpha)
+# Known issues in statwarrant 0.7.1 (experimental alpha)
 
 The sentence checker can bind a narrow set of complete comparisons that name
 the declared outcome and both groups (including some significant higher/lower
@@ -12,6 +12,41 @@ of how often errors occur. Use statwarrant as an aid, not an automated validator
 independently check calculations and the full text of research claims.
 
 
+## New in 0.7.1, with limitations
+
+Regression tests: `tests/test_071.py`; data: `evaluation/published_trials/`.
+
+* **"A was superior / inferior to B"** is judged only when both groups can be matched to the
+  declared contrast. Groups named by other words ("the lower dose" for "35 to 50 mg/kg per
+  day") go to review. With a non-inferiority margin, "inferior" is read in the trial's sense
+  (worse by more than the margin); "worse than zero but within the margin" goes to review with
+  an explanation, because "inferior" is used both ways.
+* **Labels**: a direction word joined to another by a hyphen ("gram-negative", "lower-limb",
+  "glucose-lowering") or before a noun such as "bacteremia", "tumours" or "cultures" is read as a
+  label. A real claim written that way ("a lower-than-expected rate") is no longer read as a
+  direction.
+* **Outcome binding is by shared words.** A comparison claim that names an outcome ("for X", "with
+  respect to X", "in terms of X") is judged only if X shares a word with the declared outcome and,
+  when both give one, the same time point. Synonyms are not known: "pathologic outcomes" for
+  "successful resection" goes to review. A claim that names no outcome is read as being about the
+  declared one.
+* **"Proved"** is always flagged ("statistics does not prove"), also in "A proved noninferior to B".
+* **Numeric group labels** need the number and its unit: "35 mg/kg" matches "35 mg/kg" but not
+  "35 mg" or "35 days" (those go to review). Units outside a fixed list (mg, mg/kg, mcg, g, kg, ml,
+  IU, units, %, days, weeks, months, years, hours, minutes, doses, cycles, sessions, fractions,
+  visits, times) are not recognised, so such a group is matched only by its words.
+* **Word forms** of group names are matched by a shared stem of at least six letters
+  ("laparoscopy" / "laparoscopic"). Unrelated words with a long shared stem would be confused.
+* **Small evaluation.** On 11 held-out sentences from five further trials, the first 0.7.1 run
+  caught 3 of 4 false claims and gave one false conflict on 7 correct sentences (since fixed).
+  These are 11 sentences, not an accuracy estimate.
+  A second held-out set (six trials, 22 sentences): 9 of 11 wrong readings flagged (0.7.0: 2 of
+  11), no false conflicts; its two misses were then fixed. A third held-out set, committed after
+  the last fix and run once (four trials, 20 sentences): 10 of 10 wrong readings flagged (0.7.0:
+  2 of 10), no false conflicts (0.7.0: 1), 6 of 10 correct sentences sent to review. Still sent
+  to review: "B was better than A" when the contrast is "A minus B", hedged claims, and "these
+  regimens" when the regimens' results differ.
+
 ## New in 0.7.0, with limitations
 
 Regression tests: `tests/test_070.py`.
@@ -19,7 +54,7 @@ Regression tests: `tests/test_070.py`.
 * **Which group is non-inferior** is read from the words of the declared contrast ("aspirin
   minus low-molecular-weight heparin"). Pronouns, abbreviations and drug classes are not
   matched; such claims go to review unless non-inferiority holds (or fails) for both groups.
-  Negated and hedged non-inferiority claims always go to review.
+  Hedged non-inferiority claims go to review; since 0.7.1 negated ones are judged.
 * **The margin is on the scale of the analysis.** For `ratio=True`, pass the log of the ratio
   margin; the report states the ratio it was read as.
 * **Other outcomes** are recognised from a fixed English vocabulary weighted towards clinical
@@ -29,7 +64,19 @@ Regression tests: `tests/test_070.py`.
   claim about such a secondary outcome is still judged against the declared result.
 * **Subgroups** are recognised from cue words ("subgroup", "only in", "particularly in",
   "-positive", "high-risk", "elderly", "patients who"). "In women" or "in patients with X"
-  alone are not treated as subgroups, because they often describe the whole trial population.
+  alone are not treated as subgroups, because they often describe the whole trial population,
+  except in non-inferiority and superior/inferior claims (since 0.7.1): there such a population
+  is compared with the declared `scope` by shared words, and without a declared scope the claim
+  goes to review.
+* **Found by the second independent test** (`evaluation/independent_heldout/round2/`), to be fixed in
+  0.7.2: timing outside the outcome phrase is not bound ("In the first few days of treatment, A was
+  noninferior to B"; "A at 6 months ..."); the declared `scope` is matched by a single shared word,
+  so a subgroup sharing a word with it is judged against the whole trial; the check for one group's
+  number next to the other group misreads names whose number comes first ("1.5 mg/kg propofol") or
+  groups with no distinctive word ("8 days of beta-lactam treatment"), sending correct sentences
+  to review.
+* **Other clauses of a published conclusion** ("had a potentially improved benefit-risk
+  profile") are read as claims about the declared result and can conflict with it.
 * **`ResultSet` links by words.** "Survival" alone names both overall and progression-free
   survival, so such a clause is left unlinked. Clauses are split at full stops, semicolons and
   "but"/"whereas"/"while"/"although"/"however"; a split can separate a claim from its subject.

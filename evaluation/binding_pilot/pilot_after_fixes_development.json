@@ -1,0 +1,2346 @@
+{
+ "version": "0.7.1",
+ "summary": {
+  "verdict": {
+   "right": 150
+  },
+  "base": {
+   "right": 30
+  },
+  "negated": {
+   "right": 30
+  },
+  "para_hyphen": {
+   "right": 30
+  },
+  "para_order": {
+   "right": 30
+  },
+  "swapped": {
+   "right": 30
+  },
+  "binding": {
+   "right": 70,
+   "judged_unbound": 10
+  },
+  "outcome": {
+   "right": 30
+  },
+  "margin": {
+   "right": 21,
+   "judged_unbound": 9
+  },
+  "timepoint": {
+   "right": 14,
+   "judged_unbound": 1
+  },
+  "unit": {
+   "right": 4
+  },
+  "range_point": {
+   "right": 1
+  }
+ },
+ "rows": [
+  {
+   "set": "trials.py",
+   "trial": "PREVENT CLOT",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Aspirin was noninferior to low-molecular-weight heparin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "PREVENT CLOT",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Aspirin was not shown to be noninferior to low-molecular-weight heparin.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "PREVENT CLOT",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Aspirin was non-inferior to low-molecular-weight heparin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "PREVENT CLOT",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with low-molecular-weight heparin, aspirin was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "PREVENT CLOT",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Low-molecular-weight heparin was noninferior to aspirin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "PREVENT CLOT",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Aspirin was noninferior to low-molecular-weight heparin for quality of life.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "PREVENT CLOT",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Aspirin was noninferior to low-molecular-weight heparin with a noninferiority margin of 1.5.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "PREVENT CLOT",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "Aspirin was noninferior to low-molecular-weight heparin for death at 180 days.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "BALANCE",
+   "kind": "verdict",
+   "item": "base",
+   "text": "7-day treatment was noninferior to 14-day treatment.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "BALANCE",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "7-day treatment was not shown to be noninferior to 14-day treatment.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "BALANCE",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "7-day treatment was non-inferior to 14-day treatment.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "BALANCE",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with 14-day treatment, 7-day treatment was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "BALANCE",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "14-day treatment was noninferior to 7-day treatment.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "BALANCE",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "7-day treatment was noninferior to 14-day treatment for quality of life.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "BALANCE",
+   "kind": "binding",
+   "item": "margin",
+   "text": "7-day treatment was noninferior to 14-day treatment with a noninferiority margin of 8.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "BALANCE",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "7-day treatment was noninferior to 14-day treatment for death at 180 days.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "BALANCE",
+   "kind": "binding",
+   "item": "unit",
+   "text": "7-week treatment was noninferior to 14-week treatment.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "CODA",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Antibiotics was noninferior to appendectomy.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "CODA",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Antibiotics was not shown to be noninferior to appendectomy.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "CODA",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Antibiotics was non-inferior to appendectomy.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "CODA",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with appendectomy, antibiotics was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "CODA",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Appendectomy was noninferior to antibiotics.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "CODA",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Antibiotics was noninferior to appendectomy for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "CODA",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Antibiotics was noninferior to appendectomy with a noninferiority margin of 0.10.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "CODA",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "Antibiotics was noninferior to appendectomy for 60-day EQ-5D score.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "APPAC",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Antibiotic therapy was noninferior to appendectomy.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "APPAC",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Antibiotic therapy was not shown to be noninferior to appendectomy.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "APPAC",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Antibiotic therapy was non-inferior to appendectomy.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "APPAC",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with appendectomy, antibiotic therapy was noninferior.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "APPAC",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Appendectomy was noninferior to antibiotic therapy.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "APPAC",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Antibiotic therapy was noninferior to appendectomy for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "APPAC",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Antibiotic therapy was noninferior to appendectomy with a noninferiority margin of 48.",
+   "truth": null,
+   "level": "conflict",
+   "score": "judged_unbound"
+  },
+  {
+   "set": "trials.py",
+   "trial": "APPAC",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "Antibiotic therapy was noninferior to appendectomy for treatment success at 2 year.",
+   "truth": null,
+   "level": "conflict",
+   "score": "judged_unbound"
+  },
+  {
+   "set": "trials.py",
+   "trial": "AcT",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Tenecteplase was noninferior to alteplase.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "AcT",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Tenecteplase was not shown to be noninferior to alteplase.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "AcT",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Tenecteplase was non-inferior to alteplase.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "AcT",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with alteplase, tenecteplase was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "AcT",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Alteplase was noninferior to tenecteplase.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "AcT",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Tenecteplase was noninferior to alteplase for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "AcT",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Tenecteplase was noninferior to alteplase with a noninferiority margin of 10.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "AcT",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "Tenecteplase was noninferior to alteplase for mRS 0-1 at 180 days.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "Yahav 2019",
+   "kind": "verdict",
+   "item": "base",
+   "text": "7-day course was noninferior to 14-day course.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "Yahav 2019",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "7-day course was not shown to be noninferior to 14-day course.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "Yahav 2019",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "7-day course was non-inferior to 14-day course.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "Yahav 2019",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with 14-day course, 7-day course was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "Yahav 2019",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "14-day course was noninferior to 7-day course.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "Yahav 2019",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "7-day course was noninferior to 14-day course for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "Yahav 2019",
+   "kind": "binding",
+   "item": "margin",
+   "text": "7-day course was noninferior to 14-day course with a noninferiority margin of 20.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "Yahav 2019",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "7-day course was noninferior to 14-day course for 180-day composite failure.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "Yahav 2019",
+   "kind": "binding",
+   "item": "unit",
+   "text": "7-week course was noninferior to 14-week course.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ROCKET AF",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Rivaroxaban was noninferior to warfarin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ROCKET AF",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Rivaroxaban was not shown to be noninferior to warfarin.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ROCKET AF",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Rivaroxaban was non-inferior to warfarin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ROCKET AF",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with warfarin, rivaroxaban was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ROCKET AF",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Warfarin was noninferior to rivaroxaban.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ROCKET AF",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Rivaroxaban was noninferior to warfarin for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ROCKET AF",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Rivaroxaban was noninferior to warfarin with a noninferiority margin of 0.76.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ORIGINAL",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Tenecteplase was noninferior to alteplase.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ORIGINAL",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Tenecteplase was not shown to be noninferior to alteplase.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ORIGINAL",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Tenecteplase was non-inferior to alteplase.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ORIGINAL",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with alteplase, tenecteplase was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ORIGINAL",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Alteplase was noninferior to tenecteplase.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ORIGINAL",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Tenecteplase was noninferior to alteplase for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ORIGINAL",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Tenecteplase was noninferior to alteplase with a noninferiority margin of 0.13.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ORIGINAL",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "Tenecteplase was noninferior to alteplase for mRS 0-1 at 180 days.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ACOSOG Z6051",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Laparoscopic resection was noninferior to open resection.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ACOSOG Z6051",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Laparoscopic resection was not shown to be noninferior to open resection.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ACOSOG Z6051",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Laparoscopic resection was non-inferior to open resection.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ACOSOG Z6051",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with open resection, laparoscopic resection was noninferior.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ACOSOG Z6051",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Open resection was noninferior to laparoscopic resection.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ACOSOG Z6051",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Laparoscopic resection was noninferior to open resection for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ACOSOG Z6051",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Laparoscopic resection was noninferior to open resection with a noninferiority margin of 12.",
+   "truth": null,
+   "level": "conflict",
+   "score": "judged_unbound"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ALaCaRT",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Laparoscopic surgery was noninferior to open surgery.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ALaCaRT",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Laparoscopic surgery was not shown to be noninferior to open surgery.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ALaCaRT",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Laparoscopic surgery was non-inferior to open surgery.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ALaCaRT",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with open surgery, laparoscopic surgery was noninferior.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ALaCaRT",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Open surgery was noninferior to laparoscopic surgery.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ALaCaRT",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Laparoscopic surgery was noninferior to open surgery for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "trials.py",
+   "trial": "ALaCaRT",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Laparoscopic surgery was noninferior to open surgery with a noninferiority margin of 16.",
+   "truth": null,
+   "level": "conflict",
+   "score": "judged_unbound"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "TRACE-2",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Tenecteplase was noninferior to alteplase.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "TRACE-2",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Tenecteplase was not shown to be noninferior to alteplase.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "TRACE-2",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Tenecteplase was non-inferior to alteplase.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "TRACE-2",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with alteplase, tenecteplase was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "TRACE-2",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Alteplase was noninferior to tenecteplase.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "TRACE-2",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Tenecteplase was noninferior to alteplase for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "TRACE-2",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Tenecteplase was noninferior to alteplase with a noninferiority margin of 0.13.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "TRACE-2",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "Tenecteplase was noninferior to alteplase for mRS 0-1 at 180 days.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ARISTOTLE",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Apixaban was noninferior to warfarin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ARISTOTLE",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Apixaban was not shown to be noninferior to warfarin.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ARISTOTLE",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Apixaban was non-inferior to warfarin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ARISTOTLE",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with warfarin, apixaban was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ARISTOTLE",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Warfarin was noninferior to apixaban.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ARISTOTLE",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Apixaban was noninferior to warfarin for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ARISTOTLE",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Apixaban was noninferior to warfarin with a noninferiority margin of 0.64.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT dose",
+   "kind": "verdict",
+   "item": "base",
+   "text": "35 to 50 mg/kg per day was noninferior to 70 to 90 mg/kg per day.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT dose",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "35 to 50 mg/kg per day was not shown to be noninferior to 70 to 90 mg/kg per day.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT dose",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "35 to 50 mg/kg per day was non-inferior to 70 to 90 mg/kg per day.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT dose",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with 70 to 90 mg/kg per day, 35 to 50 mg/kg per day was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT dose",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "70 to 90 mg/kg per day was noninferior to 35 to 50 mg/kg per day.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT dose",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "35 to 50 mg/kg per day was noninferior to 70 to 90 mg/kg per day for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT dose",
+   "kind": "binding",
+   "item": "margin",
+   "text": "35 to 50 mg/kg per day was noninferior to 70 to 90 mg/kg per day with a noninferiority margin of 16.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT dose",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "35 to 50 mg/kg per day was noninferior to 70 to 90 mg/kg per day for antibiotic re-treatment within 56 days.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT dose",
+   "kind": "binding",
+   "item": "unit",
+   "text": "35 to 50 mg per day was noninferior to 70 to 90 mg per day.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT dose",
+   "kind": "binding",
+   "item": "range_point",
+   "text": "35 mg/kg per day was noninferior to 70 mg/kg per day.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT duration",
+   "kind": "verdict",
+   "item": "base",
+   "text": "3-day treatment was noninferior to 7-day treatment.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT duration",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "3-day treatment was not shown to be noninferior to 7-day treatment.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT duration",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "3-day treatment was non-inferior to 7-day treatment.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT duration",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with 7-day treatment, 3-day treatment was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT duration",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "7-day treatment was noninferior to 3-day treatment.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT duration",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "3-day treatment was noninferior to 7-day treatment for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT duration",
+   "kind": "binding",
+   "item": "margin",
+   "text": "3-day treatment was noninferior to 7-day treatment with a noninferiority margin of 16.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT duration",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "3-day treatment was noninferior to 7-day treatment for antibiotic re-treatment within 56 days.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "CAP-IT duration",
+   "kind": "binding",
+   "item": "unit",
+   "text": "3-week treatment was noninferior to 7-week treatment.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ATTEST-2",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Tenecteplase was noninferior to alteplase.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ATTEST-2",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Tenecteplase was not shown to be noninferior to alteplase.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ATTEST-2",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Tenecteplase was non-inferior to alteplase.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ATTEST-2",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with alteplase, tenecteplase was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ATTEST-2",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Alteplase was noninferior to tenecteplase.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ATTEST-2",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Tenecteplase was noninferior to alteplase for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ATTEST-2",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Tenecteplase was noninferior to alteplase with a noninferiority margin of 0.58.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ATTEST-2",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "Tenecteplase was noninferior to alteplase for mRS score distribution at 180 days.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ACOSOG Z6051 (citing articles)",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Laparoscopic resection was noninferior to open resection.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ACOSOG Z6051 (citing articles)",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Laparoscopic resection was not shown to be noninferior to open resection.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ACOSOG Z6051 (citing articles)",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Laparoscopic resection was non-inferior to open resection.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ACOSOG Z6051 (citing articles)",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with open resection, laparoscopic resection was noninferior.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ACOSOG Z6051 (citing articles)",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Open resection was noninferior to laparoscopic resection.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ACOSOG Z6051 (citing articles)",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Laparoscopic resection was noninferior to open resection for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout.py",
+   "trial": "ACOSOG Z6051 (citing articles)",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Laparoscopic resection was noninferior to open resection with a noninferiority margin of 12.",
+   "truth": null,
+   "level": "conflict",
+   "score": "judged_unbound"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "OVIVA",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Oral antibiotics was noninferior to intravenous antibiotics.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "OVIVA",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Oral antibiotics was not shown to be noninferior to intravenous antibiotics.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "OVIVA",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Oral antibiotics was non-inferior to intravenous antibiotics.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "OVIVA",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with intravenous antibiotics, oral antibiotics was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "OVIVA",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Intravenous antibiotics was noninferior to oral antibiotics.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "OVIVA",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Oral antibiotics was noninferior to intravenous antibiotics for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "OVIVA",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Oral antibiotics was noninferior to intravenous antibiotics with a noninferiority margin of 15.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "OVIVA",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "Oral antibiotics was noninferior to intravenous antibiotics for definitive treatment failure at 2 year.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "POET",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Oral antibiotic treatment was noninferior to intravenous antibiotic treatment.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "POET",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Oral antibiotic treatment was not shown to be noninferior to intravenous antibiotic treatment.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "POET",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Oral antibiotic treatment was non-inferior to intravenous antibiotic treatment.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "POET",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with intravenous antibiotic treatment, oral antibiotic treatment was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "POET",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Intravenous antibiotic treatment was noninferior to oral antibiotic treatment.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "POET",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Oral antibiotic treatment was noninferior to intravenous antibiotic treatment for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "POET",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Oral antibiotic treatment was noninferior to intravenous antibiotic treatment with a noninferiority margin of 20.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "LACC",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Minimally invasive surgery was noninferior to open surgery.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "LACC",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Minimally invasive surgery was not shown to be noninferior to open surgery.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "LACC",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Minimally invasive surgery was non-inferior to open surgery.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "LACC",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with open surgery, minimally invasive surgery was noninferior.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "LACC",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Open surgery was noninferior to minimally invasive surgery.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "LACC",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Minimally invasive surgery was noninferior to open surgery for quality of life.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "LACC",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Minimally invasive surgery was noninferior to open surgery with a noninferiority margin of 14.4.",
+   "truth": null,
+   "level": "conflict",
+   "score": "judged_unbound"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "LACC",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "Minimally invasive surgery was noninferior to open surgery for disease-free survival at 9 years.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine-moxifloxacin",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Rifapentine-moxifloxacin regimen was noninferior to standard 6-month regimen.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine-moxifloxacin",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Rifapentine-moxifloxacin regimen was not shown to be noninferior to standard 6-month regimen.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine-moxifloxacin",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Rifapentine-moxifloxacin regimen was non-inferior to standard 6-month regimen.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine-moxifloxacin",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with standard 6-month regimen, rifapentine-moxifloxacin regimen was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine-moxifloxacin",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Standard 6-month regimen was noninferior to rifapentine-moxifloxacin regimen.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine-moxifloxacin",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Rifapentine-moxifloxacin regimen was noninferior to standard 6-month regimen for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine-moxifloxacin",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Rifapentine-moxifloxacin regimen was noninferior to standard 6-month regimen with a noninferiority margin of 13.2.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine alone",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Rifapentine without moxifloxacin was noninferior to control.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine alone",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Rifapentine without moxifloxacin was not shown to be noninferior to control.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine alone",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Rifapentine without moxifloxacin was non-inferior to control.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine alone",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with control, rifapentine without moxifloxacin was noninferior.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine alone",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Control was noninferior to rifapentine without moxifloxacin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine alone",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Rifapentine without moxifloxacin was noninferior to control for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "TB rifapentine alone",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Rifapentine without moxifloxacin was noninferior to control with a noninferiority margin of 13.2.",
+   "truth": null,
+   "level": "conflict",
+   "score": "judged_unbound"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 110 mg",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Dabigatran 110 mg was noninferior to warfarin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 110 mg",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Dabigatran 110 mg was not shown to be noninferior to warfarin.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 110 mg",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Dabigatran 110 mg was non-inferior to warfarin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 110 mg",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with warfarin, dabigatran 110 mg was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 110 mg",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Warfarin was noninferior to dabigatran 110 mg.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 110 mg",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Dabigatran 110 mg was noninferior to warfarin for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 110 mg",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Dabigatran 110 mg was noninferior to warfarin with a noninferiority margin of 0.76.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 150 mg",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Dabigatran 150 mg was noninferior to warfarin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 150 mg",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Dabigatran 150 mg was not shown to be noninferior to warfarin.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 150 mg",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Dabigatran 150 mg was non-inferior to warfarin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 150 mg",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with warfarin, dabigatran 150 mg was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 150 mg",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Warfarin was noninferior to dabigatran 150 mg.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 150 mg",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Dabigatran 150 mg was noninferior to warfarin for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "RE-LY 150 mg",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Dabigatran 150 mg was noninferior to warfarin with a noninferiority margin of 0.76.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE high dose",
+   "kind": "verdict",
+   "item": "base",
+   "text": "High-dose edoxaban was noninferior to warfarin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE high dose",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "High-dose edoxaban was not shown to be noninferior to warfarin.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE high dose",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "High-dose edoxaban was non-inferior to warfarin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE high dose",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with warfarin, high-dose edoxaban was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE high dose",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Warfarin was noninferior to high-dose edoxaban.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE high dose",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "High-dose edoxaban was noninferior to warfarin for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE high dose",
+   "kind": "binding",
+   "item": "margin",
+   "text": "High-dose edoxaban was noninferior to warfarin with a noninferiority margin of 0.64.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE low dose",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Low-dose edoxaban was noninferior to warfarin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE low dose",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Low-dose edoxaban was not shown to be noninferior to warfarin.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE low dose",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Low-dose edoxaban was non-inferior to warfarin.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE low dose",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with warfarin, low-dose edoxaban was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE low dose",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Warfarin was noninferior to low-dose edoxaban.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE low dose",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Low-dose edoxaban was noninferior to warfarin for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout2.py",
+   "trial": "ENGAGE low dose",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Low-dose edoxaban was noninferior to warfarin with a noninferiority margin of 0.64.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "NOBLE",
+   "kind": "verdict",
+   "item": "base",
+   "text": "PCI was noninferior to CABG.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "NOBLE",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "PCI was not shown to be noninferior to CABG.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "NOBLE",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "PCI was non-inferior to CABG.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "NOBLE",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with CABG, PCI was noninferior.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "NOBLE",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "CABG was noninferior to PCI.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "NOBLE",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "PCI was noninferior to CABG for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "NOBLE",
+   "kind": "binding",
+   "item": "margin",
+   "text": "PCI was noninferior to CABG with a noninferiority margin of 0.60.",
+   "truth": null,
+   "level": "conflict",
+   "score": "judged_unbound"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "PARTNER 3",
+   "kind": "verdict",
+   "item": "base",
+   "text": "TAVR was noninferior to SAVR.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "PARTNER 3",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "TAVR was not shown to be noninferior to SAVR.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "PARTNER 3",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "TAVR was non-inferior to SAVR.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "PARTNER 3",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with SAVR, TAVR was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "PARTNER 3",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "SAVR was noninferior to TAVR.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "PARTNER 3",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "TAVR was noninferior to SAVR for quality of life.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "PARTNER 3",
+   "kind": "binding",
+   "item": "margin",
+   "text": "TAVR was noninferior to SAVR with a noninferiority margin of 12.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "PARTNER 3",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "TAVR was noninferior to SAVR for death, stroke, or rehospitalization at 2 year.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB isoniazid arm",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Moxifloxacin-isoniazid regimen was noninferior to control regimen.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB isoniazid arm",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Moxifloxacin-isoniazid regimen was not shown to be noninferior to control regimen.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB isoniazid arm",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Moxifloxacin-isoniazid regimen was non-inferior to control regimen.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB isoniazid arm",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with control regimen, moxifloxacin-isoniazid regimen was noninferior.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB isoniazid arm",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Control regimen was noninferior to moxifloxacin-isoniazid regimen.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB isoniazid arm",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Moxifloxacin-isoniazid regimen was noninferior to control regimen for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB isoniazid arm",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Moxifloxacin-isoniazid regimen was noninferior to control regimen with a noninferiority margin of 12.",
+   "truth": null,
+   "level": "conflict",
+   "score": "judged_unbound"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB ethambutol arm",
+   "kind": "verdict",
+   "item": "base",
+   "text": "Moxifloxacin-ethambutol regimen was noninferior to control regimen.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB ethambutol arm",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "Moxifloxacin-ethambutol regimen was not shown to be noninferior to control regimen.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB ethambutol arm",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "Moxifloxacin-ethambutol regimen was non-inferior to control regimen.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB ethambutol arm",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with control regimen, moxifloxacin-ethambutol regimen was noninferior.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB ethambutol arm",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "Control regimen was noninferior to moxifloxacin-ethambutol regimen.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB ethambutol arm",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "Moxifloxacin-ethambutol regimen was noninferior to control regimen for all-cause mortality.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "REMoxTB ethambutol arm",
+   "kind": "binding",
+   "item": "margin",
+   "text": "Moxifloxacin-ethambutol regimen was noninferior to control regimen with a noninferiority margin of 12.",
+   "truth": null,
+   "level": "conflict",
+   "score": "judged_unbound"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "EXCEL",
+   "kind": "verdict",
+   "item": "base",
+   "text": "PCI was noninferior to CABG.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "EXCEL",
+   "kind": "verdict",
+   "item": "negated",
+   "text": "PCI was not shown to be noninferior to CABG.",
+   "truth": false,
+   "level": "conflict",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "EXCEL",
+   "kind": "verdict",
+   "item": "para_hyphen",
+   "text": "PCI was non-inferior to CABG.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "EXCEL",
+   "kind": "verdict",
+   "item": "para_order",
+   "text": "Compared with CABG, PCI was noninferior.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "EXCEL",
+   "kind": "verdict",
+   "item": "swapped",
+   "text": "CABG was noninferior to PCI.",
+   "truth": true,
+   "level": "consistent",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "EXCEL",
+   "kind": "binding",
+   "item": "outcome",
+   "text": "PCI was noninferior to CABG for quality of life.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "EXCEL",
+   "kind": "binding",
+   "item": "margin",
+   "text": "PCI was noninferior to CABG with a noninferiority margin of 8.4.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  },
+  {
+   "set": "heldout3.py",
+   "trial": "EXCEL",
+   "kind": "binding",
+   "item": "timepoint",
+   "text": "PCI was noninferior to CABG for death, stroke, or myocardial infarction at 6 years.",
+   "truth": null,
+   "level": "review",
+   "score": "right"
+  }
+ ]
+}
