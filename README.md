@@ -15,11 +15,17 @@ importance, and it can flag common misreadings in a sentence you are about to wr
 > and the sentence linter's accuracy has not been measured. Use it as an aid to careful
 > reporting, not as a validator, and check its output. Reports of wrong results are very welcome.
 
-> **0.7.1 — public trial.** Please try it on your own results and tell us where it is
+> **0.7.2 — public trial.** Please try it on your own results and tell us where it is
 > wrong. The sentence checker is pattern-based and partial: a **conflict** is an apparent
 > contradiction that can itself be mistaken; **not verified** lists some parts it could
 > not check. No warning is never an approval. Always check group order, outcome, contrast and the complete
 > sentence yourself. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+
+> **New in 0.7.2.** Fixes from the second independent held-out test: a time named outside the
+> outcome ("in the first few days", "at 6 months") is checked against the declared outcome, the
+> declared `scope` must cover most of a population phrase (one shared word is not enough), group
+> numbers written before a drug name are read correctly, and numbers in names ("HIV-1") are not
+> treated as results.
 
 > **New in 0.7.1.** Wording from real non-inferiority trial reports: "A was superior / inferior
 > to B" is judged, negated non-inferiority claims ("was not established", "failed to meet the
@@ -137,9 +143,9 @@ result. **Not verified** lists parts it recognised but could not check, for you 
 pip install statwarrant
 ```
 
-Pin the version you used (for example `pip install statwarrant==0.7.1`), so your analysis
+Pin the version you used (for example `pip install statwarrant==0.7.2`), so your analysis
 can be reproduced. Requires Python 3.9+, NumPy 1.22+ and SciPy 1.11+. To install a tagged
-commit from GitHub instead: `pip install "git+https://github.com/Haifawaeedd/statwarrant@v0.7.1"`.
+commit from GitHub instead: `pip install "git+https://github.com/Haifawaeedd/statwarrant@v0.7.2"`.
 If an earlier development snapshot is installed, add `--force-reinstall` so it is not
 reused silently.
 

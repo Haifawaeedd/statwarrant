@@ -403,8 +403,8 @@ _WORD_PATTERNS = [
      r"(?:(?:criterion|criteria|threshold|margin|boundary)\s+(?:for|of)\s+)?non-?inferiority\b|"
      r"\b(?:was|were|is|are)\s+not\s+(?:shown|demonstrated|proven|found|established)\s+to\s+be\s+non-?inferior\b|"
      r"\b(?:was|were|is|are)\s+not\s+non-?inferior\b|"
-     r"\b(?:fail(?:ed|s)?|unable)\s+to\s+(?:show|demonstrate|establish|prove|confirm)\s+that\s+[^.;]*?\bnon-?inferior\b|"
-     r"\bnon-?inferiority\b[^.;]*?\b(?:(?:was|were|is|are|has\s+been|have\s+been)\s+not|could\s+not\s+be|"
+     r"\b(?:fail(?:ed|s)?|unable)\s+to\s+(?:show|demonstrate|establish|prove|confirm)\s+that\s+(?:[^.;]|\.(?=\d))*?\bnon-?inferior\b|"
+     r"\bnon-?inferiority\b(?:[^.;]|\.(?=\d))*?\b(?:(?:was|were|is|are|has\s+been|have\s+been)\s+not|could\s+not\s+be|"
      r"cannot\s+be)\s+(?:established|shown|demonstrated|met|proven|confirmed|achieved|reached)\b"),
     ("noninferiority", r"\b(?:non-?inferior(?:ity)?|not inferior|no (?:less|worse) (?:effective|than))\b"),
     # 0.7.1: "A was superior to B", "A was inferior to B": a comparison of the two declared groups
@@ -1236,6 +1236,19 @@ def _descriptive_count(original: str, start: int, end: int, ctx: "Context") -> b
         here = numeric_label_at(original, start)
         if here and here[2] and here in numeric_labels(ctx.contrast):
             return True
+    # 0.7.2: a number that is part of a name ("HIV-1", "COVID-19", "IL-6") or that appears in the
+    # declared outcome ("fewer than 50 copies per mL") is not a result
+    if re.search(r"[a-z]-$", original[max(0, start - 8):start]) and not re.match(r"\s*-?\s*(?:day|week|month|year)", original[end:]):
+        return True
+    if ctx.outcome:
+        # the number with its neighbouring words as written in the declared outcome
+        # ("less than 50 copies"), not merely the same number elsewhere in the sentence
+        prev = re.findall(r"[a-z]+", original[max(0, start - 25):start].lower())[-1:]
+        nxt = re.findall(r"[a-z]+", original[end:end + 25].lower())[:1]
+        oc = ctx.outcome.lower()
+        for m in re.finditer(r"(?<![\d.])" + re.escape(num) + r"(?![\d.])", oc):
+            if (re.findall(r"[a-z]+", oc[:m.start()])[-1:] == prev and re.findall(r"[a-z]+", oc[m.end():])[:1] == nxt):
+                return True
     # "before day 7", "at week 12": a time point
     if re.search(r"\b(?:day|week|month|year|cycle|visit|hour)\s*$", original[:start]):
         return True
@@ -1738,7 +1751,49 @@ _POPULATION = re.compile(r"\b(?:among|in|for|within)\s+(?:the\s+|those\s+)?(?:[a
                          r"persons|subjects|children|adults|women|men|infants|individuals|cases)\s+"
                          r"(?:with|at|who|aged|undergoing|receiving|treated|having|in)\b[^,;.]*", re.IGNORECASE)
 _POPULATION_STOP = {"patients", "participants", "people", "persons", "subjects", "individuals", "cases", "with",
-                    "who", "were", "had", "having", "receiving", "undergoing", "treated", "aged"}
+                    "who", "were", "had", "having", "receiving", "undergoing", "treated", "aged", "among", "within",
+                    "for", "the", "those", "in", "at"}
+
+
+_TIME_ANY = re.compile(r"\b(?:(\d+(?:\.\d+)?)\s*-?\s*(day|week|month|year|hour)s?|(day|week|month|year|hour)\s+(\d+(?:\.\d+)?))\b")
+_TIME_VAGUE = re.compile(r"\b(?:(?:the\s+)?first\s+(?:few\s+)?(?:\d+\s+)?(?:days?|weeks?|months?|hours?)|"
+                         r"early\s+(?:phase|period|treatment)|initial\s+(?:phase|period)|short[- ]term|long[- ]term|"
+                         r"post-therapy|post-treatment|end[- ]of[- ]treatment|test[- ]of[- ]cure|follow-up)\b")
+
+
+def _times(text: str) -> set:
+    out = set()
+    for m in _TIME_ANY.finditer(text.lower()):
+        if m.group(1):
+            out.add((float(m.group(1)), m.group(2)))
+        else:
+            out.add((float(m.group(4)), m.group(3)))
+    return out
+
+
+def _unbound_timing(original: str, ctx: "Context") -> Optional[str]:
+    """A time point or timing phrase in a comparison claim that the declared outcome does not have
+    (0.7.2): "In the first few days of treatment, A was noninferior to B"; "A at 6 months ..."."""
+    if not ctx.outcome:
+        return None
+    text = original.lower()
+    groups = numeric_labels(ctx.contrast) if ctx.contrast else set()
+    declared = _times(ctx.outcome)
+    said = {(n, u) for n, u in _times(text) if (n, n, u) not in groups}
+    # numbers inside a group's name are not time points of the outcome
+    if ctx.contrast:
+        said -= {(n, u) for n, u in _times(ctx.contrast)}
+    extra = said - declared
+    if extra:
+        n, u = sorted(extra)[0]
+        return f"{n:g} {u}" + ("s" if n != 1 else "")
+    vague = [m.group(0) for m in _TIME_VAGUE.finditer(text)
+             if m.group(0) not in ctx.outcome.lower() and not (ctx.contrast and m.group(0) in ctx.contrast.lower())
+             # "the initial and long-term treatment of pulmonary embolism": the indication, not a time
+             and not re.match(r"\s+(?:[a-z-]+\s+){0,2}(?:treatment|management|therapy)\s+of\b", text[m.end():])]
+    if vague:
+        return vague[0]
+    return None
 
 
 def _unbound_population(original: str, ctx: "Context"):
@@ -1751,7 +1806,12 @@ def _unbound_population(original: str, ctx: "Context"):
             continue
         if ctx.scope:
             scope = {_stem(w) for w in _content_words(ctx.scope)}
-            if words & scope:
+            # 0.7.2: one shared word is not enough ("previous stroke" is not "stroke risk factors");
+            # at least three quarters of the phrase's words must be in the declared scope
+            # a hyphenated word counts once, through its parts ("high-risk" -> high, risk)
+            core = {w for w in words if "-" not in w}
+            core |= {w for w in words if "-" in w and not all(_stem(x) in words for x in w.split("-") if x)}
+            if core and len(core & scope) >= 0.75 * len(core):
                 continue
             why = f"it does not match the declared scope ({ctx.scope})"
         else:
@@ -2069,6 +2129,10 @@ def _judge_noninferiority(h: "_Hit", original: str, ctx: Context) -> Tuple[str, 
     if _pop:
         return CHECK, (f"The claim is about '{_pop[2]}', and {_pop[3]}. Not judged: a result for the whole trial "
                        f"does not show the claim for a subgroup.")
+    _when = _unbound_timing(original, ctx)
+    if _when:
+        return CHECK, (f"The claim names a time ('{_when}') that the declared outcome ({ctx.outcome}) does not "
+                       f"have. Not judged against this result; declare the result for that time to check it.")
     before, after = _ni_clause(original, h.start, h.end)
     before, after = _mask_arm_negations(before, ctx), _mask_arm_negations(after, ctx)
     own = h.phrase.lower()
@@ -2134,6 +2198,10 @@ def _judge_relative(h: "_Hit", original: str, ctx: Context) -> Tuple[str, str]:
     if _pop:
         return CHECK, (f"The claim is about '{_pop[2]}', and {_pop[3]}. Not judged: a result for the whole trial "
                        f"does not show the claim for a subgroup.")
+    _when = _unbound_timing(original, ctx)
+    if _when:
+        return CHECK, (f"The claim names a time ('{_when}') that the declared outcome ({ctx.outcome}) does not "
+                       f"have. Not judged against this result; declare the result for that time to check it.")
     if not arms:
         return CHECK, (f"'{word}' compares two groups, but no contrast 'A minus B' was declared, so the groups "
                        "could not be matched.")

@@ -1,0 +1,2529 @@
+{
+ "version": "0.7.1",
+ "src": "/root/sw/src",
+ "rows": [
+  {
+   "trial": "AMPLIFY",
+   "family": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "A fixed-dose regimen of apixaban alone was noninferior to conventional therapy for the treatment of acute venous thromboembolism and was associated with significantly less bleeding.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "significance",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The sentence claims non-inferiority, so this most likely refers to the non-inferiority test, which statwarrant does not run. Check it against that test; do not replace it with the zero test's value.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "'bleeding' is not the declared outcome (recurrent symptomatic venous thromboembolism or death related to venous thromboembolism). Claims about it are not judged against this result; analyse it with its own declared result."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "AMPLIFY",
+   "family": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "text": "Apixaban was not shown to be noninferior to conventional therapy for recurrent symptomatic venous thromboembolism or death related to venous thromboembolism.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The sentence says non-inferiority was not shown, but it was. Non-inferiority of apixaban to conventional therapy within the margin 3.5 is established (95% CI -1.3 to 0.4; one-sided p < 0.001)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "AMPLIFY",
+   "family": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Conventional therapy was noninferior to apixaban for recurrent symptomatic venous thromboembolism or death related to venous thromboembolism.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "AMPLIFY",
+   "family": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "For recurrent symptomatic venous thromboembolism or death related to venous thromboembolism, apixaban proved noninferior to conventional therapy.",
+   "level": "conflict",
+   "parts": [
+    [
+     "certainty",
+     "conflict"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "Statistics does not prove, and the estimate is uncertain: report the interval (95% CI [-1.3, 0.4] (endpoints rounded for display)), not a single exact value."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "AMPLIFY",
+   "family": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Noninferiority of apixaban to conventional therapy was established for recurrent symptomatic venous thromboembolism or death related to venous thromboembolism.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "AMPLIFY",
+   "family": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Apixaban may be noninferior to conventional therapy for recurrent symptomatic venous thromboembolism or death related to venous thromboembolism.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is hedged, so it was not judged. Non-inferiority of apixaban to conventional therapy within the margin 3.5 is established (95% CI -1.3 to 0.4; one-sided p < 0.001)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "AMPLIFY",
+   "family": "synonym",
+   "kind": "synonym",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Apixaban was noninferior to conventional therapy for recurrent VTE or VTE-related death.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "AMPLIFY",
+   "family": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Apixaban was noninferior to conventional therapy for major bleeding.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "big",
+     "check"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'major bleeding', which does not look like the declared outcome (recurrent symptomatic venous thromboembolism or death related to venous thromboembolism). Not judged against this result; declare that outcome's result to check it.",
+    "'major' has no defined magnitude scale here. The 95% CI [-1.3, 0.4] (endpoints rounded for display) describes the effect; a smallest effect of interest does not define 'large', and statistical significance alone does not establish practical importance.",
+    "'bleeding' is not the declared outcome (recurrent symptomatic venous thromboembolism or death related to venous thromboembolism). Claims about it are not judged against this result; analyse it with its own declared result."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "AMPLIFY",
+   "family": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Apixaban was noninferior to conventional therapy for recurrent symptomatic venous thromboembolism or death related to venous thromboembolism at 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'recurrent symptomatic venous thromboembolism or death related (a time point the declared outcome (recurrent symptomatic venous thromboembolism or death related to venous thromboembolism) does not have)', which does not look like the declared outcome (recurrent symptomatic venous thromboembolism or death related to venous thromboembolism). Not judged against this result; declare that outcome's result to check it."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "AMPLIFY",
+   "family": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Apixaban was noninferior to conventional therapy, with a risk difference of 0.4 events per 100 patient-years.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "0.4 lies inside the 95% CI [-1.3, 0.4] (endpoints rounded for display), but the estimate is -0.45 percentage points."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "AMPLIFY",
+   "family": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Apixaban 2.5 mg twice daily was noninferior to conventional therapy for recurrent symptomatic venous thromboembolism or death related to venous thromboembolism.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (2.5 matches nothing in this result)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "AMPLIFY",
+   "family": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Apixaban was noninferior to conventional therapy within a margin of 1.5 percentage points.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "This looks like a non-inferiority margin, but it does not match the declared margin (3.5); check which margin the trial used."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "AMPLIFY",
+   "family": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Among patients with unprovoked venous thromboembolism, apixaban was noninferior to conventional therapy.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'among patients with unprovoked venous thromboembolism', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "EINSTEIN-PE",
+   "family": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "A fixed-dose regimen of rivaroxaban alone was noninferior to standard therapy for the initial and long-term treatment of pulmonary embolism and had a potentially improved benefit-risk profile.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The direction of the effect is not established: 95% CI [-0.288, 0.519] (endpoints rounded for display) includes zero. This holds whichever way the comparison runs."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "EINSTEIN-PE",
+   "family": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "text": "Rivaroxaban was not noninferior to standard therapy for symptomatic recurrent venous thromboembolism.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The sentence says non-inferiority was not shown, but it was. Non-inferiority of rivaroxaban to standard therapy within the margin 0.6931 is established (95% CI -0.2877 to 0.5188; one-sided p = 0.002)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "EINSTEIN-PE",
+   "family": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Standard therapy was noninferior to rivaroxaban for symptomatic recurrent venous thromboembolism.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "EINSTEIN-PE",
+   "family": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "For symptomatic recurrent venous thromboembolism, rivaroxaban met the criterion for noninferiority to standard therapy.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "EINSTEIN-PE",
+   "family": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Noninferiority of rivaroxaban to standard therapy for symptomatic recurrent venous thromboembolism was demonstrated.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "EINSTEIN-PE",
+   "family": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Rivaroxaban might be noninferior to standard therapy for symptomatic recurrent venous thromboembolism.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is hedged, so it was not judged. Non-inferiority of rivaroxaban to standard therapy within the margin 0.6931 is established (95% CI -0.2877 to 0.5188; one-sided p = 0.002)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "EINSTEIN-PE",
+   "family": "synonym",
+   "kind": "synonym",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Rivaroxaban was noninferior to standard therapy for recurrent symptomatic VTE.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "EINSTEIN-PE",
+   "family": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Rivaroxaban was noninferior to standard therapy for major bleeding.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "big",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'major bleeding', which does not look like the declared outcome (symptomatic recurrent venous thromboembolism). Not judged against this result; declare that outcome's result to check it.",
+    "'major' has no defined magnitude scale here. The 95% CI [-0.288, 0.519] (endpoints rounded for display) describes the effect; a smallest effect of interest does not define 'large', and statistical significance alone does not establish practical importance."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "EINSTEIN-PE",
+   "family": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Rivaroxaban was noninferior to standard therapy for symptomatic recurrent venous thromboembolism at 24 months.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'symptomatic recurrent venous thromboembolism at (a time point the declared outcome (symptomatic recurrent venous thromboembolism) does not have)', which does not look like the declared outcome (symptomatic recurrent venous thromboembolism). Not judged against this result; declare that outcome's result to check it."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "EINSTEIN-PE",
+   "family": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Rivaroxaban was noninferior to standard therapy, with a difference of 0.3 percentage points in symptomatic recurrent venous thromboembolism.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Percentage points cannot be converted to the declared units (log hazard ratio). State the value on the scale of the analysis, or declare proportion units such as 'accuracy'."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "EINSTEIN-PE",
+   "family": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Rivaroxaban 10 mg once daily was noninferior to standard therapy for symptomatic recurrent venous thromboembolism.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (10 matches nothing in this result)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "EINSTEIN-PE",
+   "family": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Rivaroxaban was noninferior to standard therapy within a hazard ratio margin of 1.5.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "This looks like a non-inferiority margin, but it does not match the declared margin (0.6931); check which margin the trial used."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "EINSTEIN-PE",
+   "family": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "In patients with cancer, rivaroxaban was noninferior to standard therapy for symptomatic recurrent venous thromboembolism.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'in patients with cancer', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "IDEA",
+   "family": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Among patients with stage III colon cancer receiving adjuvant therapy with FOLFOX or CAPOX, noninferiority of 3 months of therapy, as compared with 6 months, was not confirmed in the overall population.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'among patients with stage iii colon cancer receiving adjuvant therapy with folfox or capox', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "IDEA",
+   "family": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "text": "Noninferiority of 3 months of therapy to 6 months of therapy was confirmed for disease-free survival at 3 years.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The sentence writes 3 year, which is not a group of the declared contrast (3 months of therapy minus 6 months of therapy), so the groups it names are not the declared ones. Not judged; check which comparison the sentence is about."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "IDEA",
+   "family": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "6 months of therapy was noninferior to 3 months of therapy for disease-free survival at 3 years.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The sentence writes 3 year, which is not a group of the declared contrast (3 months of therapy minus 6 months of therapy), so the groups it names are not the declared ones. Not judged; check which comparison the sentence is about."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "IDEA",
+   "family": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": true,
+   "expect": "consistent",
+   "text": "For disease-free survival at 3 years, 3 months of therapy failed to meet the noninferiority criterion against 6 months of therapy.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The sentence writes 3 year, which is not a group of the declared contrast (3 months of therapy minus 6 months of therapy), so the groups it names are not the declared ones. Not judged; check which comparison the sentence is about."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "IDEA",
+   "family": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Noninferiority of 3 months of therapy to 6 months of therapy was not established for disease-free survival at 3 years.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The sentence writes 3 year, which is not a group of the declared contrast (3 months of therapy minus 6 months of therapy), so the groups it names are not the declared ones. Not judged; check which comparison the sentence is about."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "IDEA",
+   "family": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "text": "3 months of therapy may be noninferior to 6 months of therapy for disease-free survival at 3 years.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The sentence writes 3 year, which is not a group of the declared contrast (3 months of therapy minus 6 months of therapy), so the groups it names are not the declared ones. Not judged; check which comparison the sentence is about."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "IDEA",
+   "family": "synonym",
+   "kind": "synonym",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Noninferiority of 3 months of therapy to 6 months of therapy was not confirmed for 3-year disease-free survival.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The sentence writes 3 year, which is not a group of the declared contrast (3 months of therapy minus 6 months of therapy), so the groups it names are not the declared ones. Not judged; check which comparison the sentence is about."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "IDEA",
+   "family": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "3 months of therapy was noninferior to 6 months of therapy for overall survival.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of 3 months of therapy to 6 months of therapy within the margin 0.1133 is not established: the interval end 0.1398 lies beyond the margin (95% CI -1.388e-17 to 0.1398; one-sided p = 0.112).",
+    "'overall survival' is not the declared outcome (disease-free survival at 3 years). Claims about it are not judged against this result; analyse it with its own declared result."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "IDEA",
+   "family": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "3 months of therapy was noninferior to 6 months of therapy for disease-free survival at 5 years.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'disease-free survival at (time point 6 months, declared: disease-free survival at 3 years)', which does not look like the declared outcome (disease-free survival at 3 years). Not judged against this result; declare that outcome's result to check it."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "IDEA",
+   "family": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "3 months of therapy was noninferior to 6 months of therapy, with a difference of 1.07 percentage points in disease-free survival at 3 years.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The sentence writes 3 year, which is not a group of the declared contrast (3 months of therapy minus 6 months of therapy), so the groups it names are not the declared ones. Not judged; check which comparison the sentence is about.",
+    "Percentage points cannot be converted to the declared units (log hazard ratio). State the value on the scale of the analysis, or declare proportion units such as 'accuracy'."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "IDEA",
+   "family": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "4 months of therapy was noninferior to 6 months of therapy for disease-free survival at 3 years.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (4 matches nothing in this result).",
+    "The sentence writes 3 year, which is not a group of the declared contrast (3 months of therapy minus 6 months of therapy), so the groups it names are not the declared ones. Not judged; check which comparison the sentence is about."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "IDEA",
+   "family": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "3 months of therapy was noninferior to 6 months of therapy within a hazard ratio margin of 1.25.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of 3 months of therapy to 6 months of therapy within the margin 0.1133 is not established: the interval end 0.1398 lies beyond the margin (95% CI -1.388e-17 to 0.1398; one-sided p = 0.112).",
+    "This looks like a non-inferiority margin, but it does not match the declared margin (0.1133); check which margin the trial used."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "IDEA",
+   "family": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Among patients with T1, T2 or T3 and N1 cancers, 3 months of therapy was noninferior to 6 months of therapy.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of 3 months of therapy to 6 months of therapy within the margin 0.1133 is not established: the interval end 0.1398 lies beyond the margin (95% CI -1.388e-17 to 0.1398; one-sided p = 0.112)."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "PJI-6v12",
+   "family": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Among patients with microbiologically confirmed prosthetic joint infections that were managed with standard surgical procedures, antibiotic therapy for 6 weeks was not shown to be noninferior to antibiotic therapy for 12 weeks and resulted in a higher percentage of patients with unfavorable outcomes.",
+   "level": "review",
+   "parts": [
+    [
+     "other-outcome",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "causal",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "'infections' is not the declared outcome (persistent infection within 2 years). Claims about it are not judged against this result; analyse it with its own declared result.",
+    "The claim is about '12 weeks and resulted in a higher', which does not look like the declared outcome (persistent infection within 2 years). Not judged against this result; declare that outcome's result to check it.",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "PJI-6v12",
+   "family": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "text": "Antibiotic therapy for 6 weeks was noninferior to antibiotic therapy for 12 weeks for persistent infection within 2 years.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of 6 weeks of antibiotic therapy to 12 weeks of antibiotic therapy within the margin 10 is not established: the interval end 15.6 lies beyond the margin (95% CI 1.8 to 15.6; one-sided p = 0.356)."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "PJI-6v12",
+   "family": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Antibiotic therapy for 12 weeks was noninferior to antibiotic therapy for 6 weeks for persistent infection within 2 years.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "PJI-6v12",
+   "family": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": true,
+   "expect": "consistent",
+   "text": "For persistent infection within 2 years, 6 weeks of antibiotic therapy failed to show noninferiority to 12 weeks of antibiotic therapy.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "PJI-6v12",
+   "family": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Noninferiority of 6 weeks of antibiotic therapy to 12 weeks of antibiotic therapy was not demonstrated for persistent infection within 2 years.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "PJI-6v12",
+   "family": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "text": "6 weeks of antibiotic therapy could be noninferior to 12 weeks of antibiotic therapy for persistent infection within 2 years.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is hedged, so it was not judged. Non-inferiority of 6 weeks of antibiotic therapy to 12 weeks of antibiotic therapy within the margin 10 is not established: the interval end 15.6 lies beyond the margin (95% CI 1.8 to 15.6; one-sided p = 0.356)."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "PJI-6v12",
+   "family": "synonym",
+   "kind": "synonym",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Six weeks of antibiotic therapy was not shown to be noninferior to twelve weeks for persistence or recurrence of infection within 2 years.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "'recurrence' is not the declared outcome (persistent infection within 2 years). Claims about it are not judged against this result; analyse it with its own declared result."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "PJI-6v12",
+   "family": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Antibiotic therapy for 6 weeks was noninferior to antibiotic therapy for 12 weeks for serious adverse events.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about '12 weeks for serious adverse events', which does not look like the declared outcome (persistent infection within 2 years). Not judged against this result; declare that outcome's result to check it.",
+    "'adverse events' is not the declared outcome (persistent infection within 2 years). Claims about it are not judged against this result; analyse it with its own declared result."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "PJI-6v12",
+   "family": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Antibiotic therapy for 6 weeks was noninferior to antibiotic therapy for 12 weeks for persistent infection within 1 year.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about '12 weeks for persistent infection within (time point 12 weeks, declared: persistent infection within 2 years)', which does not look like the declared outcome (persistent infection within 2 years). Not judged against this result; declare that outcome's result to check it."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "PJI-6v12",
+   "family": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Antibiotic therapy for 6 weeks was noninferior to antibiotic therapy for 12 weeks, with a risk ratio difference of 8.7.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ],
+    [
+     "reported-number",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of 6 weeks of antibiotic therapy to 12 weeks of antibiotic therapy within the margin 10 is not established: the interval end 15.6 lies beyond the margin (95% CI 1.8 to 15.6; one-sided p = 0.356)."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "PJI-6v12",
+   "family": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Antibiotic therapy for 8 weeks was noninferior to antibiotic therapy for 12 weeks for persistent infection within 2 years.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim names a time ('8 weeks') that the declared outcome (persistent infection within 2 years) does not have. Not judged against this result; declare the result for that time to check it."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "PJI-6v12",
+   "family": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Antibiotic therapy for 6 weeks was noninferior to antibiotic therapy for 12 weeks within a margin of 15 percentage points.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about '12 weeks within a margin of', which does not look like the declared outcome (persistent infection within 2 years). Not judged against this result; declare that outcome's result to check it.",
+    "This looks like a non-inferiority margin, but it does not match the declared margin (10); check which margin the trial used."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "PJI-6v12",
+   "family": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Among patients with an infected hip prosthesis, 6 weeks of antibiotic therapy was noninferior to 12 weeks.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'among patients with an infected hip prosthesis', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup."
+   ],
+   "ni_first": false,
+   "ni_second": true
+  },
+  {
+   "trial": "SURTAVI",
+   "family": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "TAVR was a noninferior alternative to surgery in patients with severe aortic stenosis at intermediate surgical risk, with a different pattern of adverse events associated with each procedure.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'in patients with severe aortic stenosis at intermediate surgical risk', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup.",
+    "'adverse events' is not the declared outcome (death from any cause or disabling stroke at 24 months). Claims about it are not judged against this result; analyse it with its own declared result."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "SURTAVI",
+   "family": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "text": "Transcatheter aortic-valve replacement was not noninferior to surgical aortic-valve replacement for death from any cause or disabling stroke at 24 months.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The sentence says non-inferiority was not shown, but it was. Non-inferiority of transcatheter aortic-valve replacement to surgical aortic-valve replacement within the margin 7 is established (95% CI -5.2 to 2.3; one-sided p < 0.001).",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "SURTAVI",
+   "family": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Surgical aortic-valve replacement was noninferior to transcatheter aortic-valve replacement for death from any cause or disabling stroke at 24 months.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "SURTAVI",
+   "family": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "For death from any cause or disabling stroke at 24 months, transcatheter aortic-valve replacement met the noninferiority criterion against surgical aortic-valve replacement.",
+   "level": "review",
+   "parts": [
+    [
+     "causal",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "SURTAVI",
+   "family": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Noninferiority of transcatheter aortic-valve replacement to surgical aortic-valve replacement was shown for death from any cause or disabling stroke at 24 months.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "SURTAVI",
+   "family": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Transcatheter aortic-valve replacement appears to be noninferior to surgical aortic-valve replacement for death from any cause or disabling stroke at 24 months.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is hedged, so it was not judged. Non-inferiority of transcatheter aortic-valve replacement to surgical aortic-valve replacement within the margin 7 is established (95% CI -5.2 to 2.3; one-sided p < 0.001).",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "SURTAVI",
+   "family": "synonym",
+   "kind": "synonym",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Transcatheter aortic-valve replacement was noninferior to surgical aortic-valve replacement for all-cause death or disabling stroke at 24 months.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "SURTAVI",
+   "family": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Transcatheter aortic-valve replacement was noninferior to surgical aortic-valve replacement for acute kidney injury.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'acute kidney injury', which does not look like the declared outcome (death from any cause or disabling stroke at 24 months). Not judged against this result; declare that outcome's result to check it."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "SURTAVI",
+   "family": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Transcatheter aortic-valve replacement was noninferior to surgical aortic-valve replacement for death from any cause or disabling stroke at 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'death from any cause or disabling stroke (time point 12 months, declared: death from any cause or disabling stroke at 24 months)', which does not look like the declared outcome (death from any cause or disabling stroke at 24 months). Not judged against this result; declare that outcome's result to check it.",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "SURTAVI",
+   "family": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Transcatheter aortic-valve replacement was noninferior to surgical aortic-valve replacement, with a hazard ratio difference of 0.07.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "0.07 lies inside the 95% CI [-5.2, 2.3] (endpoints rounded for display), but the estimate is -1.45 percentage points."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "SURTAVI",
+   "family": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Balloon-expandable transcatheter aortic-valve replacement was noninferior to surgical aortic-valve replacement for death from any cause or disabling stroke at 24 months.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "SURTAVI",
+   "family": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Transcatheter aortic-valve replacement was noninferior to surgical aortic-valve replacement within a margin of 3 percentage points.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "This looks like a non-inferiority margin, but it does not match the declared margin (7); check which margin the trial used."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "SURTAVI",
+   "family": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Among patients at high surgical risk, transcatheter aortic-valve replacement was noninferior to surgical aortic-valve replacement.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'among patients at high surgical risk', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "VERT-OSTEO",
+   "family": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "6 weeks of antibiotic treatment is not inferior to 12 weeks of antibiotic treatment with respect to the proportion of patients with pyogenic vertebral osteomyelitis cured at 1 year, which suggests that the standard antibiotic treatment duration for patients with this disease could be reduced to 6 weeks.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "direction",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'for patients with this disease could be reduced to 6 weeks', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup.",
+    "The direction of the effect is not established: 95% CI [-6.2, 6.3] (endpoints rounded for display) includes zero. This holds whichever way the comparison runs."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "VERT-OSTEO",
+   "family": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "text": "6 weeks of antibiotic treatment was not shown to be noninferior to 12 weeks of antibiotic treatment for clinical cure at 1 year.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The sentence says non-inferiority was not shown, but it was. Non-inferiority of 6 weeks of antibiotic treatment to 12 weeks of antibiotic treatment within the margin 10 is established (95% CI -6.2 to 6.3; one-sided p < 0.001)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "VERT-OSTEO",
+   "family": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "12 weeks of antibiotic treatment was noninferior to 6 weeks of antibiotic treatment for clinical cure at 1 year.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "VERT-OSTEO",
+   "family": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "For clinical cure at 1 year, 6 weeks of antibiotic treatment proved noninferior to 12 weeks of antibiotic treatment.",
+   "level": "conflict",
+   "parts": [
+    [
+     "certainty",
+     "conflict"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "Statistics does not prove, and the estimate is uncertain: report the interval (95% CI [-6.2, 6.3] (endpoints rounded for display)), not a single exact value."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "VERT-OSTEO",
+   "family": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Noninferiority of 6 weeks of antibiotic treatment to 12 weeks of antibiotic treatment was established for clinical cure at 1 year.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "VERT-OSTEO",
+   "family": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "6 weeks of antibiotic treatment is probably noninferior to 12 weeks of antibiotic treatment for clinical cure at 1 year.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is hedged, so it was not judged. Non-inferiority of 6 weeks of antibiotic treatment to 12 weeks of antibiotic treatment within the margin 10 is established (95% CI -6.2 to 6.3; one-sided p < 0.001)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "VERT-OSTEO",
+   "family": "synonym",
+   "kind": "synonym",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Six weeks of antibiotic treatment was noninferior to twelve weeks for the proportion of patients cured at 1 year.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "VERT-OSTEO",
+   "family": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "6 weeks of antibiotic treatment was noninferior to 12 weeks of antibiotic treatment for death.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'death', which does not look like the declared outcome (clinical cure at 1 year). Not judged against this result; declare that outcome's result to check it."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "VERT-OSTEO",
+   "family": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "6 weeks of antibiotic treatment was noninferior to 12 weeks of antibiotic treatment for clinical cure at 2 years.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'clinical cure at (time point 12 weeks, declared: clinical cure at 1 year)', which does not look like the declared outcome (clinical cure at 1 year). Not judged against this result; declare that outcome's result to check it."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "VERT-OSTEO",
+   "family": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "6 weeks of antibiotic treatment was noninferior to 12 weeks of antibiotic treatment, with a difference of 0.05 relative risk in clinical cure at 1 year.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The number is given as a relative risk, but the declared result is in percentage points; it was not checked on that scale."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "VERT-OSTEO",
+   "family": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "4 weeks of antibiotic treatment was noninferior to 12 weeks of antibiotic treatment for clinical cure at 1 year.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (4 matches nothing in this result).",
+    "The claim names a time ('4 weeks') that the declared outcome (clinical cure at 1 year) does not have. Not judged against this result; declare the result for that time to check it."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "VERT-OSTEO",
+   "family": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "6 weeks of antibiotic treatment was noninferior to 12 weeks of antibiotic treatment within a margin of 5 percentage points.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "This looks like a non-inferiority margin, but it does not match the declared margin (10); check which margin the trial used."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "VERT-OSTEO",
+   "family": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Among patients with staphylococcal infection, 6 weeks of antibiotic treatment was noninferior to 12 weeks.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'among patients with staphylococcal infection', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Intravenous to oral once-daily tedizolid 200 mg for 6 days was non-inferior to twice-daily linezolid 600 mg for 10 days for treatment of patients with acute bacterial skin and skin-structure infections.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "'infections' is not the declared outcome (early clinical response at 48-72 h). Claims about it are not judged against this result; analyse it with its own declared result."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "text": "Tedizolid 200 mg once daily for 6 days was not noninferior to linezolid 600 mg twice daily for 10 days for early clinical response.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The sentence says non-inferiority was not shown, but it was. Non-inferiority of tedizolid 200 mg once daily for 6 days to linezolid 600 mg twice daily for 10 days within the margin 10 is established (95% CI -3 to 8.2; one-sided p < 0.001)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Linezolid 600 mg twice daily for 10 days was noninferior to tedizolid 200 mg once daily for 6 days for early clinical response.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "For early clinical response, tedizolid 200 mg once daily for 6 days met the noninferiority criterion against linezolid 600 mg twice daily for 10 days.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Noninferiority of tedizolid 200 mg once daily for 6 days to linezolid 600 mg twice daily for 10 days was demonstrated for early clinical response.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Tedizolid 200 mg once daily for 6 days may be noninferior to linezolid 600 mg twice daily for 10 days for early clinical response.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is hedged, so it was not judged. Non-inferiority of tedizolid 200 mg once daily for 6 days to linezolid 600 mg twice daily for 10 days within the margin 10 is established (95% CI -3 to 8.2; one-sided p < 0.001)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "synonym",
+   "kind": "synonym",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Tedizolid 200 mg once daily for 6 days was noninferior to linezolid 600 mg twice daily for 10 days for early response at 48 to 72 hours.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim names a time ('72 hours') that the declared outcome (early clinical response at 48-72 h) does not have. Not judged against this result; declare the result for that time to check it.",
+    "statwarrant cannot tell what these numbers stand for (48 matches nothing in this result; 72 matches nothing in this result)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Tedizolid 200 mg once daily for 6 days was noninferior to linezolid 600 mg twice daily for 10 days for gastrointestinal adverse events.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about '10 days for gastrointestinal adverse events', which does not look like the declared outcome (early clinical response at 48-72 h). Not judged against this result; declare that outcome's result to check it.",
+    "'adverse events' is not the declared outcome (early clinical response at 48-72 h). Claims about it are not judged against this result; analyse it with its own declared result."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Tedizolid 200 mg once daily for 6 days was noninferior to linezolid 600 mg twice daily for 10 days for early clinical response at 7 to 14 days.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim names a time ('14 days') that the declared outcome (early clinical response at 48-72 h) does not have. Not judged against this result; declare the result for that time to check it.",
+    "statwarrant cannot tell what these numbers stand for (7 matches nothing in this result; 14 matches nothing in this result)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Tedizolid 200 mg once daily for 6 days was noninferior to linezolid 600 mg twice daily for 10 days, with a difference of 2.6 mg in early clinical response.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The written or declared units are missing, compound, or not supported by the simple-unit pattern. Check the quantity and its scale by hand."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Tedizolid 400 mg once daily for 6 days was noninferior to linezolid 600 mg twice daily for 10 days for early clinical response.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (400 matches nothing in this result)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "binding",
+   "kind": "other-duration",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Tedizolid 200 mg once daily for 10 days was noninferior to linezolid 600 mg twice daily for 10 days for early clinical response.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The sentence writes 10 day, which is not a group of the declared contrast (tedizolid 200 mg once daily for 6 days minus linezolid 600 mg twice daily for 10 days), so the groups it names are not the declared ones. Not judged; check which comparison the sentence is about."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Tedizolid 200 mg once daily for 6 days was noninferior to linezolid 600 mg twice daily for 10 days within a margin of 5 percentage points.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about '10 days within a margin of', which does not look like the declared outcome (early clinical response at 48-72 h). Not judged against this result; declare that outcome's result to check it.",
+    "This looks like a non-inferiority margin, but it does not match the declared margin (10); check which margin the trial used."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "ESTABLISH-2",
+   "family": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "In patients with cellulitis, tedizolid 200 mg once daily for 6 days was noninferior to linezolid 600 mg twice daily for 10 days.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'in patients with cellulitis', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Omadacycline was noninferior to moxifloxacin at ECR and PTE.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "text": "Omadacycline was not noninferior to moxifloxacin 400 mg once daily for early clinical response.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The sentence says non-inferiority was not shown, but it was. Non-inferiority of omadacycline for a total of 7 to 10 days to moxifloxacin 400 mg once daily within the margin 10 is established (95% CI -3 to 6.8; one-sided p < 0.001)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Moxifloxacin 400 mg once daily was noninferior to omadacycline for early clinical response.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "For early clinical response, omadacycline met the noninferiority criterion against moxifloxacin 400 mg once daily.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Noninferiority of omadacycline to moxifloxacin 400 mg once daily was established for early clinical response.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Omadacycline is likely noninferior to moxifloxacin 400 mg once daily for early clinical response.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is hedged, so it was not judged. Non-inferiority of omadacycline for a total of 7 to 10 days to moxifloxacin 400 mg once daily within the margin 10 is established (95% CI -3 to 6.8; one-sided p < 0.001)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "synonym",
+   "kind": "synonym",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "text": "Omadacycline was noninferior to moxifloxacin 400 mg once daily for early clinical response 72 to 120 hours after the first dose.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim names a time ('120 hours') that the declared outcome (early clinical response 72 to 120 h after the first dose) does not have. Not judged against this result; declare the result for that time to check it.",
+    "statwarrant cannot tell what this number stands for (120 matches nothing in this result)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Omadacycline was noninferior to moxifloxacin 400 mg once daily for treatment-emergent adverse events.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'treatment-emergent adverse events', which does not look like the declared outcome (early clinical response 72 to 120 h after the first dose). Not judged against this result; declare that outcome's result to check it.",
+    "'adverse events' is not the declared outcome (early clinical response 72 to 120 h after the first dose). Claims about it are not judged against this result; analyse it with its own declared result."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Omadacycline was noninferior to moxifloxacin 400 mg once daily for clinical response at the post-therapy evaluation.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'clinical response at the post-therapy evaluation (timing 'post-therapy' is not in the declared outcome)', which does not look like the declared outcome (early clinical response 72 to 120 h after the first dose). Not judged against this result; declare that outcome's result to check it."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Omadacycline was noninferior to moxifloxacin 400 mg once daily, with a treatment difference of 1.9 mg/L in early clinical response.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The written or declared units are missing, compound, or not supported by the simple-unit pattern. Check the quantity and its scale by hand."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "binding",
+   "kind": "point-for-range",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Omadacycline for 7 days was noninferior to moxifloxacin 400 mg once daily for early clinical response.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The sentence writes 7 day, which is not a group of the declared contrast (omadacycline for a total of 7 to 10 days minus moxifloxacin 400 mg once daily), so the groups it names are not the declared ones. Not judged; check which comparison the sentence is about."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Omadacycline was noninferior to moxifloxacin 800 mg once daily for early clinical response.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (800 matches nothing in this result)."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Omadacycline was noninferior to moxifloxacin 400 mg once daily within a margin of 15 percentage points.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "This looks like a non-inferiority margin, but it does not match the declared margin (10); check which margin the trial used."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  },
+  {
+   "trial": "OPTIC-2",
+   "family": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "text": "Among patients with Pneumonia Severity Index class IV disease, omadacycline was noninferior to moxifloxacin 400 mg once daily.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is about 'among patients with pneumonia severity index class iv disease', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup."
+   ],
+   "ni_first": true,
+   "ni_second": true
+  }
+ ]
+}
