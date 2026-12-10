@@ -490,7 +490,7 @@ _WORD_PATTERNS = [
                   r"guarantee[sd]?|guaranteeing)\b"),
     ("generalization", r"\b(?:in general|generally|always|universally|for everyone|for everybody|everyone|everybody|"
                        r"nobody|no one|none of the \w+|"
-                       r"for all\b|all (?:of )?(?:the )?"
+                       r"for all\b(?!-)|all (?:of )?(?:the )?"
                        # one describing word is allowed ("all medical questions"), but not a count ("all three groups")
                        r"(?:(?!(?:\d+|two|three|four|five|six|seven|eight|nine|ten|other|these|those|our|their|both)\b)"
                        r"[a-z][a-z-]*\s+)?(?:students|users|patients|people|participants|learners|"
@@ -1706,10 +1706,11 @@ _NI_HEDGE = re.compile(r"\b(?:may|might|could|appear(?:s|ed)?|seem(?:s|ed)?|sugg
                        r"probably|potentially|trend)\b")
 _OUTCOME_NAMED = re.compile(
     r"\b(?:for|with\s+respect\s+to|in\s+terms\s+of|regarding|on|at\s+(?:preventing|reducing|lowering))\s+"
-    r"(?:the\s+)?(?:(?:rates?|risks?|incidence|occurrence)\s+of\s+)?(?P<o>[a-z][a-z\-/]*(?:\s+[a-z][a-z\-/]*){0,6})")
+    r"(?:the\s+)?(?:(?:rates?|risks?|incidence|occurrence)\s+of\s+)?(?P<o>[a-z0-9][a-z0-9\-/]*(?:\s+[a-z][a-z\-/]*){0,6})")
 _OUTCOME_NOT = re.compile(r"^(?:patients?|participants?|people|persons?|women|men|children|adults|infants|those|"
                           r"subjects|individuals|everyone|all|each|both|either|this|these|that|use|treatment|"
-                          r"the\s+treatment)\b")
+                          r"the\s+treatment)\b(?!-)")
+_TIME_POINT = re.compile(r"\b(\d+(?:\.\d+)?)\s*-?\s*(day|week|month|year|hour)s?\b")
 _OUTCOME_STOP = {"the", "of", "at", "within", "by", "after", "rate", "rates", "risk", "incidence", "outcome",
                  "outcomes", "composite", "end", "point", "endpoint", "day", "days", "week", "weeks", "month",
                  "months", "year", "years", "and", "or", "a", "an", "in", "to", "with", "per", "any", "cause",
@@ -1727,14 +1728,30 @@ def _names_other_outcome(after: str, ctx: "Context") -> Optional[str]:
     if not ctx.outcome:
         return None
     declared = _content_words(ctx.outcome)
-    if not declared:
-        return None
+    found = [m for m in _OUTCOME_NAMED.finditer(after.lower())
+             if not _OUTCOME_NOT.match(m.group("o")) and "primary" not in m.group(0)
+             and not re.fullmatch(r"\d+(?:\.\d+)?\s*-?\s*(?:day|week|month|year|hour)s?", m.group("o").strip())]
     named = [m.group("o") for m in _OUTCOME_NAMED.finditer(after.lower())
-             if not _OUTCOME_NOT.match(m.group("o")) and "primary" not in m.group(0)]
+             if not _OUTCOME_NOT.match(m.group("o")) and "primary" not in m.group(0)
+             and not re.fullmatch(r"\d+(?:\.\d+)?\s*-?\s*(?:day|week|month|year|hour)s?", m.group("o").strip())]
     if not named:
         return None
-    said = _content_words(after)
+    if not declared:
+        # a generic declared outcome ("primary composite outcome"): a named specific outcome
+        # cannot be tied to it
+        return named[0].strip() if _content_words(" ".join(named)) else None
+    # words of the outcome phrase, not of the group names ("3-day treatment ... for mortality")
+    tail = after.lower()[found[0].start():] if found else after.lower()
+    said = _content_words(tail) - (_content_words(ctx.contrast) - declared if ctx.contrast else set())
     if any(_same_word(d, s) for d in declared for s in said):
+        # the declared outcome, but at another time point ("death at 180 days" for "death at 90 days")
+        want = {(float(n), u) for n, u in _TIME_POINT.findall(ctx.outcome.lower())}
+        groups = numeric_labels(ctx.contrast) if ctx.contrast else set()
+        got = {(float(n), u) for n, u in _TIME_POINT.findall(after.lower())
+               if (float(n), float(n), u) not in groups}  # "7 days" may name a group, not a time point
+        if want and got and not (got & want):
+            m = _TIME_POINT.search(after.lower())
+            return f"{named[0].strip()} (time point {m.group(0)}, declared: {ctx.outcome})"
         return None
     return named[0].strip()
 
@@ -1801,6 +1818,15 @@ def _subject_arm(before: str, after: str, arms) -> Optional[str]:
     """The group a comparison is about: its subject before the verb, else the mirror of the
     group it is compared with after it. None when the words do not settle it (0.7.1)."""
     m = _COMPARED.match(before)
+    if m and not m.group(1).strip(" ,;:") and "," in m.group(2):
+        # fronted comparator: "Compared with B, A was noninferior" (A is the subject)
+        comp_text, subj_text = m.group(2).split(",", 1)
+        c, s = arm_in(comp_text, arms), arm_in(subj_text, arms)
+        if s and s != c:
+            return s
+        if c and not s:
+            return SECOND if c == FIRST else FIRST
+        return None
     if m:  # "laparoscopic resection compared with open resection failed to ..."
         s, c = arm_in(m.group(1), arms), arm_in(m.group(2), arms)
         if s and c and s != c:

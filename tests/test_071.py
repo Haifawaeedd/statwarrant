@@ -269,3 +269,45 @@ def test_outcome_named_in_other_words_goes_to_review():
     text = ("Among patients with stage II or III rectal cancer, the use of laparoscopic resection compared with "
             "open resection failed to meet the criterion for noninferiority for pathologic outcomes.")
     assert _parts(ACOSOG, text)["noninferiority"] == "check"
+
+
+# Found by the binding pilot (evaluation/binding_pilot); development data from then on.
+def test_fronted_comparator_names_the_subject_after_the_comma():
+    r = _ni("rifapentine without moxifloxacin minus control", (1.2, 7.7))
+    assert _level(r, "Compared with control, rifapentine without moxifloxacin was noninferior.") == "conflict"
+
+
+def test_another_time_point_of_the_declared_outcome_is_not_judged():
+    import statwarrant as sw
+    p = sw.declare(units="percentage points", better="lower", outcome="90-day composite failure",
+                   contrast="7-day course minus 14-day course", alpha=0.05, ni_margin=10, ni_margin_source="x")
+    r = p.analyze(ci=(-10.5, 5.3))
+    assert _parts(r, "7-day course was noninferior to 14-day course for 180-day composite failure.")["noninferiority"] == "check"
+    assert _parts(r, "7-day course was noninferior to 14-day course for 90-day composite failure.") == {"noninferiority": "consistent"}
+
+
+def test_all_cause_is_a_term_not_a_generalization():
+    import statwarrant as sw
+    p = sw.declare(units="log hazard ratio", better="lower", outcome="primary composite outcome",
+                   contrast="oral treatment minus intravenous treatment", alpha=0.05, ni_margin=0.3, ni_margin_source="x")
+    r = p.analyze(ci=(0.7, 1.1), ratio=True)
+    parts = _parts(r, "Oral treatment was noninferior to intravenous treatment for all-cause mortality.")
+    assert parts.get("generalization") is None
+    assert parts["noninferiority"] == "check"   # a generic declared outcome cannot be tied to "mortality"
+
+
+def test_group_label_is_not_a_time_point_of_the_outcome():
+    import statwarrant as sw
+    p = sw.declare(units="percentage points", better="lower", outcome="antibiotic re-treatment within 28 days",
+                   contrast="3-day treatment minus 7-day treatment", alpha=0.10, ni_margin=8, ni_margin_source="x")
+    r = p.analyze(estimate=0.1, se=(3.9 - 0.1) / 1.6448536)
+    text = "3 days was noninferior to 7 days with regard to the need for later antibiotic re-treatment."
+    assert _parts(r, text) == {"noninferiority": "consistent"}
+
+
+def test_group_name_words_do_not_bind_another_outcome():
+    import statwarrant as sw
+    p = sw.declare(units="percentage points", better="lower", outcome="antibiotic re-treatment within 28 days",
+                   contrast="3-day treatment minus 7-day treatment", alpha=0.10, ni_margin=8, ni_margin_source="x")
+    r = p.analyze(estimate=0.1, se=(3.9 - 0.1) / 1.6448536)
+    assert _parts(r, "3-day treatment was noninferior to 7-day treatment for all-cause mortality.")["noninferiority"] == "check"
