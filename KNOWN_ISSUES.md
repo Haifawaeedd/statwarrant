@@ -30,11 +30,12 @@ Regression tests: `tests/test_071.py`; data: `evaluation/published_trials/`.
 * **Small evaluation.** On 11 held-out sentences from five further trials, the first 0.7.1 run
   caught 3 of 4 false claims and gave one false conflict on 7 correct sentences (since fixed).
   These are 11 sentences, not an accuracy estimate.
-  A second held-out set (six trials, 22 sentences, committed before running): 9 of 11 wrong
-  readings flagged (0.7.0: 2 of 11), no false conflicts on 11 correct ones, 6 of which go to
-  review. Not caught: a group named with "without" ("rifapentine without moxifloxacin" is read
-  as a negation), and "A improved X compared with B" when the direction cannot be tied to the
-  contrast.
+  A second held-out set (six trials, 22 sentences): 9 of 11 wrong readings flagged (0.7.0: 2 of
+  11), no false conflicts; its two misses were then fixed. A third held-out set, committed after
+  the last fix and run once (four trials, 20 sentences): 10 of 10 wrong readings flagged (0.7.0:
+  2 of 10), no false conflicts (0.7.0: 1), 6 of 10 correct sentences sent to review. Still sent
+  to review: "B was better than A" when the contrast is "A minus B", hedged claims, and "these
+  regimens" when the regimens' results differ.
 
 ## New in 0.7.0, with limitations
 

@@ -29,7 +29,12 @@ false conflicts on 2 of 10 correct conclusions and missed 5 of 11 false claims. 
   conflict on 7 correct sentences (as in 0.7.0), fixed afterwards. See
   `evaluation/published_trials/`. A second held-out set committed before its first run (six
   trials, 22 sentences): 9 of 11 wrong readings flagged (0.7.0: 2 of 11), no false conflicts.
-  Tests: `tests/test_071.py`.
+  Its two misses were fixed: a negation word inside a declared group's name ("rifapentine
+  without moxifloxacin") is not read as a negation, and "A improved / reduced X compared with B"
+  is tied to the contrast, also for hyphenated outcomes and outcomes written without their time
+  point ("disease-free survival" for "disease-free survival at 4.5 years"). A third held-out set,
+  committed after these fixes and run once (four trials, 20 sentences): 10 of 10 wrong readings
+  flagged (0.7.0: 2 of 10), no false conflicts (0.7.0: 1). Tests: `tests/test_071.py`.
 
 ## 0.7.0
 
