@@ -48,4 +48,8 @@ to 6 weeks") are read as direction claims against an interval that includes zero
 
 Cost of the population rule on the other sets (no scope declared there): eight correct published
 conclusions that begin "Among/In patients with X" now go to review instead of consistent. Declaring
-`scope` restores the verdict when the population matches.
+`scope` lets the non-inferiority part be judged when the population matches, but the second
+independent test (`round2/`) found that it rarely changes the sentence's level and that scope is
+matched by a single shared word.
+
+A second independent test was run on `99f4823`: see `round2/README.md`. The candidate passed it.

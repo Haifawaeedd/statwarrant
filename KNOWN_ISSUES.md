@@ -68,6 +68,13 @@ Regression tests: `tests/test_070.py`.
   except in non-inferiority and superior/inferior claims (since 0.7.1): there such a population
   is compared with the declared `scope` by shared words, and without a declared scope the claim
   goes to review.
+* **Found by the second independent test** (`evaluation/independent_heldout/round2/`), to be fixed in
+  0.7.2: timing outside the outcome phrase is not bound ("In the first few days of treatment, A was
+  noninferior to B"; "A at 6 months ..."); the declared `scope` is matched by a single shared word,
+  so a subgroup sharing a word with it is judged against the whole trial; the check for one group's
+  number next to the other group misreads names whose number comes first ("1.5 mg/kg propofol") or
+  groups with no distinctive word ("8 days of beta-lactam treatment"), sending correct sentences
+  to review.
 * **Other clauses of a published conclusion** ("had a potentially improved benefit-risk
   profile") are read as claims about the declared result and can conflict with it.
 * **`ResultSet` links by words.** "Survival" alone names both overall and progression-free

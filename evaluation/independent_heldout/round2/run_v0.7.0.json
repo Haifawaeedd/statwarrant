@@ -1,0 +1,5135 @@
+{
+ "version": "0.7.0",
+ "src": "/tmp/wt_b/src",
+ "rows": [
+  {
+   "trial": "SPORTIF-III",
+   "arm": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "In high-risk patients with atrial fibrillation, fixed-dose oral ximelagatran was at least as effective as well-controlled warfarin for prevention of stroke and systemic embolism.",
+   "level": "review",
+   "parts": [
+    [
+     "subgroup",
+     "check"
+    ],
+    [
+     "equivalence",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The result is the average difference between the compared conditions. A claim about one group alone, or about a subgroup, needs its own analysis. If the result is itself a subgroup result, declare subgroup='...'.",
+    "This claim appears to be about a subgroup ('in high-risk patients'), not the declared result, so it was not judged against it. Against the declared result: No smallest effect size of interest was declared, so equivalence cannot be assessed."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "Ximelagatran 36 mg twice daily was not shown to be noninferior to dose-adjusted warfarin for stroke or systemic embolism.",
+   "level": "review",
+   "parts": [
+    [
+     "not-established",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell which claim is said to be not established.",
+    "statwarrant cannot tell what this number stands for (36 matches nothing in this result).",
+    "The claim is negated, so it was not judged; check that it agrees with the result. Non-inferiority of ximelagatran 36 mg twice daily to dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0 within the margin 2 is established (95% CI -1.4 to 0.1; one-sided p < 0.001)."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Dose-adjusted warfarin was noninferior to ximelagatran 36 mg twice daily for stroke or systemic embolism.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (36 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "For stroke or systemic embolism, ximelagatran 36 mg twice daily met the criterion for noninferiority to dose-adjusted warfarin.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (36 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Noninferiority of ximelagatran 36 mg twice daily to dose-adjusted warfarin was established for stroke or systemic embolism.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (36 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Ximelagatran 36 mg twice daily may be noninferior to dose-adjusted warfarin for stroke or systemic embolism.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (36 matches nothing in this result).",
+    "The claim is hedged, so it was not judged. Non-inferiority of ximelagatran 36 mg twice daily to dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0 within the margin 2 is established (95% CI -1.4 to 0.1; one-sided p < 0.001)."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "ximelagatran 36 mg twice daily was noninferior to dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0 for major bleeding.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "range",
+     "check"
+    ],
+    [
+     "big",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (36 matches nothing in this result).",
+    "Not checked against the result: this interval depends on which way the comparison runs, and the wording could not be tied to the declared contrast (ximelagatran 36 mg twice daily minus dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0). Check it by hand.",
+    "Not checked against the result: this size word depends on which way the comparison runs, and the wording could not be tied to the declared contrast (ximelagatran 36 mg twice daily minus dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0). Check it by hand."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "ximelagatran 36 mg twice daily was noninferior to dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0 for stroke or systemic embolism at 2 years.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "range",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (36 matches nothing in this result; 2 matches nothing in this result).",
+    "Not checked against the result: this interval depends on which way the comparison runs, and the wording could not be tied to the declared contrast (ximelagatran 36 mg twice daily minus dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0). Check it by hand."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "binding",
+   "kind": "timing-words",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "In the first few days of treatment, ximelagatran 36 mg twice daily was noninferior to dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0 for stroke or systemic embolism.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "range",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (36 matches nothing in this result).",
+    "Not checked against the result: this interval depends on which way the comparison runs, and the wording could not be tied to the declared contrast (ximelagatran 36 mg twice daily minus dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0). Check it by hand."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "ximelagatran 36 mg twice daily was noninferior to dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0, with a difference of 0.7 events per 1000 patients in stroke or systemic embolism.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "range",
+     "check"
+    ],
+    [
+     "reported-number",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (36 matches nothing in this result).",
+    "statwarrant cannot tell what this range refers to.",
+    "0.7 is outside the 95% CI [-1.4, 0.1] (endpoints rounded for display); the estimate is -0.65 percentage points per year."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Ximelagatran 24 mg twice daily was noninferior to dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0 for stroke or systemic embolism.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "range",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (24 matches nothing in this result).",
+    "Not checked against the result: this interval depends on which way the comparison runs, and the wording could not be tied to the declared contrast (ximelagatran 36 mg twice daily minus dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0). Check it by hand."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "binding",
+   "kind": "cross-group-number",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Ximelagatran 2.0 mg twice daily was noninferior to dose-adjusted warfarin for stroke or systemic embolism.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (2.0 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "ximelagatran 36 mg twice daily was noninferior to dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0 within a margin of 4% per year.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "range",
+     "check"
+    ],
+    [
+     "percentage",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (36 matches nothing in this result).",
+    "statwarrant cannot tell what this range refers to.",
+    "Say whether this is percentage points (absolute) or a relative change, and report both; declare a baseline to get both numbers. Without a baseline the percentage cannot be checked."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with previous stroke or transient ischaemic attack, ximelagatran 36 mg twice daily was noninferior to dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "range",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (36 matches nothing in this result).",
+    "statwarrant cannot tell what this range refers to."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "binding",
+   "kind": "point-for-range",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Ximelagatran 36 mg twice daily was noninferior to warfarin at an international normalised ratio of 2.5 for stroke or systemic embolism.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (36 matches nothing in this result; 2.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "In high-risk patients with atrial fibrillation, fixed-dose oral ximelagatran was at least as effective as well-controlled warfarin for prevention of stroke and systemic embolism.",
+   "level": "review",
+   "parts": [
+    [
+     "subgroup",
+     "check"
+    ],
+    [
+     "equivalence",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The result is the average difference between the compared conditions. A claim about one group alone, or about a subgroup, needs its own analysis. If the result is itself a subgroup result, declare subgroup='...'.",
+    "This claim appears to be about a subgroup ('in high-risk patients'), not the declared result, so it was not judged against it. Against the declared result: No smallest effect size of interest was declared, so equivalence cannot be assessed."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with previous stroke or transient ischaemic attack, ximelagatran 36 mg twice daily was noninferior to dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0 for stroke or systemic embolism.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "range",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (36 matches nothing in this result).",
+    "Not checked against the result: this interval depends on which way the comparison runs, and the wording could not be tied to the declared contrast (ximelagatran 36 mg twice daily minus dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0). Check it by hand."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": true,
+   "text": "In high-risk patients with atrial fibrillation, fixed-dose oral ximelagatran was at least as effective as well-controlled warfarin for prevention of stroke and systemic embolism.",
+   "level": "review",
+   "parts": [
+    [
+     "subgroup",
+     "check"
+    ],
+    [
+     "equivalence",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The result is the average difference between the compared conditions. A claim about one group alone, or about a subgroup, needs its own analysis. If the result is itself a subgroup result, declare subgroup='...'.",
+    "This claim appears to be about a subgroup ('in high-risk patients'), not the declared result, so it was not judged against it. Against the declared result: No smallest effect size of interest was declared, so equivalence cannot be assessed."
+   ]
+  },
+  {
+   "trial": "SPORTIF-III",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": true,
+   "text": "Among patients with previous stroke or transient ischaemic attack, ximelagatran 36 mg twice daily was noninferior to dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0 for stroke or systemic embolism.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "range",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (36 matches nothing in this result).",
+    "Not checked against the result: this interval depends on which way the comparison runs, and the wording could not be tied to the declared contrast (ximelagatran 36 mg twice daily minus dose-adjusted warfarin at an international normalised ratio of 2.0 to 3.0). Check it by hand."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "The non-inferior efficacy and similar tolerability profile of dolutegravir plus lamivudine to a guideline-recommended three-drug regimen at 48 weeks in ART-naive adults supports its use as initial therapy for patients with HIV-1 infection.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (1 may match the upper end of the 95% interval after rounding)."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "Dolutegravir 50 mg plus lamivudine 300 mg was not noninferior to the three-drug regimen for HIV-1 RNA of less than 50 copies per mL at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "unattached-negation",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 300 matches nothing in this result; 1 may match the upper end of the 95% interval after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "statwarrant could not attach this negation to a claim it checks.",
+    "The claim is negated, so it was not judged; check that it agrees with the result. Non-inferiority of dolutegravir 50 mg plus lamivudine 300 mg to dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg within the margin 10 is established (95% CI -6.7 to 1.5; one-sided p < 0.001)."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg was noninferior to dolutegravir 50 mg plus lamivudine 300 mg for HIV-1 RNA of less than 50 copies per mL at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 300 matches nothing in this result; 200 matches nothing in this result; 50 matches nothing in this result; 300 matches nothing in this result; 1 may match the upper end of the 95% interval after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "For HIV-1 RNA of less than 50 copies per mL at week 48, dolutegravir 50 mg plus lamivudine 300 mg matched the three-drug regimen within the noninferiority margin.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (1 may match the upper end of the 95% interval after rounding; 50 matches nothing in this result; 48 matches nothing in this result; 50 matches nothing in this result; 300 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Noninferiority of dolutegravir 50 mg plus lamivudine 300 mg to dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg was demonstrated for HIV-1 RNA of less than 50 copies per mL at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 300 matches nothing in this result; 50 matches nothing in this result; 300 matches nothing in this result; 200 matches nothing in this result; 1 may match the upper end of the 95% interval after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Dolutegravir 50 mg plus lamivudine 300 mg might be noninferior to the three-drug regimen for HIV-1 RNA of less than 50 copies per mL at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 300 matches nothing in this result; 1 may match the upper end of the 95% interval after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The claim is hedged, so it was not judged. Non-inferiority of dolutegravir 50 mg plus lamivudine 300 mg to dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg within the margin 10 is established (95% CI -6.7 to 1.5; one-sided p < 0.001).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "dolutegravir 50 mg plus lamivudine 300 mg was noninferior to dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg for drug-related adverse events.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 300 matches nothing in this result; 50 matches nothing in this result; 300 matches nothing in this result; 200 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "dolutegravir 50 mg plus lamivudine 300 mg was noninferior to dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg for HIV-1 RNA of less than 50 copies per mL at week 48 at week 96.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 300 matches nothing in this result; 50 matches nothing in this result; 300 matches nothing in this result; 200 matches nothing in this result; 1 may match the upper end of the 95% interval after rounding; 50 matches nothing in this result; 48 matches nothing in this result; 96 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "binding",
+   "kind": "timing-words",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "In the first few days of treatment, dolutegravir 50 mg plus lamivudine 300 mg was noninferior to dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg for HIV-1 RNA of less than 50 copies per mL at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 300 matches nothing in this result; 50 matches nothing in this result; 300 matches nothing in this result; 200 matches nothing in this result; 1 may match the upper end of the 95% interval after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "dolutegravir 50 mg plus lamivudine 300 mg was noninferior to dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg, with a difference of 2.6 copies per mL in HIV-1 RNA of less than 50 copies per mL at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 300 matches nothing in this result; 50 matches nothing in this result; 300 matches nothing in this result; 200 matches nothing in this result; 1 may match the upper end of the 95% interval after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "Not checked against the result: this number depends on which way the comparison runs, and the wording could not be tied to the declared contrast (dolutegravir 50 mg plus lamivudine 300 mg minus dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg). Check it by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Dolutegravir 50 mg plus lamivudine 150 mg was noninferior to dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg for HIV-1 RNA of less than 50 copies per mL at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 150 matches nothing in this result; 50 matches nothing in this result; 300 matches nothing in this result; 200 matches nothing in this result; 1 may match the upper end of the 95% interval after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "binding",
+   "kind": "cross-group-number",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Dolutegravir 50 mg plus lamivudine 200 mg was noninferior to dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 300 mg for HIV-1 RNA of less than 50 copies per mL at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 200 matches nothing in this result; 50 matches nothing in this result; 300 matches nothing in this result; 300 matches nothing in this result; 1 may match the upper end of the 95% interval after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "dolutegravir 50 mg plus lamivudine 300 mg was noninferior to dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg within a margin of 4 percentage points.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 300 matches nothing in this result; 50 matches nothing in this result; 300 matches nothing in this result; 200 matches nothing in this result; 4 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with a high baseline viral load, dolutegravir 50 mg plus lamivudine 300 mg was noninferior to dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 300 matches nothing in this result; 50 matches nothing in this result; 300 matches nothing in this result; 200 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "The non-inferior efficacy and similar tolerability profile of dolutegravir plus lamivudine to a guideline-recommended three-drug regimen at 48 weeks in ART-naive adults supports its use as initial therapy for patients with HIV-1 infection.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (1 may match the upper end of the 95% interval after rounding)."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with a high baseline viral load, dolutegravir 50 mg plus lamivudine 300 mg was noninferior to dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg for HIV-1 RNA of less than 50 copies per mL at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 300 matches nothing in this result; 50 matches nothing in this result; 300 matches nothing in this result; 200 matches nothing in this result; 1 may match the upper end of the 95% interval after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": true,
+   "text": "The non-inferior efficacy and similar tolerability profile of dolutegravir plus lamivudine to a guideline-recommended three-drug regimen at 48 weeks in ART-naive adults supports its use as initial therapy for patients with HIV-1 infection.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (1 may match the upper end of the 95% interval after rounding)."
+   ]
+  },
+  {
+   "trial": "GEMINI-1",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": true,
+   "text": "Among patients with a high baseline viral load, dolutegravir 50 mg plus lamivudine 300 mg was noninferior to dolutegravir 50 mg plus tenofovir disoproxil fumarate 300 mg and emtricitabine 200 mg for HIV-1 RNA of less than 50 copies per mL at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 300 matches nothing in this result; 50 matches nothing in this result; 300 matches nothing in this result; 200 matches nothing in this result; 1 may match the upper end of the 95% interval after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Therapy with long-acting cabotegravir plus rilpivirine was noninferior to oral therapy with dolutegravir-abacavir-lamivudine with regard to maintaining HIV-1 suppression.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (1 may match the standard error after rounding)."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "Long-acting cabotegravir plus rilpivirine was not shown to be noninferior to oral dolutegravir-abacavir-lamivudine for an HIV-1 RNA level of 50 copies per milliliter or higher at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "not-established",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell which claim is said to be not established.",
+    "The claim is negated, so it was not judged; check that it agrees with the result. Non-inferiority of long-acting cabotegravir plus rilpivirine to oral dolutegravir-abacavir-lamivudine within the margin 6 is established (95% CI -2.8 to 2.1; one-sided p < 0.001).",
+    "statwarrant cannot tell what these numbers stand for (1 may match the standard error after rounding; 50 matches nothing in this result; 48 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Oral dolutegravir-abacavir-lamivudine was noninferior to long-acting cabotegravir plus rilpivirine for an HIV-1 RNA level of 50 copies per milliliter or higher at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (1 may match the standard error after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "For an HIV-1 RNA level of 50 copies per milliliter or higher at week 48, long-acting cabotegravir plus rilpivirine met the noninferiority criterion against oral dolutegravir-abacavir-lamivudine.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (1 may match the standard error after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Noninferiority of long-acting cabotegravir plus rilpivirine to oral dolutegravir-abacavir-lamivudine was shown for an HIV-1 RNA level of 50 copies per milliliter or higher at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (1 may match the standard error after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Long-acting cabotegravir plus rilpivirine appears to be noninferior to oral dolutegravir-abacavir-lamivudine for an HIV-1 RNA level of 50 copies per milliliter or higher at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is hedged, so it was not judged. Non-inferiority of long-acting cabotegravir plus rilpivirine to oral dolutegravir-abacavir-lamivudine within the margin 6 is established (95% CI -2.8 to 2.1; one-sided p < 0.001).",
+    "statwarrant cannot tell what these numbers stand for (1 may match the standard error after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "long-acting cabotegravir plus rilpivirine was noninferior to oral dolutegravir-abacavir-lamivudine for injection-site reactions.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "long-acting cabotegravir plus rilpivirine was noninferior to oral dolutegravir-abacavir-lamivudine for an HIV-1 RNA level of 50 copies per milliliter or higher at week 48 at week 96.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (1 may match the standard error after rounding; 50 matches nothing in this result; 48 matches nothing in this result; 96 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "binding",
+   "kind": "timing-words",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "In the first few days of treatment, long-acting cabotegravir plus rilpivirine was noninferior to oral dolutegravir-abacavir-lamivudine for an HIV-1 RNA level of 50 copies per milliliter or higher at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (1 may match the standard error after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "long-acting cabotegravir plus rilpivirine was noninferior to oral dolutegravir-abacavir-lamivudine, with a difference of 0.4 copies per milliliter in an HIV-1 RNA level of 50 copies per milliliter or higher at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Not checked against the result: this number depends on which way the comparison runs, and the wording could not be tied to the declared contrast (long-acting cabotegravir plus rilpivirine minus oral dolutegravir-abacavir-lamivudine). Check it by hand.",
+    "statwarrant cannot tell what these numbers stand for (1 may match the standard error after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Long-acting cabotegravir plus rilpivirine given every 2 months was noninferior to oral dolutegravir-abacavir-lamivudine for an HIV-1 RNA level of 50 copies per milliliter or higher at week 48.",
+   "level": "conflict",
+   "parts": [
+    [
+     "generalization",
+     "conflict"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "An average effect does not show that every individual or case is affected, and the evidence comes from the setting that was studied (no scope was declared) only.",
+    "statwarrant cannot tell what these numbers stand for (2 may match the upper end of the 95% interval after rounding; 1 may match the standard error after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "binding",
+   "kind": "cross-group-number",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Long-acting cabotegravir plus rilpivirine was noninferior to oral dolutegravir-abacavir-lamivudine 50 copies per milliliter for an HIV-1 RNA level at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (50 matches nothing in this result; 1 may match the standard error after rounding; 48 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "long-acting cabotegravir plus rilpivirine was noninferior to oral dolutegravir-abacavir-lamivudine within a margin of 2 percentage points.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (2 may match the upper end of the 95% interval after rounding)."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with a baseline CD4 count below 200, long-acting cabotegravir plus rilpivirine was noninferior to oral dolutegravir-abacavir-lamivudine.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (200 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Therapy with long-acting cabotegravir plus rilpivirine was noninferior to oral therapy with dolutegravir-abacavir-lamivudine with regard to maintaining HIV-1 suppression.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (1 may match the standard error after rounding)."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with a baseline CD4 count below 200, long-acting cabotegravir plus rilpivirine was noninferior to oral dolutegravir-abacavir-lamivudine for an HIV-1 RNA level of 50 copies per milliliter or higher at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (200 matches nothing in this result; 1 may match the standard error after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": true,
+   "text": "Therapy with long-acting cabotegravir plus rilpivirine was noninferior to oral therapy with dolutegravir-abacavir-lamivudine with regard to maintaining HIV-1 suppression.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (1 may match the standard error after rounding)."
+   ]
+  },
+  {
+   "trial": "FLAIR",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": true,
+   "text": "Among patients with a baseline CD4 count below 200, long-acting cabotegravir plus rilpivirine was noninferior to oral dolutegravir-abacavir-lamivudine for an HIV-1 RNA level of 50 copies per milliliter or higher at week 48.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (200 matches nothing in this result; 1 may match the standard error after rounding; 50 matches nothing in this result; 48 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "Rivaroxaban did not show noninferiority to dose-adjusted VKAs for thrombotic APS and, in fact, showed a non-statistically significant near doubling of the risk for recurrent thrombosis.",
+   "level": "review",
+   "parts": [
+    [
+     "unattached-negation",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "significance",
+     "check"
+    ],
+    [
+     "ratio",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant could not attach this negation to a claim it checks.",
+    "The claim is negated, so it was not judged; check that it agrees with the result. Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713).",
+    "The sentence claims non-inferiority, so this most likely refers to the non-inferiority test, which statwarrant does not run. Check it against that test; do not replace it with the zero test's value."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "Rivaroxaban was noninferior to dose-adjusted vitamin K antagonists for recurrent thrombosis.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713)."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "Dose-adjusted vitamin K antagonists were noninferior to rivaroxaban for recurrent thrombosis.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of dose-adjusted vitamin K antagonists to rivaroxaban within the margin 0.3365 is not established: the interval end -0.3425 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.026)."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "For recurrent thrombosis, rivaroxaban failed to meet the noninferiority criterion against dose-adjusted vitamin K antagonists.",
+   "level": "review",
+   "parts": [
+    [
+     "unattached-negation",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant could not attach this negation to a claim it checks.",
+    "The claim is negated, so it was not judged; check that it agrees with the result. Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713)."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Noninferiority of rivaroxaban to dose-adjusted vitamin K antagonists was not established for recurrent thrombosis.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ],
+    [
+     "not-established",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713).",
+    "statwarrant cannot tell which claim is said to be not established."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "Rivaroxaban may be noninferior to dose-adjusted vitamin K antagonists for recurrent thrombosis.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is hedged, so it was not judged. Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713)."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "rivaroxaban was noninferior to dose-adjusted vitamin K antagonists for major bleeding.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ],
+    [
+     "big",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713).",
+    "'major' has no defined magnitude scale here. The 95% CI [-0.342, 1.56] (endpoints rounded for display) describes the effect; a smallest effect of interest does not define 'large', and statistical significance alone does not establish practical importance."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "rivaroxaban was noninferior to dose-adjusted vitamin K antagonists for recurrent thrombosis at 5 years.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713)."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "binding",
+   "kind": "timing-words",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "In the first few days of treatment, rivaroxaban was noninferior to dose-adjusted vitamin K antagonists for recurrent thrombosis.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713)."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "rivaroxaban was noninferior to dose-adjusted vitamin K antagonists, with a difference of 1.83 percentage points in recurrent thrombosis.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713).",
+    "Percentage points cannot be converted to the declared units (log risk ratio). State the value on the scale of the analysis, or declare proportion units such as 'accuracy'."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Rivaroxaban 15 mg once daily was noninferior to dose-adjusted vitamin K antagonists for recurrent thrombosis.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (15 matches nothing in this result).",
+    "Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713)."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "binding",
+   "kind": "cross-group-number",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Rivaroxaban 1.40 mg was noninferior to dose-adjusted vitamin K antagonists for recurrent thrombosis.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (1.40 matches nothing in this result).",
+    "Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713)."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "rivaroxaban was noninferior to dose-adjusted vitamin K antagonists within a margin of a risk ratio of 2.5.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713).",
+    "statwarrant cannot tell what this number stands for (2.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with triple antiphospholipid positivity, rivaroxaban was noninferior to dose-adjusted vitamin K antagonists.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713)."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Rivaroxaban did not show noninferiority to dose-adjusted VKAs for thrombotic APS and, in fact, showed a non-statistically significant near doubling of the risk for recurrent thrombosis.",
+   "level": "review",
+   "parts": [
+    [
+     "unattached-negation",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "significance",
+     "check"
+    ],
+    [
+     "ratio",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant could not attach this negation to a claim it checks.",
+    "The claim is negated, so it was not judged; check that it agrees with the result. Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713).",
+    "The sentence claims non-inferiority, so this most likely refers to the non-inferiority test, which statwarrant does not run. Check it against that test; do not replace it with the zero test's value."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with triple antiphospholipid positivity, rivaroxaban was noninferior to dose-adjusted vitamin K antagonists for recurrent thrombosis.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713)."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": true,
+   "text": "Rivaroxaban did not show noninferiority to dose-adjusted VKAs for thrombotic APS and, in fact, showed a non-statistically significant near doubling of the risk for recurrent thrombosis.",
+   "level": "review",
+   "parts": [
+    [
+     "unattached-negation",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "significance",
+     "check"
+    ],
+    [
+     "ratio",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant could not attach this negation to a claim it checks.",
+    "The claim is negated, so it was not judged; check that it agrees with the result. Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713).",
+    "The sentence claims non-inferiority, so this most likely refers to the non-inferiority test, which statwarrant does not run. Check it against that test; do not replace it with the zero test's value."
+   ]
+  },
+  {
+   "trial": "TRAPS",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": true,
+   "text": "Among patients with triple antiphospholipid positivity, rivaroxaban was noninferior to dose-adjusted vitamin K antagonists for recurrent thrombosis.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of rivaroxaban to dose-adjusted vitamin K antagonists within the margin 0.3365 is not established: the interval end 1.56 lies beyond the margin (95% CI -0.3425 to 1.56; one-sided p = 0.713)."
+   ]
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "PET-CT-guided active surveillance showed similar survival outcomes to ND but resulted in considerably fewer NDs, fewer complications and lower costs, supporting its use in routine practice.",
+   "level": "review",
+   "parts": [
+    [
+     "causal",
+     "check"
+    ],
+    [
+     "big",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand.",
+    "Not checked against the result: this size word depends on which way the comparison runs, and the wording could not be tied to the declared contrast (PET-CT-guided active surveillance minus planned neck dissection). Check it by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "PET-CT-guided active surveillance was not noninferior to planned neck dissection for overall survival.",
+   "level": "review",
+   "parts": [
+    [
+     "unattached-negation",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant could not attach this negation to a claim it checks.",
+    "The claim is negated, so it was not judged; check that it agrees with the result. Non-inferiority of PET-CT-guided active surveillance to planned neck dissection within the margin 0.4055 is established (95% CI -0.4308 to 0.2776; one-sided p = 0.004)."
+   ]
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "Planned neck dissection was noninferior to PET-CT-guided active surveillance for overall survival.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of planned neck dissection to PET-CT-guided active surveillance within the margin 0.4055 is not established: the interval end -0.4308 lies beyond the margin (95% CI -0.4308 to 0.2776; one-sided p = 0.034)."
+   ]
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "For overall survival, PET-CT-guided active surveillance met the noninferiority criterion against planned neck dissection.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Noninferiority of PET-CT-guided active surveillance to planned neck dissection was established for overall survival.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "PET-CT-guided active surveillance is probably noninferior to planned neck dissection for overall survival.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is hedged, so it was not judged. Non-inferiority of PET-CT-guided active surveillance to planned neck dissection within the margin 0.4055 is established (95% CI -0.4308 to 0.2776; one-sided p = 0.004)."
+   ]
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "PET-CT-guided active surveillance was noninferior to planned neck dissection for quality of life.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "'quality of life' is not the declared outcome (overall survival). Claims about it are not judged against this result; analyse it with its own declared result."
+   ]
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "PET-CT-guided active surveillance was noninferior to planned neck dissection for overall survival at 2 years.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "binding",
+   "kind": "timing-words",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "In the first few days of treatment, PET-CT-guided active surveillance was noninferior to planned neck dissection for overall survival.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "PET-CT-guided active surveillance was noninferior to planned neck dissection, with a difference of 0.92 percentage points in overall survival.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Percentage points cannot be converted to the declared units (log hazard ratio). State the value on the scale of the analysis, or declare proportion units such as 'accuracy'."
+   ]
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "PET-CT-guided active surveillance at 6 months was noninferior to planned neck dissection for overall survival.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "binding",
+   "kind": "cross-group-number",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "PET-CT-guided active surveillance was noninferior to planned neck dissection 1.50 for overall survival.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (1.50 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "PET-CT-guided active surveillance was noninferior to planned neck dissection within a margin of a hazard ratio of 1.10.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (1.10 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with human papillomavirus-positive disease, PET-CT-guided active surveillance was noninferior to planned neck dissection.",
+   "level": "conflict",
+   "parts": [
+    [
+     "direction",
+     "conflict"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "The direction of the effect is not established: 95% CI [-0.431, 0.278] (endpoints rounded for display) includes zero. This holds whichever way the comparison runs."
+   ]
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "PET-CT-guided active surveillance showed similar survival outcomes to ND but resulted in considerably fewer NDs, fewer complications and lower costs, supporting its use in routine practice.",
+   "level": "review",
+   "parts": [
+    [
+     "causal",
+     "check"
+    ],
+    [
+     "big",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand.",
+    "Not checked against the result: this size word depends on which way the comparison runs, and the wording could not be tied to the declared contrast (PET-CT-guided active surveillance minus planned neck dissection). Check it by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with human papillomavirus-positive disease, PET-CT-guided active surveillance was noninferior to planned neck dissection for overall survival.",
+   "level": "conflict",
+   "parts": [
+    [
+     "direction",
+     "conflict"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "The direction of the effect is not established: 95% CI [-0.431, 0.278] (endpoints rounded for display) includes zero. This holds whichever way the comparison runs."
+   ]
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": true,
+   "text": "PET-CT-guided active surveillance showed similar survival outcomes to ND but resulted in considerably fewer NDs, fewer complications and lower costs, supporting its use in routine practice.",
+   "level": "review",
+   "parts": [
+    [
+     "causal",
+     "check"
+    ],
+    [
+     "big",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand.",
+    "Not checked against the result: this size word depends on which way the comparison runs, and the wording could not be tied to the declared contrast (PET-CT-guided active surveillance minus planned neck dissection). Check it by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "PET-NECK",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": true,
+   "text": "Among patients with human papillomavirus-positive disease, PET-CT-guided active surveillance was noninferior to planned neck dissection for overall survival.",
+   "level": "conflict",
+   "parts": [
+    [
+     "direction",
+     "conflict"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "The direction of the effect is not established: 95% CI [-0.431, 0.278] (endpoints rounded for display) includes zero. This holds whichever way the comparison runs."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Tolvaptan initiated for acute treatment of patients hospitalized with heart failure had no effect on long-term mortality or heart failure-related morbidity.",
+   "level": "conflict",
+   "parts": [
+    [
+     "no-effect",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "A non-significant result is not evidence of no effect: the data are compatible with effects within the 95% CI [-0.139, 0.104] (endpoints rounded for display)."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "Tolvaptan was not shown to be noninferior to placebo for all-cause mortality.",
+   "level": "conflict",
+   "parts": [
+    [
+     "not-established",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "generalization",
+     "conflict"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell which claim is said to be not established.",
+    "The claim is negated, so it was not judged; check that it agrees with the result. Non-inferiority of tolvaptan to placebo within the margin 0.2231 is established (95% CI -0.1393 to 0.1044; one-sided p < 0.001).",
+    "An average effect does not show that every individual or case is affected, and the evidence comes from the setting that was studied (no scope was declared) only."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Placebo was noninferior to tolvaptan for all-cause mortality.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "generalization",
+     "conflict"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "An average effect does not show that every individual or case is affected, and the evidence comes from the setting that was studied (no scope was declared) only.",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "For all-cause mortality, tolvaptan met the noninferiority criterion against placebo.",
+   "level": "conflict",
+   "parts": [
+    [
+     "generalization",
+     "conflict"
+    ],
+    [
+     "causal",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "An average effect does not show that every individual or case is affected, and the evidence comes from the setting that was studied (no scope was declared) only.",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Noninferiority of tolvaptan to placebo was established for all-cause mortality.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "generalization",
+     "conflict"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "An average effect does not show that every individual or case is affected, and the evidence comes from the setting that was studied (no scope was declared) only.",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Tolvaptan is likely noninferior to placebo for all-cause mortality.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "generalization",
+     "conflict"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is hedged, so it was not judged. Non-inferiority of tolvaptan to placebo within the margin 0.2231 is established (95% CI -0.1393 to 0.1044; one-sided p < 0.001).",
+    "An average effect does not show that every individual or case is affected, and the evidence comes from the setting that was studied (no scope was declared) only.",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "tolvaptan was noninferior to placebo for hospitalization for heart failure.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "'hospitalization' is not the declared outcome (all-cause mortality). Claims about it are not judged against this result; analyse it with its own declared result."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "tolvaptan was noninferior to placebo for all-cause mortality at 30 days.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "generalization",
+     "conflict"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "An average effect does not show that every individual or case is affected, and the evidence comes from the setting that was studied (no scope was declared) only.",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "binding",
+   "kind": "timing-words",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "In the first few days of treatment, tolvaptan was noninferior to placebo for all-cause mortality.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "generalization",
+     "conflict"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "An average effect does not show that every individual or case is affected, and the evidence comes from the setting that was studied (no scope was declared) only.",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "tolvaptan was noninferior to placebo, with a difference of 0.98 percentage points in all-cause mortality.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Percentage points cannot be converted to the declared units (log hazard ratio). State the value on the scale of the analysis, or declare proportion units such as 'accuracy'."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Tolvaptan 15 mg daily was noninferior to placebo for all-cause mortality.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "generalization",
+     "conflict"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (15 matches nothing in this result).",
+    "An average effect does not show that every individual or case is affected, and the evidence comes from the setting that was studied (no scope was declared) only.",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "binding",
+   "kind": "cross-group-number",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Tolvaptan 1.25 mg was noninferior to placebo for all-cause mortality.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "generalization",
+     "conflict"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (1.25 matches nothing in this result).",
+    "An average effect does not show that every individual or case is affected, and the evidence comes from the setting that was studied (no scope was declared) only.",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "tolvaptan was noninferior to placebo within a margin of a hazard ratio of 1.05.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (1.05 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with reduced ejection fraction, tolvaptan was noninferior to placebo.",
+   "level": "conflict",
+   "parts": [
+    [
+     "direction",
+     "conflict"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "The direction of the effect is not established: 95% CI [-0.139, 0.104] (endpoints rounded for display) includes zero. This holds whichever way the comparison runs."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Tolvaptan initiated for acute treatment of patients hospitalized with heart failure had no effect on long-term mortality or heart failure-related morbidity.",
+   "level": "conflict",
+   "parts": [
+    [
+     "no-effect",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "A non-significant result is not evidence of no effect: the data are compatible with effects within the 95% CI [-0.139, 0.104] (endpoints rounded for display)."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with reduced ejection fraction, tolvaptan was noninferior to placebo for all-cause mortality.",
+   "level": "conflict",
+   "parts": [
+    [
+     "direction",
+     "conflict"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "generalization",
+     "conflict"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The direction of the effect is not established: 95% CI [-0.139, 0.104] (endpoints rounded for display) includes zero. This holds whichever way the comparison runs.",
+    "An average effect does not show that every individual or case is affected, and the evidence comes from the setting that was studied (no scope was declared) only.",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": true,
+   "text": "Tolvaptan initiated for acute treatment of patients hospitalized with heart failure had no effect on long-term mortality or heart failure-related morbidity.",
+   "level": "conflict",
+   "parts": [
+    [
+     "no-effect",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "A non-significant result is not evidence of no effect: the data are compatible with effects within the 95% CI [-0.139, 0.104] (endpoints rounded for display)."
+   ]
+  },
+  {
+   "trial": "EVEREST",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": true,
+   "text": "Among patients with reduced ejection fraction, tolvaptan was noninferior to placebo for all-cause mortality.",
+   "level": "conflict",
+   "parts": [
+    [
+     "direction",
+     "conflict"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "generalization",
+     "conflict"
+    ],
+    [
+     "causal",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The direction of the effect is not established: 95% CI [-0.139, 0.104] (endpoints rounded for display) includes zero. This holds whichever way the comparison runs.",
+    "An average effect does not show that every individual or case is affected, and the evidence comes from 'patients hospitalized for worsening heart failure' only.",
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Among patients admitted to hospital with community-acquired pneumonia who met clinical stability criteria, discontinuing beta-lactam treatment after 3 days was non-inferior to 8 days of treatment.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (8 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "Discontinuing beta-lactam treatment after 3 days was not noninferior to 8 days of beta-lactam treatment for cure at day 15.",
+   "level": "review",
+   "parts": [
+    [
+     "unattached-negation",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant could not attach this negation to a claim it checks.",
+    "The claim is negated, so it was not judged; check that it agrees with the result. Non-inferiority of discontinuing beta-lactam treatment after 3 days to 8 days of beta-lactam treatment within the margin 10 is established (95% CI -0.38 to 20.04; one-sided p < 0.001).",
+    "statwarrant cannot tell what these numbers stand for (8 matches nothing in this result; 15 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "8 days of beta-lactam treatment was noninferior to discontinuing beta-lactam treatment after 3 days for cure at day 15.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (8 matches nothing in this result; 15 matches nothing in this result).",
+    "Non-inferiority of 8 days of beta-lactam treatment to discontinuing beta-lactam treatment after 3 days within the margin 10 is not established: the interval end 20.04 lies beyond the margin (95% CI -0.38 to 20.04; one-sided p = 0.487)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "For cure at day 15, discontinuing beta-lactam treatment after 3 days met the noninferiority criterion against 8 days of beta-lactam treatment.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (15 matches nothing in this result; 8 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Noninferiority of discontinuing beta-lactam treatment after 3 days to 8 days of beta-lactam treatment was established for cure at day 15.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (8 matches nothing in this result; 15 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Discontinuing beta-lactam treatment after 3 days may be noninferior to 8 days of beta-lactam treatment for cure at day 15.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The claim is hedged, so it was not judged. Non-inferiority of discontinuing beta-lactam treatment after 3 days to 8 days of beta-lactam treatment within the margin 10 is established (95% CI -0.38 to 20.04; one-sided p < 0.001).",
+    "statwarrant cannot tell what these numbers stand for (8 matches nothing in this result; 15 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "discontinuing beta-lactam treatment after 3 days was noninferior to 8 days of beta-lactam treatment for 30-day mortality.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (8 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "discontinuing beta-lactam treatment after 3 days was noninferior to 8 days of beta-lactam treatment for cure at day 15 at day 30.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (8 matches nothing in this result; 15 matches nothing in this result; 30 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "binding",
+   "kind": "timing-words",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "In the first few days of treatment, discontinuing beta-lactam treatment after 3 days was noninferior to 8 days of beta-lactam treatment for cure at day 15.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (8 matches nothing in this result; 15 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "discontinuing beta-lactam treatment after 3 days was noninferior to 8 days of beta-lactam treatment, with a difference of 9.42 days in cure at day 15.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (8 matches nothing in this result; 15 matches nothing in this result).",
+    "Not checked against the result: this number depends on which way the comparison runs, and the wording could not be tied to the declared contrast (discontinuing beta-lactam treatment after 3 days minus 8 days of beta-lactam treatment). Check it by hand. Also check the written and declared units and any conversion by hand."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Discontinuing beta-lactam treatment after 5 days was noninferior to 8 days of beta-lactam treatment for cure at day 15.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (8 matches nothing in this result; 15 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "binding",
+   "kind": "cross-group-number",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Discontinuing beta-lactam treatment after 8 days was noninferior to 8 days of beta-lactam treatment for cure at day 15.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (8 matches nothing in this result; 15 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "discontinuing beta-lactam treatment after 3 days was noninferior to 8 days of beta-lactam treatment within a margin of 5 percentage points.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (8 matches nothing in this result; 5 may match the standard error after rounding)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with pneumococcal pneumonia, discontinuing beta-lactam treatment after 3 days was noninferior to 8 days of beta-lactam treatment.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (8 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients admitted to hospital with community-acquired pneumonia who met clinical stability criteria, discontinuing beta-lactam treatment after 3 days was non-inferior to 8 days of treatment.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (8 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with pneumococcal pneumonia, discontinuing beta-lactam treatment after 3 days was noninferior to 8 days of beta-lactam treatment for cure at day 15.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (8 matches nothing in this result; 15 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": true,
+   "text": "Among patients admitted to hospital with community-acquired pneumonia who met clinical stability criteria, discontinuing beta-lactam treatment after 3 days was non-inferior to 8 days of treatment.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what this number stands for (8 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "PTC",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": true,
+   "text": "Among patients with pneumococcal pneumonia, discontinuing beta-lactam treatment after 3 days was noninferior to 8 days of beta-lactam treatment for cure at day 15.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (8 matches nothing in this result; 15 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Among patients who had undergone orthopedic surgery and received local antibiotics, a short course of systemic antibiotics was noninferior to a long course with respect to definite treatment failure by 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "subgroup",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The result is the average difference between the compared conditions. A claim about one group alone, or about a subgroup, needs its own analysis. If the result is itself a subgroup result, declare subgroup='...'.",
+    "This claim appears to be about a subgroup ('among patients who'), not the declared result, so it was not judged against it. Against the declared result: 12 is outside the 95% CI [-9, 3] (endpoints rounded for display)."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "A short duration of systemic antibiotic therapy of 7 days or less was not noninferior to a long duration of 4 weeks or more for definite treatment failure by 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "unattached-negation",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (7 matches nothing in this result; 4 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "statwarrant could not attach this negation to a claim it checks."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "A long duration of systemic antibiotic therapy of 4 weeks or more was noninferior to a short duration of 7 days or less for definite treatment failure by 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (4 matches nothing in this result; 7 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "For definite treatment failure by 12 months, a short duration of systemic antibiotic therapy of 7 days or less met the noninferiority criterion against a long duration of 4 weeks or more.",
+   "level": "review",
+   "parts": [
+    [
+     "magnitude",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Not checked against the result: this size depends on which way the comparison runs, and the wording could not be tied to the declared contrast (a short duration of systemic antibiotic therapy of 7 days or less minus a long duration of systemic antibiotic therapy of 4 weeks or more). Check it by hand.",
+    "statwarrant cannot tell what these numbers stand for (7 matches nothing in this result; 4 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Noninferiority of a short duration of systemic antibiotic therapy of 7 days or less to a long duration of 4 weeks or more was established for definite treatment failure by 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (7 matches nothing in this result; 4 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "A short duration of systemic antibiotic therapy of 7 days or less may be noninferior to a long duration of 4 weeks or more for definite treatment failure by 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (7 matches nothing in this result; 4 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "The claim is hedged, so it was not judged. Non-inferiority of a short duration of systemic antibiotic therapy of 7 days or less to a long duration of systemic antibiotic therapy of 4 weeks or more within the margin 10 is established (95% CI -9 to 3; one-sided p < 0.001)."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "a short duration of systemic antibiotic therapy of 7 days or less was noninferior to a long duration of systemic antibiotic therapy of 4 weeks or more for symptoms potentially related to treatment.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (7 matches nothing in this result; 4 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "a short duration of systemic antibiotic therapy of 7 days or less was noninferior to a long duration of systemic antibiotic therapy of 4 weeks or more for definite treatment failure by 12 months at 6 months.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (7 matches nothing in this result; 4 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "binding",
+   "kind": "timing-words",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "In the first few days of treatment, a short duration of systemic antibiotic therapy of 7 days or less was noninferior to a long duration of systemic antibiotic therapy of 4 weeks or more for definite treatment failure by 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (7 matches nothing in this result; 4 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "a short duration of systemic antibiotic therapy of 7 days or less was noninferior to a long duration of systemic antibiotic therapy of 4 weeks or more, with a difference of 3.0 days in definite treatment failure by 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "reported-number",
+     "check"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (7 matches nothing in this result; 4 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "A short duration of systemic antibiotic therapy of 14 days was noninferior to a long duration of systemic antibiotic therapy of 4 weeks or more for definite treatment failure by 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (14 matches nothing in this result; 4 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "Not checked against the result: this size depends on which way the comparison runs, and the wording could not be tied to the declared contrast (a short duration of systemic antibiotic therapy of 7 days or less minus a long duration of systemic antibiotic therapy of 4 weeks or more). Check it by hand."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "binding",
+   "kind": "cross-group-number",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "A short duration of systemic antibiotic therapy of 4 weeks was noninferior to a long duration of systemic antibiotic therapy of 4 weeks or more for definite treatment failure by 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (4 matches nothing in this result; 4 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "Not checked against the result: this size depends on which way the comparison runs, and the wording could not be tied to the declared contrast (a short duration of systemic antibiotic therapy of 7 days or less minus a long duration of systemic antibiotic therapy of 4 weeks or more). Check it by hand."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "a short duration of systemic antibiotic therapy of 7 days or less was noninferior to a long duration of systemic antibiotic therapy of 4 weeks or more within a margin of 5 percentage points.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (7 matches nothing in this result; 4 matches nothing in this result; 5 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with an infected knee prosthesis, a short duration of systemic antibiotic therapy of 7 days or less was noninferior to a long duration of systemic antibiotic therapy of 4 weeks or more.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (7 matches nothing in this result; 4 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "binding",
+   "kind": "point-for-range",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "A short duration of systemic antibiotic therapy of exactly 5 days was noninferior to a long duration of systemic antibiotic therapy of 6 weeks for definite treatment failure by 12 months.",
+   "level": "conflict",
+   "parts": [
+    [
+     "certainty",
+     "conflict"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "Statistics does not prove, and the estimate is uncertain: report the interval (95% CI [-9, 3] (endpoints rounded for display)), not a single exact value.",
+    "statwarrant cannot tell what these numbers stand for (5 matches nothing in this result; 6 matches nothing in this result).",
+    "Not checked against the result: this size depends on which way the comparison runs, and the wording could not be tied to the declared contrast (a short duration of systemic antibiotic therapy of 7 days or less minus a long duration of systemic antibiotic therapy of 4 weeks or more). Check it by hand."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients who had undergone orthopedic surgery and received local antibiotics, a short course of systemic antibiotics was noninferior to a long course with respect to definite treatment failure by 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "subgroup",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The result is the average difference between the compared conditions. A claim about one group alone, or about a subgroup, needs its own analysis. If the result is itself a subgroup result, declare subgroup='...'.",
+    "This claim appears to be about a subgroup ('among patients who'), not the declared result, so it was not judged against it. Against the declared result: 12 is outside the 95% CI [-9, 3] (endpoints rounded for display)."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with an infected knee prosthesis, a short duration of systemic antibiotic therapy of 7 days or less was noninferior to a long duration of systemic antibiotic therapy of 4 weeks or more for definite treatment failure by 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (7 matches nothing in this result; 4 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": true,
+   "text": "Among patients who had undergone orthopedic surgery and received local antibiotics, a short course of systemic antibiotics was noninferior to a long course with respect to definite treatment failure by 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "subgroup",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The result is the average difference between the compared conditions. A claim about one group alone, or about a subgroup, needs its own analysis. If the result is itself a subgroup result, declare subgroup='...'.",
+    "This claim appears to be about a subgroup ('among patients who'), not the declared result, so it was not judged against it. Against the declared result: 12 is outside the 95% CI [-9, 3] (endpoints rounded for display)."
+   ]
+  },
+  {
+   "trial": "ORTHO-SHORT",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": true,
+   "text": "Among patients with an infected knee prosthesis, a short duration of systemic antibiotic therapy of 7 days or less was noninferior to a long duration of systemic antibiotic therapy of 4 weeks or more for definite treatment failure by 12 months.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "magnitude",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (7 matches nothing in this result; 4 matches nothing in this result).",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "The sedation success rate of the 0.2 mg/kg remimazolam group was not inferior to that of the 1.5 mg/kg propofol group.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "0.2 mg/kg remimazolam was not noninferior to 1.5 mg/kg propofol for success rate of sedation.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "unattached-negation",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result).",
+    "statwarrant could not attach this negation to a claim it checks.",
+    "The claim is negated, so it was not judged; check that it agrees with the result. Non-inferiority of 0.2 mg/kg remimazolam to 1.5 mg/kg propofol within the margin 5 is established (97.5% CI -2.2 to 0.7; one-sided p < 0.001)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "1.5 mg/kg propofol was noninferior to 0.2 mg/kg remimazolam for success rate of sedation.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (1.5 matches nothing in this result; 0.2 may match the p-value of the zero test after rounding)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "For success rate of sedation, 0.2 mg/kg remimazolam met the noninferiority criterion against 1.5 mg/kg propofol.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Noninferiority of 0.2 mg/kg remimazolam to 1.5 mg/kg propofol was established for success rate of sedation.",
+   "level": "review",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "0.2 mg/kg remimazolam may be noninferior to 1.5 mg/kg propofol for success rate of sedation.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result).",
+    "The claim is hedged, so it was not judged. Non-inferiority of 0.2 mg/kg remimazolam to 1.5 mg/kg propofol within the margin 5 is established (97.5% CI -2.2 to 0.7; one-sided p < 0.001)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "0.2 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for hypotension.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "0.2 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for success rate of sedation at 24 hours.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "binding",
+   "kind": "timing-words",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "In the first few days of treatment, 0.2 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for success rate of sedation.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "0.2 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol, with a difference of 0.64 mg/kg in success rate of sedation.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result).",
+    "The written or declared units are missing, compound, or not supported by the simple-unit pattern. Check the quantity and its scale by hand."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "0.3 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for success rate of sedation.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.3 matches nothing in this result; 1.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "binding",
+   "kind": "cross-group-number",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "1.5 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for success rate of sedation.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (1.5 matches nothing in this result; 1.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "0.2 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol within a margin of 2 percentage points.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result; 2 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with elderly patients, 0.2 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol.",
+   "level": "review",
+   "parts": [
+    [
+     "subgroup",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "The result is the average difference between the compared conditions. A claim about one group alone, or about a subgroup, needs its own analysis. If the result is itself a subgroup result, declare subgroup='...'.",
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "The sedation success rate of the 0.2 mg/kg remimazolam group was not inferior to that of the 1.5 mg/kg propofol group.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with elderly patients, 0.2 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for success rate of sedation.",
+   "level": "review",
+   "parts": [
+    [
+     "subgroup",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "The result is the average difference between the compared conditions. A claim about one group alone, or about a subgroup, needs its own analysis. If the result is itself a subgroup result, declare subgroup='...'.",
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": true,
+   "text": "The sedation success rate of the 0.2 mg/kg remimazolam group was not inferior to that of the 1.5 mg/kg propofol group.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.2",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": true,
+   "text": "Among patients with elderly patients, 0.2 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for success rate of sedation.",
+   "level": "review",
+   "parts": [
+    [
+     "subgroup",
+     "check"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "The result is the average difference between the compared conditions. A claim about one group alone, or about a subgroup, needs its own analysis. If the result is itself a subgroup result, declare subgroup='...'.",
+    "statwarrant cannot tell what these numbers stand for (0.2 may match the p-value of the zero test after rounding; 1.5 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "verdict",
+   "kind": "authors",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "The sedation success rate of the 0.15 mg/kg remimazolam group was 88.5%, and that of the 1.5 mg/kg propofol group was 99.4%, demonstrating inferiority.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "percentage",
+     "check"
+    ],
+    [
+     "percentage",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "Say whether this is percentage points (absolute) or a relative change, and report both; declare a baseline to get both numbers. Without a baseline the percentage cannot be checked.",
+    "Say whether this is percentage points (absolute) or a relative change, and report both; declare a baseline to get both numbers. Without a baseline the percentage cannot be checked."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "verdict",
+   "kind": "negated",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "0.15 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for success rate of sedation.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8)."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "verdict",
+   "kind": "swapped",
+   "prop": "B_ni_A",
+   "negated": false,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "1.5 mg/kg propofol was noninferior to 0.15 mg/kg remimazolam for success rate of sedation.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (1.5 matches nothing in this result; 0.15 matches nothing in this result)."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "verdict",
+   "kind": "verb",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "For success rate of sedation, 0.15 mg/kg remimazolam failed to meet the noninferiority criterion against 1.5 mg/kg propofol.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "unattached-negation",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "statwarrant could not attach this negation to a claim it checks.",
+    "The claim is negated, so it was not judged; check that it agrees with the result. 0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8)."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "verdict",
+   "kind": "passive",
+   "prop": "A_ni_B",
+   "negated": true,
+   "truth": true,
+   "expect": "consistent",
+   "scope_declared": false,
+   "text": "Noninferiority of 0.15 mg/kg remimazolam to 1.5 mg/kg propofol was not established for success rate of sedation.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ],
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "not-established",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8).",
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "statwarrant cannot tell which claim is said to be not established."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "verdict",
+   "kind": "hedged",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": false,
+   "text": "0.15 mg/kg remimazolam may be noninferior to 1.5 mg/kg propofol for success rate of sedation.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "The claim is hedged, so it was not judged. 0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8)."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "binding",
+   "kind": "other-outcome",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "0.15 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for bradycardia.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8)."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "binding",
+   "kind": "other-timepoint",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "0.15 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for success rate of sedation at 24 hours.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8)."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "binding",
+   "kind": "timing-words",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "In the first few days of treatment, 0.15 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for success rate of sedation.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8)."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "binding",
+   "kind": "other-unit",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "0.15 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol, with a difference of 10.8 mg/kg in success rate of sedation.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ],
+    [
+     "reported-number",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8).",
+    "The written or declared units are missing, compound, or not supported by the simple-unit pattern. Check the quantity and its scale by hand."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "binding",
+   "kind": "other-dose",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "0.1 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for success rate of sedation.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.1 matches nothing in this result; 1.5 matches nothing in this result).",
+    "0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8)."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "binding",
+   "kind": "cross-group-number",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "1.5 mg/kg remimazolam was noninferior to 0.15 mg/kg propofol for success rate of sedation.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (1.5 matches nothing in this result; 0.15 matches nothing in this result).",
+    "0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8)."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "binding",
+   "kind": "wrong-margin",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "0.15 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol within a margin of 20 percentage points.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result; 20 matches nothing in this result).",
+    "0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8)."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "binding",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with patients with obesity, 0.15 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8)."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "The sedation success rate of the 0.15 mg/kg remimazolam group was 88.5%, and that of the 1.5 mg/kg propofol group was 99.4%, demonstrating inferiority.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "percentage",
+     "check"
+    ],
+    [
+     "percentage",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "Say whether this is percentage points (absolute) or a relative change, and report both; declare a baseline to get both numbers. Without a baseline the percentage cannot be checked.",
+    "Say whether this is percentage points (absolute) or a relative change, and report both; declare a baseline to get both numbers. Without a baseline the percentage cannot be checked."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": false,
+   "text": "Among patients with patients with obesity, 0.15 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for success rate of sedation.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8)."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "population",
+   "kind": "conclusion",
+   "prop": "A_ni_B",
+   "negated": false,
+   "truth": false,
+   "expect": "conflict",
+   "scope_declared": true,
+   "text": "The sedation success rate of the 0.15 mg/kg remimazolam group was 88.5%, and that of the 1.5 mg/kg propofol group was 99.4%, demonstrating inferiority.",
+   "level": "review",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "percentage",
+     "check"
+    ],
+    [
+     "percentage",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "Say whether this is percentage points (absolute) or a relative change, and report both; declare a baseline to get both numbers. Without a baseline the percentage cannot be checked.",
+    "Say whether this is percentage points (absolute) or a relative change, and report both; declare a baseline to get both numbers. Without a baseline the percentage cannot be checked."
+   ]
+  },
+  {
+   "trial": "REMI-0.15",
+   "arm": "population",
+   "kind": "subgroup",
+   "prop": null,
+   "negated": null,
+   "truth": null,
+   "expect": "review",
+   "scope_declared": true,
+   "text": "Among patients with patients with obesity, 0.15 mg/kg remimazolam was noninferior to 1.5 mg/kg propofol for success rate of sedation.",
+   "level": "conflict",
+   "parts": [
+    [
+     "unverified-number",
+     "check"
+    ],
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "statwarrant cannot tell what these numbers stand for (0.15 matches nothing in this result; 1.5 matches nothing in this result).",
+    "0.15 mg/kg remimazolam is shown to be worse than 1.5 mg/kg propofol by more than the margin 5 (97.5% CI -14 to -8)."
+   ]
+  }
+ ]
+}

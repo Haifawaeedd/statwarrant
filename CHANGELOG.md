@@ -64,6 +64,11 @@ false conflicts on 2 of 10 correct conclusions and missed 5 of 11 false claims. 
   next to the other group; a ratio-scale number ("0.05 relative risk") against a difference;
   "for the treatment of X" is the indication, not an outcome. Cost: published conclusions that
   begin "Among patients with X" go to review unless `scope` is declared.
+* **Second independent held-out test** on `99f4823` (`evaluation/independent_heldout/round2/`, frozen
+  before its run): passed the pre-registered rule. Binding false reassurances 3 of 82 (0.7.0: 4),
+  verdict false reassurances 0 (0.7.0: 0), false alarms 2 (0.7.0: 8), unbound claims judged 9
+  (0.7.0: 25). Its remaining problems are listed in KNOWN_ISSUES and are not fixed in this release,
+  so the code released is the code tested.
 
 ## 0.7.0
 
