@@ -1,4 +1,4 @@
-# Known issues in statwarrant 0.7.1 (experimental alpha)
+# Known issues in statwarrant 0.7.2 (experimental alpha)
 
 The sentence checker can bind a narrow set of complete comparisons that name
 the declared outcome and both groups (including some significant higher/lower
@@ -68,13 +68,13 @@ Regression tests: `tests/test_070.py`.
   except in non-inferiority and superior/inferior claims (since 0.7.1): there such a population
   is compared with the declared `scope` by shared words, and without a declared scope the claim
   goes to review.
-* **Found by the second independent test** (`evaluation/independent_heldout/round2/`), to be fixed in
-  0.7.2: timing outside the outcome phrase is not bound ("In the first few days of treatment, A was
-  noninferior to B"; "A at 6 months ..."); the declared `scope` is matched by a single shared word,
-  so a subgroup sharing a word with it is judged against the whole trial; the check for one group's
-  number next to the other group misreads names whose number comes first ("1.5 mg/kg propofol") or
-  groups with no distinctive word ("8 days of beta-lactam treatment"), sending correct sentences
-  to review.
+* **Fixed in 0.7.2** (from the second independent test): timing outside the outcome phrase, scope matched by a
+  single word, group numbers written before the drug name. Not yet measured on new held-out data.
+* **Time words are a fixed list** ("first few days", "early phase", "long-term", "post-therapy", "follow-up",
+  "end of treatment", numbers with day/week/month/year/hour). A group described by a duration the declared
+  contrast does not contain ("a 4-month regimen") goes to review.
+* **Hedged side clauses** ("had a potentially improved benefit-risk profile", "could be reduced to 6 weeks")
+  are still read as direction claims and can conflict with an interval that includes zero.
 * **Other clauses of a published conclusion** ("had a potentially improved benefit-risk
   profile") are read as claims about the declared result and can conflict with it.
 * **`ResultSet` links by words.** "Survival" alone names both overall and progression-free

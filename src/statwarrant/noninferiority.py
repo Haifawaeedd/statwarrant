@@ -225,21 +225,31 @@ def label_owner_mismatch(text: str, arms: Optional[Tuple[str, str]]) -> Optional
     ta, tb = (_tokens(x, _ARTICLES) for x in arms)
     wa, wb = ta - tb, tb - ta
     t = _digits(text)
+    # 0.7.2: ownership is read inside the stretch of the sentence that names one group, between
+    # comparison words ("A 10 days was noninferior to | B 6 days"), in either direction, so that
+    # "1.5 mg/kg propofol" (number first) and groups with no distinctive word are read correctly.
+    bounds = [0] + [m.end() for m in _SEGMENT_BREAK.finditer(t.lower())] + [len(t) + 1]
     for m in _NUMERIC_LABEL.finditer(t):
         lab = _label(m)
         owner = "a" if lab in only_a else "b" if lab in only_b else None
         if owner is None:
             continue
-        near = None
-        for w in re.finditer(r"[a-z][a-z-]*", t[:m.start()].lower()):
+        lo = max(b for b in bounds if b <= m.start())
+        hi = min(b for b in bounds if b > m.start())
+        seg = t[lo:hi].lower()
+        has_a = has_b = False
+        for w in re.finditer(r"[a-z][a-z-]*", seg):
             word = {w.group(0)} | set(w.group(0).split("-"))
-            if _matches(wa, word) and not _matches(wb, word):
-                near = "a"
-            elif _matches(wb, word) and not _matches(wa, word):
-                near = "b"
-        if near and near != owner:
+            has_a = has_a or (_matches(wa, word) and not _matches(wb, word))
+            has_b = has_b or (_matches(wb, word) and not _matches(wa, word))
+        mine, other = (has_a, has_b) if owner == "a" else (has_b, has_a)
+        if other and not mine:
             return lab
     return None
+
+
+_SEGMENT_BREAK = re.compile(r"\b(?:non-?inferior\s+to|inferior\s+to|superior\s+to|compared\s+(?:with|to)|"
+                            r"relative\s+to|versus|vs\.?|than|against|criterion\s+for\s+noninferiority\s+to)\b|[,;]")
 
 
 def label_text(lab: tuple) -> str:

@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.7.2
+
+Fixes for the problems found by the second independent held-out test (`evaluation/independent_heldout/round2/`,
+run on 0.7.1). That test and the first one are development data for this release; a new held-out round is
+needed before claims about 0.7.2 are made.
+
+* **Timing anywhere in a comparison claim** is checked against the declared outcome: "In the first few days of
+  treatment, A was noninferior to B" and "A at 6 months ..." go to review when the declared outcome has no such
+  time. "At week 48" and "at 48 weeks" are the same time point.
+* **Declared `scope`** must cover at least three quarters of the words of a population phrase; one shared word
+  ("previous stroke" against "stroke risk factors") no longer binds a subgroup to the whole-trial result.
+* **Group numbers** are assigned to a group by the stretch of the sentence between comparison words, in either
+  direction: "1.5 mg/kg propofol" (number first) and groups with no distinctive word ("8 days of beta-lactam
+  treatment") are read correctly. In 0.7.1 this sent 16 of 60 correct sentences of the round-2 test to review.
+* A decimal point ("0.15 mg/kg") no longer ends a negated claim ("Noninferiority of ... was not established").
+* Numbers that are part of a name ("HIV-1", "COVID-19") or that appear with the same neighbouring words in the
+  declared outcome ("less than 50 copies per mL") are not treated as unverified results.
+* On the round-2 sentences (now development data): false reassurances 0 of 60 verdict and 0 of 82 binding cases
+  (0.7.1: 0 and 3); correct verdicts 33 of 60 (0.7.1: 20); false alarms 1, the mislabelled EVEREST conclusion.
+  Round 1: 0 false reassurances. MedLitSpin and the outside benchmark unchanged. Tests: `tests/test_072.py`.
+
 ## 0.7.1
 
 Wording from real non-inferiority trial reports. Running 0.7.0 on ten published trials (PREVENT
