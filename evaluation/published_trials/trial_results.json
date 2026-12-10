@@ -214,14 +214,16 @@
    "kind": "authors",
    "expect": "ok",
    "text": "Among hospitalized patients with bloodstream infection, antibiotic treatment for 7 days was noninferior to treatment for 14 days.",
-   "level": "consistent",
+   "level": "review",
    "parts": [
     [
      "noninferiority",
-     "consistent"
+     "check"
     ]
    ],
-   "reasons": []
+   "reasons": [
+    "The claim is about 'among hospitalized patients with bloodstream infection', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup."
+   ]
   },
   {
    "trial": "BALANCE",
@@ -320,14 +322,16 @@
    "kind": "summary",
    "expect": "ok",
    "text": "Among patients with acute ischemic stroke, tenecteplase was noninferior to alteplase.",
-   "level": "consistent",
+   "level": "review",
    "parts": [
     [
      "noninferiority",
-     "consistent"
+     "check"
     ]
    ],
-   "reasons": []
+   "reasons": [
+    "The claim is about 'among patients with acute ischemic stroke', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup."
+   ]
   },
   {
    "trial": "AcT",
@@ -385,14 +389,16 @@
    "kind": "authors",
    "expect": "ok",
    "text": "In patients with atrial fibrillation, rivaroxaban was noninferior to warfarin for the prevention of stroke or systemic embolism.",
-   "level": "consistent",
+   "level": "review",
    "parts": [
     [
      "noninferiority",
-     "consistent"
+     "check"
     ]
    ],
-   "reasons": []
+   "reasons": [
+    "The claim is about 'in patients with atrial fibrillation', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup."
+   ]
   },
   {
    "trial": "ROCKET AF",
@@ -506,14 +512,16 @@
    "kind": "authors",
    "expect": "ok",
    "text": "Among patients with T1-T3 rectal tumors, noninferiority of laparoscopic surgery compared with open surgery for successful resection was not established.",
-   "level": "consistent",
+   "level": "review",
    "parts": [
     [
      "noninferiority",
-     "consistent"
+     "check"
     ]
    ],
-   "reasons": []
+   "reasons": [
+    "The claim is about 'among patients with t1-t3 rectal tumors', and no scope (population) was declared; declare scope='...' to check it. Not judged: a result for the whole trial does not show the claim for a subgroup."
+   ]
   },
   {
    "trial": "ALaCaRT",

@@ -64,7 +64,12 @@ Regression tests: `tests/test_070.py`.
   claim about such a secondary outcome is still judged against the declared result.
 * **Subgroups** are recognised from cue words ("subgroup", "only in", "particularly in",
   "-positive", "high-risk", "elderly", "patients who"). "In women" or "in patients with X"
-  alone are not treated as subgroups, because they often describe the whole trial population.
+  alone are not treated as subgroups, because they often describe the whole trial population,
+  except in non-inferiority and superior/inferior claims (since 0.7.1): there such a population
+  is compared with the declared `scope` by shared words, and without a declared scope the claim
+  goes to review.
+* **Other clauses of a published conclusion** ("had a potentially improved benefit-risk
+  profile") are read as claims about the declared result and can conflict with it.
 * **`ResultSet` links by words.** "Survival" alone names both overall and progression-free
   survival, so such a clause is left unlinked. Clauses are split at full stops, semicolons and
   "but"/"whereas"/"while"/"although"/"however"; a split can separate a claim from its subject.

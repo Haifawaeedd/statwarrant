@@ -211,6 +211,37 @@ def unit_mismatch(text: str, arms: Optional[Tuple[str, str]]) -> Optional[tuple]
     return None
 
 
+def label_owner_mismatch(text: str, arms: Optional[Tuple[str, str]]) -> Optional[tuple]:
+    """A group's numeric label written next to the other group's name ("tedizolid ... for 10 days"
+    when 10 days belongs to linezolid), or None (0.7.1). The nearest group word before the label
+    decides whose label it is meant to be."""
+    if not arms:
+        return None
+    la, lb = numeric_labels(arms[0]), numeric_labels(arms[1])
+    only_a, only_b = la - lb, lb - la
+    if not (only_a or only_b):
+        return None
+    # every descriptive word counts here, "standard" included: it says which group is meant
+    ta, tb = (_tokens(x, _ARTICLES) for x in arms)
+    wa, wb = ta - tb, tb - ta
+    t = _digits(text)
+    for m in _NUMERIC_LABEL.finditer(t):
+        lab = _label(m)
+        owner = "a" if lab in only_a else "b" if lab in only_b else None
+        if owner is None:
+            continue
+        near = None
+        for w in re.finditer(r"[a-z][a-z-]*", t[:m.start()].lower()):
+            word = {w.group(0)} | set(w.group(0).split("-"))
+            if _matches(wa, word) and not _matches(wb, word):
+                near = "a"
+            elif _matches(wb, word) and not _matches(wa, word):
+                near = "b"
+        if near and near != owner:
+            return lab
+    return None
+
+
 def label_text(lab: tuple) -> str:
     lo, hi, u = lab
     return (f"{lo:g}" if lo == hi else f"{lo:g} to {hi:g}") + (f" {u}" if u else "")
@@ -289,7 +320,7 @@ def arm_in(text: str, arms: Optional[Tuple[str, str]]) -> Optional[str]:
     if na or nb:
         said = numeric_labels(text)
         # a group's number with another unit ("35 days" for "35 mg/kg") names neither group
-        if unit_mismatch(text, arms):
+        if unit_mismatch(text, arms) or label_owner_mismatch(text, arms):
             return None
         in_a = in_a or bool(said & na)
         in_b = in_b or bool(said & nb)

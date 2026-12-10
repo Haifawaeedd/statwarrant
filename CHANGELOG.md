@@ -54,6 +54,16 @@ false conflicts on 2 of 10 correct conclusions and missed 5 of 11 false claims. 
   time point, unit or margin was judged consistent (0.7.0: 36 of 109).
   Cost: correct conclusions that name the outcome in other words ("pathologic outcomes" for
   "successful resection", "adverse events" for "primary composite outcome") go to review.
+* **Independent held-out test** (`evaluation/independent_heldout/`, written and frozen by an
+  outside auditor before its run): the release candidate b388256 failed it, clearing 11 of 50
+  sentences that did not match the declared result (0.7.0: 6). Fixed after it: a population named
+  in a non-inferiority or superior/inferior claim ("Among patients with X, A was noninferior") is
+  judged only when it matches the declared `scope`, otherwise it goes to review (this changes the
+  0.7.0 policy for these claims; other claims keep it); a time point or timing word ("at 12
+  months", "post-therapy") the declared outcome does not have; one group's numeric label written
+  next to the other group; a ratio-scale number ("0.05 relative risk") against a difference;
+  "for the treatment of X" is the indication, not an outcome. Cost: published conclusions that
+  begin "Among patients with X" go to review unless `scope` is declared.
 
 ## 0.7.0
 

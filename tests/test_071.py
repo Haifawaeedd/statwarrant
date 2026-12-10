@@ -12,9 +12,10 @@ import statwarrant as sw
 from statwarrant.noninferiority import FIRST, SECOND, arm_in, contrast_arms
 
 
-def plan(contrast, better="higher", margin=6.0, alpha=0.10, outcome="successful resection"):
+def plan(contrast, better="higher", margin=6.0, alpha=0.10, outcome="successful resection", scope=None):
     return sw.declare(units="percentage points", better=better, outcome=outcome, contrast=contrast,
-                      alpha=alpha, ni_margin=margin, ni_margin_source="the trial's prespecified margin")
+                      alpha=alpha, ni_margin=margin, ni_margin_source="the trial's prespecified margin",
+                      scope=scope)
 
 
 def one_sided_se(est, bound):
@@ -23,12 +24,14 @@ def one_sided_se(est, bound):
 
 ACOSOG = plan("laparoscopic resection minus open resection").analyze(
     estimate=-5.3, se=one_sided_se(-5.3, -10.8))                       # NI not shown, inconclusive
-ALACART = plan("laparoscopic surgery minus open surgery", margin=8.0).analyze(
+ALACART = plan("laparoscopic surgery minus open surgery", margin=8.0, scope="patients with T1-T3 rectal tumors").analyze(
     estimate=-7.0, se=one_sided_se(-7.0, -12.4))                       # NI not shown, worse than zero
 YAHAV = plan("7-day course minus 14-day course", better="lower", margin=10.0, alpha=0.05,
-             outcome="90-day composite failure").analyze(ci=(-10.5, 5.3))
+             outcome="90-day composite failure", scope="hospitalized patients with gram-negative bacteremia"
+             ).analyze(ci=(-10.5, 5.3))
 BALANCE = plan("7-day treatment minus 14-day treatment", better="lower", margin=4.0, alpha=0.043,
-               outcome="death at 90 days").analyze(ci=(-4.0, 0.8), ci_level=0.957)
+               outcome="death at 90 days", scope="hospitalized patients with bloodstream infection"
+               ).analyze(ci=(-4.0, 0.8), ci_level=0.957)
 
 
 def rules(out):
@@ -319,3 +322,50 @@ def test_met_the_criterion_for_noninferiority_is_a_claim():
     r = _ni("rifapentine without moxifloxacin minus control", (1.2, 7.7))
     assert _level(r, "Rifapentine without moxifloxacin met the criterion for noninferiority compared with control.") == "conflict"
     assert _parts(_dose((-2, 5)), "P<0.001 for noninferiority.").get("noninferiority") == "consistent"
+
+
+
+# From the independent held-out test (heldout_independent_test.py, frozen bf46151f..., run on b388256);
+# development data from then on.
+def test_population_in_a_comparison_claim_needs_a_declared_scope():
+    text = "Among patients with cellulitis, 7-day course was noninferior to 14-day course."
+    no_scope = plan("7-day course minus 14-day course", better="lower", margin=10.0, alpha=0.05,
+                    outcome="90-day composite failure").analyze(ci=(-10.5, 5.3))
+    assert dict((p.rule, p.status) for p in no_scope.check(text, record=False).parts)["noninferiority"] == "check"
+    assert dict((p.rule, p.status) for p in YAHAV.check(text, record=False).parts)["noninferiority"] == "check"
+    ok = "In patients with gram-negative bacteremia, a 7-day course was noninferior to a 14-day course."
+    assert level(YAHAV.check(ok, record=False)) == "consistent"
+
+
+def test_one_groups_number_next_to_the_other_group_is_not_bound():
+    r = plan("tedizolid 200 mg once daily for 6 days minus linezolid 600 mg twice daily for 10 days",
+             margin=10.0, alpha=0.05, outcome="early clinical response at 48-72 h").analyze(ci=(-3.0, 8.2))
+    bad = "Tedizolid 200 mg once daily for 10 days was noninferior to linezolid 600 mg twice daily for 10 days."
+    assert dict((p.rule, p.status) for p in r.check(bad, record=False).parts)["noninferiority"] == "check"
+    good = "Linezolid 600 mg twice daily for 10 days was noninferior to tedizolid 200 mg once daily for 6 days."
+    assert dict((p.rule, p.status) for p in r.check(good, record=False).parts)["noninferiority"] == "consistent"
+
+
+def test_time_point_or_timing_word_absent_from_the_declared_outcome_is_not_bound():
+    r = plan("apixaban minus conventional therapy", better="lower", margin=3.5, alpha=0.05,
+             outcome="recurrent venous thromboembolism").analyze(ci=(-1.3, 0.4))
+    for text in ("Apixaban was noninferior to conventional therapy for recurrent venous thromboembolism at 12 months.",
+                 "Apixaban was noninferior to conventional therapy for late recurrent venous thromboembolism."):
+        assert dict((p.rule, p.status) for p in r.check(text, record=False).parts)["noninferiority"] == "check"
+
+
+def test_ratio_scale_number_against_a_difference_result_is_not_checked():
+    r = plan("6 weeks minus 12 weeks", margin=10.0, alpha=0.05, outcome="clinical cure at 1 year").analyze(
+        estimate=0.05, se=3.2)
+    parts = dict((p.rule, p.status) for p in r.check("The difference was 0.05 relative risk.", record=False).parts)
+    assert parts.get("reported-number") == "check"
+
+
+def test_indication_is_not_an_outcome_and_word_forms_bind():
+    r = plan("rivaroxaban minus standard therapy", better="lower", margin=0.69, alpha=0.05,
+             outcome="symptomatic recurrent venous thromboembolism").analyze(ci=(-0.29, 0.52))
+    text = "Rivaroxaban was noninferior to standard therapy for the initial and long-term treatment of pulmonary embolism."
+    assert dict((p.rule, p.status) for p in r.check(text, record=False).parts)["noninferiority"] == "consistent"
+    r2 = plan("6 weeks minus 12 weeks", margin=10.0, alpha=0.05, outcome="clinical cure at 1 year").analyze(ci=(-6.2, 6.3))
+    text2 = "6 weeks was noninferior to 12 weeks with respect to the proportion of patients cured at 1 year."
+    assert dict((p.rule, p.status) for p in r2.check(text2, record=False).parts)["noninferiority"] == "consistent"

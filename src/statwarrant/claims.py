@@ -34,7 +34,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Dict, List, Optional, Tuple
 
 from ._core import Evidence, level_text, sesoi_bound_direction
-from .noninferiority import FIRST, SECOND, _same_word, arm_in, contrast_arms, label_text, numeric_label_at, numeric_labels, unit_mismatch
+from .noninferiority import FIRST, SECOND, _same_word, arm_in, contrast_arms, label_owner_mismatch, label_text, numeric_label_at, numeric_labels, unit_mismatch
 
 CONSISTENT = "consistent"
 CHECK = "check"
@@ -1704,13 +1704,78 @@ _NI_NEGATION = re.compile(r"\b(?:not|no|never|neither|nor|failed|fail|fails|cann
                           r"|\bwithout\s+(?:\w+\s+){0,2}$")
 _NI_HEDGE = re.compile(r"\b(?:may|might|could|appear(?:s|ed)?|seem(?:s|ed)?|suggest(?:s|ed|ing)?|likely|possibly|"
                        r"probably|potentially|trend)\b")
+_SCALE_WORD = re.compile(r"^\s*(relative\s+risks?|risk\s+ratios?|rate\s+ratios?|odds\s+ratios?|hazard\s+ratios?|"
+                         r"percentage\s+points?|percent\b|%|mg/l\b|events?\s+per)", re.IGNORECASE)
+
+
+def _scale_family(text: str) -> Optional[str]:
+    t = text.lower()
+    if re.search(r"ratio|relative\s+risk", t):
+        return "ratio"
+    if re.search(r"percent|%|point", t):
+        return "difference in percentage points"
+    if re.search(r"mg/l|events?\s+per", t):
+        return t.strip()
+    return None
+
+
+def _scale_clash(after: str, units: Optional[str]) -> Optional[str]:
+    """'0.05 relative risk' when the result is in percentage points (0.7.1)."""
+    m = _SCALE_WORD.match(after)
+    if not m or not units:
+        return None
+    said, declared = _scale_family(m.group(1)), _scale_family(units)
+    if said == "ratio" and declared != "ratio":
+        return m.group(1).strip()
+    if said and said not in ("ratio", "difference in percentage points"):
+        return m.group(1).strip()    # mg/L, events per ...: not a scale of a difference
+    return None
+
+
+# A population named in a comparison claim ("Among patients with cellulitis, ..."): bound only when
+# it matches the declared scope (0.7.1).
+_POPULATION = re.compile(r"\b(?:among|in|for|within)\s+(?:the\s+|those\s+)?(?:[a-z-]+\s+)?(?:patients|participants|people|"
+                         r"persons|subjects|children|adults|women|men|infants|individuals|cases)\s+"
+                         r"(?:with|at|who|aged|undergoing|receiving|treated|having|in)\b[^,;.]*", re.IGNORECASE)
+_POPULATION_STOP = {"patients", "participants", "people", "persons", "subjects", "individuals", "cases", "with",
+                    "who", "were", "had", "having", "receiving", "undergoing", "treated", "aged"}
+
+
+def _unbound_population(original: str, ctx: "Context"):
+    """Population phrases that cannot be tied to the declared scope: [(start, end, text, reason)]."""
+    out = []
+    for m in _POPULATION.finditer(original):
+        text = m.group(0).strip()
+        words = {_stem(w) for w in _content_words(text)} - {_stem(w) for w in _POPULATION_STOP}
+        if not words:
+            continue
+        if ctx.scope:
+            scope = {_stem(w) for w in _content_words(ctx.scope)}
+            if words & scope:
+                continue
+            why = f"it does not match the declared scope ({ctx.scope})"
+        else:
+            why = "no scope (population) was declared; declare scope='...' to check it"
+        out.append((m.start(), m.end(), text, why))
+    return out
+
+
+def _stem(w: str) -> str:
+    w = w.lower()
+    return re.sub(r"(?:ing|ed|es|e|s|d)$", "", w) if len(w) > 3 else w
+
+
 _OUTCOME_NAMED = re.compile(
     r"\b(?:for|with\s+respect\s+to|in\s+terms\s+of|regarding|on|at\s+(?:preventing|reducing|lowering))\s+"
     r"(?:the\s+)?(?:(?:rates?|risks?|incidence|occurrence)\s+of\s+)?(?P<o>[a-z0-9][a-z0-9\-/]*(?:\s+[a-z][a-z\-/]*){0,6})")
 _OUTCOME_NOT = re.compile(r"^(?:patients?|participants?|people|persons?|women|men|children|adults|infants|those|"
                           r"subjects|individuals|everyone|all|each|both|either|this|these|that|use|treatment|"
                           r"the\s+treatment)\b(?!-)")
+_TIMING = re.compile(r"\b(early|late|post-therapy|post-treatment|posttreatment|end-of-treatment|end of treatment|"
+                     r"test-of-cure|test of cure|follow-up|long-term|short-term|final|interim)\b")
 _TIME_POINT = re.compile(r"\b(\d+(?:\.\d+)?)\s*-?\s*(day|week|month|year|hour)s?\b")
+# "for the (initial and long-term) treatment of pulmonary embolism": the indication, not an outcome
+_INDICATION = re.compile(r"\b(?:treatment|management|therapy|care)\s+of\b")
 _OUTCOME_STOP = {"the", "of", "at", "within", "by", "after", "rate", "rates", "risk", "incidence", "outcome",
                  "outcomes", "composite", "end", "point", "endpoint", "day", "days", "week", "weeks", "month",
                  "months", "year", "years", "and", "or", "a", "an", "in", "to", "with", "per", "any", "cause",
@@ -1730,9 +1795,11 @@ def _names_other_outcome(after: str, ctx: "Context") -> Optional[str]:
     declared = _content_words(ctx.outcome)
     found = [m for m in _OUTCOME_NAMED.finditer(after.lower())
              if not _OUTCOME_NOT.match(m.group("o")) and "primary" not in m.group(0)
+             and not _INDICATION.search(m.group("o"))
              and not re.fullmatch(r"\d+(?:\.\d+)?\s*-?\s*(?:day|week|month|year|hour)s?", m.group("o").strip())]
     named = [m.group("o") for m in _OUTCOME_NAMED.finditer(after.lower())
              if not _OUTCOME_NOT.match(m.group("o")) and "primary" not in m.group(0)
+             and not _INDICATION.search(m.group("o"))
              and not re.fullmatch(r"\d+(?:\.\d+)?\s*-?\s*(?:day|week|month|year|hour)s?", m.group("o").strip())]
     if not named:
         return None
@@ -1743,7 +1810,15 @@ def _names_other_outcome(after: str, ctx: "Context") -> Optional[str]:
     # words of the outcome phrase, not of the group names ("3-day treatment ... for mortality")
     tail = after.lower()[found[0].start():] if found else after.lower()
     said = _content_words(tail) - (_content_words(ctx.contrast) - declared if ctx.contrast else set())
-    if any(_same_word(d, s) for d in declared for s in said):
+    if any(_same_word(d, s) or _stem(d) == _stem(s) for d in declared for s in said):
+        groups0 = numeric_labels(ctx.contrast) if ctx.contrast else set()
+        times_said = [(float(n), u) for n, u in _TIME_POINT.findall(tail)
+                      if (float(n), float(n), u) not in groups0]
+        if times_said and not _TIME_POINT.search(ctx.outcome.lower()) and not re.search(r"\d", ctx.outcome):
+            return f"{named[0].strip()} (a time point the declared outcome ({ctx.outcome}) does not have)"
+        timing = set(_TIMING.findall(tail)) - set(_TIMING.findall(ctx.outcome.lower()))
+        if timing:
+            return f"{named[0].strip()} (timing '{sorted(timing)[0]}' is not in the declared outcome)"
         # the declared outcome, but at another time point ("death at 180 days" for "death at 90 days")
         want = {(float(n), u) for n, u in _TIME_POINT.findall(ctx.outcome.lower())}
         groups = numeric_labels(ctx.contrast) if ctx.contrast else set()
@@ -1980,7 +2055,8 @@ def _judge_noninferiority(h: "_Hit", original: str, ctx: Context) -> Tuple[str, 
     names = _ni_names(ctx)
     if _ni_test_mention(h, original):
         return CONSISTENT, "Names the non-inferiority test; any claim or p-value about it is judged separately."
-    _mm = unit_mismatch(original, contrast_arms(ctx.contrast) if ctx.contrast else None)
+    _arms = contrast_arms(ctx.contrast) if ctx.contrast else None
+    _mm = unit_mismatch(original, _arms) or label_owner_mismatch(original, _arms)
     if _mm:
         return CHECK, (f"The sentence writes {label_text(_mm)}, which is not a group of the declared contrast "
                        f"({ctx.contrast}), so the groups it names are not the declared ones. "
@@ -1989,6 +2065,10 @@ def _judge_noninferiority(h: "_Hit", original: str, ctx: Context) -> Tuple[str, 
     if _other:
         return CHECK, (f"The claim is about '{_other}', which does not look like the declared outcome "
                        f"({ctx.outcome}). Not judged against this result; declare that outcome's result to check it.")
+    _pop = None if ctx.subgroup else next(iter(_unbound_population(original, ctx)), None)
+    if _pop:
+        return CHECK, (f"The claim is about '{_pop[2]}', and {_pop[3]}. Not judged: a result for the whole trial "
+                       f"does not show the claim for a subgroup.")
     before, after = _ni_clause(original, h.start, h.end)
     before, after = _mask_arm_negations(before, ctx), _mask_arm_negations(after, ctx)
     own = h.phrase.lower()
@@ -2040,7 +2120,8 @@ def _judge_relative(h: "_Hit", original: str, ctx: Context) -> Tuple[str, str]:
     ev = ctx.evidence
     z = ctx.ci_text()
     word = "superior" if "superior" in h.phrase.lower() else "inferior"
-    _mm = unit_mismatch(original, contrast_arms(ctx.contrast) if ctx.contrast else None)
+    _arms = contrast_arms(ctx.contrast) if ctx.contrast else None
+    _mm = unit_mismatch(original, _arms) or label_owner_mismatch(original, _arms)
     if _mm:
         return CHECK, (f"The sentence writes {label_text(_mm)}, which is not a group of the declared contrast "
                        f"({ctx.contrast}), so the groups it names are not the declared ones. "
@@ -2049,6 +2130,10 @@ def _judge_relative(h: "_Hit", original: str, ctx: Context) -> Tuple[str, str]:
     if _other:
         return CHECK, (f"The claim is about '{_other}', which does not look like the declared outcome "
                        f"({ctx.outcome}). Not judged against this result; declare that outcome's result to check it.")
+    _pop = None if ctx.subgroup else next(iter(_unbound_population(original, ctx)), None)
+    if _pop:
+        return CHECK, (f"The claim is about '{_pop[2]}', and {_pop[3]}. Not judged: a result for the whole trial "
+                       f"does not show the claim for a subgroup.")
     if not arms:
         return CHECK, (f"'{word}' compares two groups, but no contrast 'A minus B' was declared, so the groups "
                        "could not be matched.")
@@ -3148,6 +3233,11 @@ def check_sentence(sentence: str, ctx: Context) -> CheckResult:
             unknown.append((h, _match_known(float(h.phrase), h.phrase, known)))
             continue
         status, reason = verdict
+        if h.category == "number" and status == CONSISTENT:
+            clash = _scale_clash(original[h.end:h.end + 30], ctx.units)
+            if clash:
+                status, reason = CHECK, (f"The number is given as a {clash}, but the declared result is in "
+                                         f"{ctx.units}; it was not checked on that scale.")
         pieces = [h]
         if "unit_span" in h.data and status != CONFLICT:
             a, b = h.data["unit_span"]
@@ -3270,6 +3360,7 @@ def check_sentence(sentence: str, ctx: Context) -> CheckResult:
                 continue
             kind, text = where[0]
             about = (f"another outcome ('{text}')" if kind == "outcome"
+                     else f"a population ('{text}')" if kind == "population"
                      else f"a subgroup ('{text}')")
             parts[i] = (pos, dataclasses.replace(
                 pt, status=CHECK, action="Check this claim against the result for that outcome or group.",
