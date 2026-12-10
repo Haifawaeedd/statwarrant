@@ -1679,9 +1679,32 @@ def _judge_neither(h: _Hit, ctx: Context) -> Tuple[str, str]:
 
 _NI_CLAUSE_START = re.compile(r";|\.(?!\d)|\b(?:but|whereas|while|although|however)\b|,\s+(?:and|but)\b")
 _NI_NEGATION = re.compile(r"\b(?:not|no|never|neither|nor|failed|fail|fails|cannot|could not|did not|was not|were not|"
-                          r"lack(?:s|ed)?|without|unable|un(?:proven|established))\b")
+                          r"lack(?:s|ed)?|unable|un(?:proven|established))\b"
+                          # "without" negates only what follows it closely: "without establishing
+                          # noninferiority", not "Without moxifloxacin, rifapentine was noninferior".
+                          r"|\bwithout\s+(?:\w+\s+){0,2}$")
 _NI_HEDGE = re.compile(r"\b(?:may|might|could|appear(?:s|ed)?|seem(?:s|ed)?|suggest(?:s|ed|ing)?|likely|possibly|"
                        r"probably|potentially|trend)\b")
+def _mask_arm_negations(text: str, ctx: "Context") -> str:
+    """Blank negation words that are part of a declared group's name (0.7.1).
+
+    "rifapentine without moxifloxacin" in the contrast "rifapentine without moxifloxacin minus
+    control" names a group; its "without" does not negate the claim. Only the declared name,
+    written out in full, is masked; positions are kept.
+    """
+    arms = contrast_arms(ctx.contrast) if ctx.contrast else None
+    if not arms:
+        return text
+    for name in arms:
+        if not _NEGATION.search(name.lower()):
+            continue
+        pat = re.compile(r"\b" + r"[\s-]+".join(re.escape(w) for w in name.split()) + r"\b", re.IGNORECASE)
+        for m in list(pat.finditer(text)):
+            seg = _NEGATION.sub(lambda n: "_" * len(n.group(0)), m.group(0).lower())
+            text = text[:m.start()] + seg + text[m.end():]
+    return text
+
+
 _NI_OF = re.compile(r"\b(?:non-?inferiority|noninferiority)\s+of\s+(.+?)\s+(?:to|over|versus|vs\.?|compared (?:with|to)|"
                     r"relative to)\s+(.+)$")
 
@@ -1875,6 +1898,7 @@ def _judge_noninferiority(h: "_Hit", original: str, ctx: Context) -> Tuple[str, 
     if _ni_test_mention(h, original):
         return CONSISTENT, "Names the non-inferiority test; any claim or p-value about it is judged separately."
     before, after = _ni_clause(original, h.start, h.end)
+    before, after = _mask_arm_negations(before, ctx), _mask_arm_negations(after, ctx)
     own = h.phrase.lower()
     if h.category == "noninferiority_negated":
         negated = True
@@ -1928,9 +1952,10 @@ def _judge_relative(h: "_Hit", original: str, ctx: Context) -> Tuple[str, str]:
         return CHECK, (f"'{word}' compares two groups, but no contrast 'A minus B' was declared, so the groups "
                        "could not be matched.")
     before, after = _ni_clause(original, h.start, h.end)
+    masked = _mask_arm_negations(before, ctx)
     if _NI_HEDGE.search(before) or _NI_HEDGE.search(h.phrase.lower()):
         return CHECK, f"The comparison is hedged, so it was not judged ({z})."
-    if _REL_NEG.search(before[-25:]):
+    if _REL_NEG.search(masked[-25:]):
         return CHECK, f"The comparison is negated, so it was not judged; check it against the result ({z})."
     arm = _subject_arm(before, after, arms)
     if arm is None:
@@ -2508,7 +2533,11 @@ _DIRECT_SIGN_SIGNIFICANCE = re.compile(
 )
 _DIRECT_SLOPE_SIGN = re.compile(r"\s*(?:the\s+)?(?:estimated\s+)?slope\s+"
                                 r"(?:is|was)\s+(?:positive|negative)\s*[.!?]?\s*")
-_LABEL = re.compile(r"[a-z0-9]+(?:\s+[a-z0-9]+){0,3}")
+# Since 0.7.1 a label word may be hyphenated ("disease-free", "rifapentine-moxifloxacin").
+_LABEL = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*(?:\s+[a-z0-9]+(?:-[a-z0-9]+)*){0,3}")
+# A trailing time qualifier of an outcome may be left out in a sentence:
+# "disease-free survival at 4.5 years" -> "disease-free survival".
+_OUTCOME_TIME = re.compile(r"\s+(?:at|within|after|by|over|during|through)\s+.*$")
 _LABEL_STOP = re.compile(r"\b(?:and|or|not|no|never|neither|nor|without|than|from|to|for|is|was|"
                          r"were|are|minus|versus|vs|compared)\b")
 
@@ -2541,10 +2570,16 @@ def _exact_comparison(text: str, ctx: Context):
 
     if not ctx.outcome:
         return None
-    outcome = _normalize(ctx.outcome)[0].strip()
-    if not _LABEL.fullmatch(outcome) or _LABEL_STOP.search(outcome) or _sign_of(outcome, ctx.better) is not None:
+    full = _normalize(ctx.outcome)[0].strip()
+    names = []
+    for name in (full, _OUTCOME_TIME.sub("", full)):
+        if (name and name not in names and _LABEL.fullmatch(name) and not _LABEL_STOP.search(name)
+                and _sign_of(name, ctx.better) is None):
+            names.append(name)
+    if not names:
         return None
-    subject = r"(?:the\s+)?" + literal(outcome)
+    outcome_re = "(?:" + "|".join(literal(n) for n in names) + ")"
+    subject = r"(?:the\s+)?" + outcome_re
     ending = r"\s*[.!?]?\s*"
     for first_index, second_index in ((0, 1), (1, 0)):
         first, second = literal(labels[first_index]), literal(labels[second_index])
@@ -2555,7 +2590,11 @@ def _exact_comparison(text: str, ctx: Context):
             (subject + r"\s+(?:is|are|was|were)\s+" + _BOUND_SIGNIFICANT + _BOUND_ADJECTIVE +
              r"\s+(?P<prep>for|with|in)\s+" + a + r"\s+than\s+(?P=prep)\s+" + b, first_index),
             (a + r"\s+(?:had|has|have)\s+" + _BOUND_SIGNIFICANT + _BOUND_ADJECTIVE +
-             r"\s+" + literal(outcome) + r"\s+than\s+" + b, first_index),
+             r"\s+" + outcome_re + r"\s+than\s+" + b, first_index),
+            # 0.7.1: "A improved/reduced the outcome compared with B"
+            (a + r"\s+" + _BOUND_SIGNIFICANT +
+             r"(?P<word>increased|decreased|improved|reduced|lowered|raised|worsened)\s+(?:the\s+)?" + outcome_re +
+             r"\s+(?:compared\s+(?:with|to)|relative\s+to|versus|vs\.?)\s+" + b, first_index),
             (subject + r"\s+(?P<word>increased|decreased|rose|fell)\s+from\s+" + a + r"\s+to\s+" + b,
              second_index),
         ]
@@ -3137,7 +3176,7 @@ def check_sentence(sentence: str, ctx: Context) -> CheckResult:
                        f"against it. Against the declared result: {pt.reason}"))
 
     if parts:
-        neg = _NEGATION.search(residual)
+        neg = _NEGATION.search(_mask_arm_negations(residual, ctx))
         if neg:
             h = _Hit("unattached_negation", neg.group(0).strip(), neg.start(), neg.end())
             parts.append(part("unattached_negation", [h], CHECK,

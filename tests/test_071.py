@@ -152,3 +152,38 @@ def test_the_margin_restated_is_consistent():
     assert level(out) == "consistent", out.parts
     out = appac.check("The noninferiority margin of 15% was not met.", record=False)
     assert ("percentage", "check") in rules(out)
+
+
+# Found by the second held-out set (heldout2.py); after these fixes that set is development data.
+def _ni(contrast, ci, better="lower", margin=6.6, outcome="unfavorable outcome"):
+    import statwarrant as sw
+    p = sw.declare(units="percentage points", better=better, outcome=outcome, contrast=contrast,
+                   alpha=0.05, ni_margin=margin, ni_margin_source="prespecified")
+    return p.analyze(ci=ci)
+
+
+def _level(res, text):
+    c = res.check(text, record=False)
+    return ("conflict" if any(p.status == "conflict" for p in c.parts) else
+            "review" if any(p.status == "check" for p in c.parts) else "consistent")
+
+
+def test_negation_inside_a_group_name_is_not_a_negation():
+    r = _ni("rifapentine without moxifloxacin minus control", (1.2, 7.7))
+    assert _level(r, "Rifapentine without moxifloxacin was noninferior to the control.") == "conflict"
+    assert _level(r, "Rifapentine without moxifloxacin was not shown to be noninferior to the control.") == "consistent"
+
+
+def test_without_far_from_the_claim_does_not_negate_it():
+    r = _ni("rifapentine without moxifloxacin minus control", (1.2, 7.7))
+    c = r.check("Without moxifloxacin, rifapentine was noninferior.", record=False)
+    assert not any(p.rule == "noninferiority" and p.status == "consistent" for p in c.parts)
+
+
+def test_verb_comparison_with_hyphenated_outcome_and_time_qualifier():
+    r = _ni("minimally invasive surgery minus open surgery", (-16.4, -4.7), better="higher", margin=7.2,
+            outcome="disease-free survival at 4.5 years")
+    assert _level(r, "Minimally invasive surgery improved disease-free survival compared with open surgery.") == "conflict"
+    assert _level(r, "Minimally invasive surgery reduced disease-free survival compared with open surgery.") == "consistent"
+    assert _level(r, "Open surgery improved disease-free survival compared with minimally invasive surgery.") == "consistent"
+    assert _level(r, "Disease-free survival was lower with minimally invasive surgery than with open surgery.") == "consistent"
