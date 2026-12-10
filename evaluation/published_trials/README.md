@@ -37,3 +37,27 @@ the groups by words ("lower dose") that the declared contrast ("35 to 50 mg/kg p
 to 90 mg/kg per day") does not contain, so it goes to review. Four correct sentences still go to
 review, mostly for parts about other outcomes ("caused less bleeding") or for doses written as
 numbers. Run `python trials.py` and `python heldout.py out.json` to reproduce.
+
+## Second held-out set (committed before its first run; no code changes after it)
+
+`heldout2.py` was committed (a5a26ec) before it was run: six further trials (OVIVA, POET, LACC,
+TB Study 31/A5349 with two regimens, RE-LY with two doses, ENGAGE AF-TIMI 48 with two doses),
+nine declared results and 22 sentences, 11 correct readings (authors' conclusions, ACC summaries,
+a few constructed) and 11 wrong ones (constructed). Run on both versions:
+
+| Version | Correct: consistent / review / conflict | Wrong: conflict / review / consistent |
+|---|---|---|
+| 0.7.0 | 3 / 8 / 0 | 2 / 9 / 0 |
+| 0.7.1 | 5 / 6 / 0 | **9 / 2** / 0 |
+
+No false conflicts and no wrong sentence called consistent in either version. The two wrong
+sentences 0.7.1 left to review, kept unfixed so this set stays held-out:
+* "Rifapentine without moxifloxacin was noninferior to the control": the word "without" in the
+  group's name is read as a negation that may apply, so the claim is not judged.
+* "Minimally invasive surgery improved disease-free survival compared with open surgery": the
+  direction could not be tied to the declared contrast.
+The six correct sentences sent to review were sent there for a number in the sentence ("first
+6 weeks"), for other outcomes in the same sentence ("bleeding", "overall survival"), or for a
+direction word next to a dose ("150 mg twice daily was superior"); a reviewer then reads one
+flagged part, not the whole sentence. Results: `heldout2_results_0.7.0.json`,
+`heldout2_results_0.7.1.json`.

@@ -27,7 +27,9 @@ false conflicts on 2 of 10 correct conclusions and missed 5 of 11 false claims. 
   and 11 of 11 false claims right (development data). On 11 held-out sentences from five other
   trials, written before the first run: 3 of 4 false claims caught (0.7.0: 2 of 4) and one false
   conflict on 7 correct sentences (as in 0.7.0), fixed afterwards. See
-  `evaluation/published_trials/`. Tests: `tests/test_071.py`.
+  `evaluation/published_trials/`. A second held-out set committed before its first run (six
+  trials, 22 sentences): 9 of 11 wrong readings flagged (0.7.0: 2 of 11), no false conflicts.
+  Tests: `tests/test_071.py`.
 
 ## 0.7.0
 
