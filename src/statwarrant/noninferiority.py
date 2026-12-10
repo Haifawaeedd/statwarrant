@@ -146,14 +146,26 @@ def contrast_arms(contrast: Optional[str]) -> Optional[Tuple[str, str]]:
 _ARTICLES = set("a an the of with and or in on for to by group groups arm arms patients participants".split())
 
 
+_NUMBER_WORDS = {w: str(i) for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+    "seventeen eighteen nineteen twenty".split())}
+_NUMBER_WORDS.update({"thirty": "30", "sixty": "60", "ninety": "90"})
+
+
+def _words(text: str) -> list:
+    """Lower-case words, number words as digits ("seven days" -> "7", "days")."""
+    return [_NUMBER_WORDS.get(w, w) for w in re.findall(r"[a-z0-9][a-z0-9-]*", text.lower())]
+
+
 def _tokens(name: str, stop: Optional[set] = None) -> set:
     stop = _NAME_STOP if stop is None else stop
-    words = re.findall(r"[a-z0-9][a-z0-9-]*", name.lower())
-    out = {w for w in words if w not in stop and len(w) > 1}
-    # hyphenated names also match their parts ("low-molecular-weight heparin")
+    words = _words(name)
+    # numbers are kept: "7-day" and "14-day" groups differ only by them (0.7.1)
+    out = {w for w in words if (w not in stop and len(w) > 1) or w.isdigit()}
+    # hyphenated names also match their parts ("low-molecular-weight heparin", "7-day")
     for w in list(out):
         if "-" in w:
-            out.update(p for p in w.split("-") if p and p not in stop and len(p) > 2)
+            out.update(p for p in w.split("-") if p and ((p not in stop and len(p) > 2) or p.isdigit()))
     return out
 
 
@@ -165,6 +177,24 @@ def _distinctive(arms: Tuple[str, str]) -> Tuple[set, set]:
     return a - b, b - a
 
 
+def _same_word(x: str, y: str) -> bool:
+    """Equal, or the same long word in another form ("laparoscopic" / "laparoscopy")."""
+    if x == y:
+        return True
+    if len(x) < 6 or len(y) < 6 or x.isdigit() or y.isdigit():
+        return False
+    k = 0
+    for cx, cy in zip(x, y):
+        if cx != cy:
+            break
+        k += 1
+    return k >= min(len(x), len(y)) - 2
+
+
+def _matches(tokens: set, words: set) -> bool:
+    return any(_same_word(t, w) for t in tokens for w in words)
+
+
 def arm_in(text: str, arms: Optional[Tuple[str, str]]) -> Optional[str]:
     """FIRST or SECOND if ``text`` names exactly one group of the contrast, else None.
 
@@ -174,10 +204,10 @@ def arm_in(text: str, arms: Optional[Tuple[str, str]]) -> Optional[str]:
     if not arms:
         return None
     a, b = _distinctive(arms)
-    words = set(re.findall(r"[a-z0-9][a-z0-9-]*", text.lower()))
+    words = set(_words(text))
     words |= {p for w in list(words) if "-" in w for p in w.split("-")}
-    in_a = bool(a & words)
-    in_b = bool(b & words)
+    in_a = _matches(a, words)
+    in_b = _matches(b, words)
     if in_a and not in_b:
         return FIRST
     if in_b and not in_a:

@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.7.1
+
+Wording from real non-inferiority trial reports. Running 0.7.0 on ten published trials (PREVENT
+CLOT, BALANCE, CODA, APPAC, AcT, Yahav 2019, ROCKET AF, ORIGINAL, ACOSOG Z6051, ALaCaRT) gave
+false conflicts on 2 of 10 correct conclusions and missed 5 of 11 false claims. Fixed:
+
+* **"A was superior / inferior to B"** is now judged against the declared contrast: superior needs
+  a difference from zero in A's favour; with a non-inferiority margin, inferior needs A to be
+  worse by more than the margin (worse but within the margin goes to review). The commonest
+  published misreading of inconclusive non-inferiority trials ("laparoscopic resection was
+  inferior", Acuna et al. 2018) is now a conflict.
+* **Negated non-inferiority claims** are judged instead of sent to review: "noninferiority ... was
+  not established", "failed to meet the criterion for noninferiority", "failed to show that ...
+  was noninferior", "was not shown to be noninferior". Such a claim is consistent when
+  non-inferiority was not established and a conflict when it was.
+* **Labels are not claims**: "gram-negative", "HER2-negative tumours", "lower-limb", "higher-dose";
+  group names with numbers ("7 days" vs "14 days", "seven days") are matched to the contrast and
+  not read as results; "before day 7" is a time point; word forms ("laparoscopy" /
+  "laparoscopic") match.
+* "Patients with bloodstream infection" is the population, not another outcome; "it is important
+  to realize/note" is not an importance claim; a restated margin ("a noninferiority margin of
+  24%") is checked against the declared margin.
+* Effect on earlier evaluations: none on MedLitSpin (14 of 30 spun, 1 of 30 neutral conclusions
+  with a conflict) or on the outside benchmark. On the ten trials: 10 of 10 correct conclusions
+  and 11 of 11 false claims right (development data). On 11 held-out sentences from five other
+  trials, written before the first run: 3 of 4 false claims caught (0.7.0: 2 of 4) and one false
+  conflict on 7 correct sentences (as in 0.7.0), fixed afterwards. See
+  `evaluation/published_trials/`. Tests: `tests/test_071.py`.
+
 ## 0.7.0
 
 Closes the gaps a statistician would notice first: trials with a non-inferiority margin, claims

@@ -122,11 +122,16 @@ def test_the_group_named_non_inferior_is_read_from_the_contrast():
     assert statuses(res.check("The drug was non-inferior.", record=False), "noninferiority") == ["check"]
 
 
-@pytest.mark.parametrize("text", ["Aspirin may be noninferior to heparin.",
-                                  "Aspirin was not shown to be noninferior to heparin."])
-def test_hedged_and_negated_claims_go_to_review(text):
+def test_hedged_claims_go_to_review():
     res = clot_plan().analyze(estimate=0.05, se=SE)
-    assert statuses(res.check(text, record=False), "noninferiority") == ["check"]
+    assert statuses(res.check("Aspirin may be noninferior to heparin.", record=False), "noninferiority") == ["check"]
+
+
+def test_negated_claims_are_judged_since_071():
+    # 0.7.0 sent negated claims to review; 0.7.1 judges them: "not shown" is false when it was shown.
+    res = clot_plan().analyze(estimate=0.05, se=SE)
+    assert statuses(res.check("Aspirin was not shown to be noninferior to heparin.", record=False),
+                    "noninferiority") == ["conflict"]
 
 
 def test_noninferiority_p_value():

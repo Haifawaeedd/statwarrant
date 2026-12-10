@@ -1,4 +1,4 @@
-# statwarrant 0.7.0: statistical specification
+# statwarrant 0.7.1: statistical specification
 
 This document states what statwarrant computes, the defaults and why they were chosen, and what
 it does not do. It is written for a statistician reviewing the package. The code is in
@@ -96,7 +96,9 @@ declared order of the two groups before adjudication. An explicit claim of exact
 equality is reported separately from equivalence within the declared bounds.
 Ambiguous wording goes to review ("to verify"), never to "consistent". Since 0.7.0, claims in a
 clause about another outcome or a subgroup are sent to review rather than judged against the
-declared result; `ResultSet` links clauses to several declared results.
+declared result; `ResultSet` links clauses to several declared results. Since 0.7.1, "A was superior to B" is judged
+by the zero test in A's favour and, with a non-inferiority margin declared, "A was inferior to B"
+by the test of inferiority beyond the margin (worse than zero but within the margin goes to review).
 It matches recognized endpoints and subgroup names jointly before testing a claim.
 If no declared result fits the explicit scope, `unmatched` means review without a
 statistical judgment; a tie is `ambiguous`. This remains a wording heuristic, not

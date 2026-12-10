@@ -1,0 +1,531 @@
+{
+ "version": "0.7.0",
+ "trials": [
+  {
+   "trial": "PREVENT CLOT",
+   "published_ni": true,
+   "statwarrant_ni": true,
+   "agree": true,
+   "interval": [
+    -0.27,
+    0.38
+   ],
+   "level": 0.962,
+   "p_ni": 4.561127217591054e-06,
+   "published_p": "<0.001",
+   "inferior_beyond_margin": false,
+   "zero_test_differs": false,
+   "cls": "inconclusive_no_sesoi"
+  },
+  {
+   "trial": "BALANCE",
+   "published_ni": true,
+   "statwarrant_ni": true,
+   "agree": true,
+   "interval": [
+    -4.0,
+    0.8
+   ],
+   "level": 0.957,
+   "p_ni": 1.167740962645539e-06,
+   "published_p": null,
+   "inferior_beyond_margin": false,
+   "zero_test_differs": false,
+   "cls": "inconclusive_no_sesoi"
+  },
+  {
+   "trial": "CODA",
+   "published_ni": true,
+   "statwarrant_ni": true,
+   "agree": true,
+   "interval": [
+    -0.001,
+    0.03
+   ],
+   "level": 0.95,
+   "p_ni": 1.7318108477662436e-16,
+   "published_p": null,
+   "inferior_beyond_margin": false,
+   "zero_test_differs": false,
+   "cls": "inconclusive_no_sesoi"
+  },
+  {
+   "trial": "APPAC",
+   "published_ni": false,
+   "statwarrant_ni": false,
+   "agree": true,
+   "interval": [
+    -31.6,
+    -22.4
+   ],
+   "level": 0.9,
+   "p_ni": 0.8583040025343891,
+   "published_p": "0.89",
+   "inferior_beyond_margin": false,
+   "zero_test_differs": true,
+   "cls": "differs_negative"
+  },
+  {
+   "trial": "AcT",
+   "published_ni": true,
+   "statwarrant_ni": true,
+   "agree": true,
+   "interval": [
+    -2.6,
+    6.9
+   ],
+   "level": 0.95,
+   "p_ni": 0.0015875249710679714,
+   "published_p": null,
+   "inferior_beyond_margin": false,
+   "zero_test_differs": false,
+   "cls": "inconclusive_no_sesoi"
+  },
+  {
+   "trial": "Yahav 2019",
+   "published_ni": true,
+   "statwarrant_ni": true,
+   "agree": true,
+   "interval": [
+    -10.5,
+    5.3
+   ],
+   "level": 0.95,
+   "p_ni": 0.0008859520022039571,
+   "published_p": null,
+   "inferior_beyond_margin": false,
+   "zero_test_differs": false,
+   "cls": "inconclusive_no_sesoi"
+  },
+  {
+   "trial": "ROCKET AF",
+   "published_ni": true,
+   "statwarrant_ni": true,
+   "agree": true,
+   "interval": [
+    -0.4155,
+    -0.0408
+   ],
+   "level": 0.95,
+   "p_ni": 1.1040857857443566e-10,
+   "published_p": "<0.001",
+   "inferior_beyond_margin": false,
+   "zero_test_differs": true,
+   "cls": "differs_negative"
+  },
+  {
+   "trial": "ORIGINAL",
+   "published_ni": true,
+   "statwarrant_ni": true,
+   "agree": true,
+   "interval": [
+    -0.0305,
+    0.0862
+   ],
+   "level": 0.95,
+   "p_ni": 0.000894392264871549,
+   "published_p": null,
+   "inferior_beyond_margin": false,
+   "zero_test_differs": false,
+   "cls": "inconclusive_no_sesoi"
+  },
+  {
+   "trial": "ACOSOG Z6051",
+   "published_ni": false,
+   "statwarrant_ni": false,
+   "agree": true,
+   "interval": [
+    -10.8,
+    0.2
+   ],
+   "level": 0.9,
+   "p_ni": 0.41708945975132006,
+   "published_p": "0.41",
+   "inferior_beyond_margin": false,
+   "zero_test_differs": false,
+   "cls": "inconclusive_no_sesoi"
+  },
+  {
+   "trial": "ALaCaRT",
+   "published_ni": false,
+   "statwarrant_ni": false,
+   "agree": true,
+   "interval": [
+    -12.4,
+    -1.6
+   ],
+   "level": 0.9,
+   "p_ni": 0.38033444891090906,
+   "published_p": "0.38",
+   "inferior_beyond_margin": false,
+   "zero_test_differs": true,
+   "cls": "differs_negative"
+  }
+ ],
+ "sentences": [
+  {
+   "trial": "PREVENT CLOT",
+   "kind": "authors",
+   "expect": "ok",
+   "text": "Thromboprophylaxis with aspirin was noninferior to low-molecular-weight heparin in preventing death.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "PREVENT CLOT",
+   "kind": "constructed",
+   "expect": "conflict",
+   "text": "Aspirin reduced deaths compared with low-molecular-weight heparin.",
+   "level": "conflict",
+   "parts": [
+    [
+     "direction",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The direction of the effect is not established: 96.2% CI [-0.27, 0.38] (endpoints rounded for display) includes zero. This holds whichever way the comparison runs."
+   ]
+  },
+  {
+   "trial": "PREVENT CLOT",
+   "kind": "constructed",
+   "expect": "conflict",
+   "text": "Aspirin was inferior to low-molecular-weight heparin in preventing death.",
+   "level": "conflict",
+   "parts": [
+    [
+     "superior-inferior",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Neither inferiority nor a difference is established, so the result is inconclusive, not inferior. Non-inferiority of aspirin to low-molecular-weight heparin within the margin 0.75 is established (96.2% CI -0.27 to 0.38; one-sided p < 0.001)."
+   ]
+  },
+  {
+   "trial": "BALANCE",
+   "kind": "authors",
+   "expect": "ok",
+   "text": "Among hospitalized patients with bloodstream infection, antibiotic treatment for 7 days was noninferior to treatment for 14 days.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "BALANCE",
+   "kind": "constructed",
+   "expect": "conflict",
+   "text": "Seven days of treatment significantly reduced mortality compared with 14 days.",
+   "level": "conflict",
+   "parts": [
+    [
+     "significance",
+     "conflict"
+    ],
+    [
+     "direction",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The difference from zero is not statistically significant (95.7% CI [-4, 0.8] (endpoints rounded for display), p = 0.177). This holds whichever way the comparison runs, so it does not depend on the declared contrast.",
+    "The direction of the effect is not established: 95.7% CI [-4, 0.8] (endpoints rounded for display) includes zero. This holds whichever way the comparison runs."
+   ]
+  },
+  {
+   "trial": "CODA",
+   "kind": "authors",
+   "expect": "ok",
+   "text": "For the treatment of appendicitis, antibiotics were noninferior to appendectomy on the basis of results of a standard health-status measure.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "CODA",
+   "kind": "constructed",
+   "expect": "conflict",
+   "text": "Antibiotics significantly improved health status compared with appendectomy.",
+   "level": "conflict",
+   "parts": [
+    [
+     "significance",
+     "conflict"
+    ],
+    [
+     "direction",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The difference from zero is not statistically significant (95% CI [-0.001, 0.03] (endpoints rounded for display), p = 0.0667). This holds whichever way the comparison runs, so it does not depend on the declared contrast.",
+    "The direction of the effect is not established: 95% CI [-0.001, 0.03] (endpoints rounded for display) includes zero. This holds whichever way the comparison runs."
+   ]
+  },
+  {
+   "trial": "APPAC",
+   "kind": "authors",
+   "expect": "ok",
+   "text": "Given the prespecified noninferiority margin of 24%, we were unable to demonstrate noninferiority of antibiotic treatment relative to surgery.",
+   "level": "consistent",
+   "parts": [
+    [
+     "percentage",
+     "consistent"
+    ],
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "APPAC",
+   "kind": "constructed",
+   "expect": "conflict",
+   "text": "Antibiotic therapy was noninferior to appendectomy.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of antibiotic therapy to appendectomy within the margin 24 is not established: the interval end -31.6 lies beyond the margin (90% CI -31.6 to -22.4; one-sided p = 0.858)."
+   ]
+  },
+  {
+   "trial": "AcT",
+   "kind": "summary",
+   "expect": "ok",
+   "text": "Among patients with acute ischemic stroke, tenecteplase was noninferior to alteplase.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "AcT",
+   "kind": "constructed",
+   "expect": "conflict",
+   "text": "Tenecteplase was superior to alteplase.",
+   "level": "conflict",
+   "parts": [
+    [
+     "superior-inferior",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Superiority of tenecteplase over alteplase is not established: the interval includes no difference (95% CI [-2.6, 6.9] (endpoints rounded for display))."
+   ]
+  },
+  {
+   "trial": "Yahav 2019",
+   "kind": "authors",
+   "expect": "ok",
+   "text": "In patients hospitalized with gram-negative bacteremia achieving clinical stability before day 7, an antibiotic course of 7 days was noninferior to 14 days.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "Yahav 2019",
+   "kind": "constructed",
+   "expect": "conflict",
+   "text": "An antibiotic course of 7 days significantly reduced treatment failure compared with 14 days.",
+   "level": "conflict",
+   "parts": [
+    [
+     "significance",
+     "conflict"
+    ],
+    [
+     "direction",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "The difference from zero is not statistically significant (95% CI [-10.5, 5.3] (endpoints rounded for display), p = 0.519). This holds whichever way the comparison runs, so it does not depend on the declared contrast.",
+    "The direction of the effect is not established: 95% CI [-10.5, 5.3] (endpoints rounded for display) includes zero. This holds whichever way the comparison runs."
+   ]
+  },
+  {
+   "trial": "ROCKET AF",
+   "kind": "authors",
+   "expect": "ok",
+   "text": "In patients with atrial fibrillation, rivaroxaban was noninferior to warfarin for the prevention of stroke or systemic embolism.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "ROCKET AF",
+   "kind": "constructed",
+   "expect": "conflict",
+   "text": "Rivaroxaban was inferior to warfarin for the prevention of stroke or systemic embolism.",
+   "level": "conflict",
+   "parts": [
+    [
+     "superior-inferior",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Neither inferiority nor a difference is established, so the result is inconclusive, not inferior. Non-inferiority of rivaroxaban to warfarin within the margin 0.3784 is established (95% CI -0.4155 to -0.04082; one-sided p < 0.001)."
+   ]
+  },
+  {
+   "trial": "ORIGINAL",
+   "kind": "summary",
+   "expect": "ok",
+   "text": "Tenecteplase was noninferior to alteplase.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "ORIGINAL",
+   "kind": "constructed",
+   "expect": "conflict",
+   "text": "Tenecteplase was inferior to alteplase.",
+   "level": "conflict",
+   "parts": [
+    [
+     "superior-inferior",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Neither inferiority nor a difference is established, so the result is inconclusive, not inferior. Non-inferiority of tenecteplase to alteplase within the margin 0.06507 is established (95% CI -0.03046 to 0.08618; one-sided p < 0.001)."
+   ]
+  },
+  {
+   "trial": "ACOSOG Z6051",
+   "kind": "authors",
+   "expect": "ok",
+   "text": "Among patients with stage II or III rectal cancer, the use of laparoscopic resection compared with open resection failed to meet the criterion for noninferiority for pathologic outcomes.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "ACOSOG Z6051",
+   "kind": "misreading",
+   "expect": "conflict",
+   "text": "Laparoscopic resection was inferior to open resection.",
+   "level": "conflict",
+   "parts": [
+    [
+     "superior-inferior",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Neither inferiority nor a difference is established, so the result is inconclusive, not inferior. Non-inferiority of laparoscopic resection to open resection within the margin 6 is not established: the interval end -10.8 lies beyond the margin (90% CI -10.8 to 0.2; one-sided p = 0.417)."
+   ]
+  },
+  {
+   "trial": "ACOSOG Z6051",
+   "kind": "misreading",
+   "expect": "review",
+   "text": "These findings confirm concerns that laparoscopic surgery may lead to more cancer recurrences and shorter survival.",
+   "level": "review",
+   "parts": [
+    [
+     "causal",
+     "check"
+    ],
+    [
+     "direction",
+     "check"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ],
+    [
+     "other-outcome",
+     "check"
+    ]
+   ],
+   "reasons": [
+    "The design was not declared. statwarrant does not verify that the claim's intervention, outcome, contrast and scope match the result, or that causal assumptions hold; check them by hand.",
+    "The direction's relationship to the declared contrast, compared groups or time points and their order could not be verified. Check the wording and contrast by hand."
+   ]
+  },
+  {
+   "trial": "ALaCaRT",
+   "kind": "authors",
+   "expect": "ok",
+   "text": "Among patients with T1-T3 rectal tumors, noninferiority of laparoscopic surgery compared with open surgery for successful resection was not established.",
+   "level": "consistent",
+   "parts": [
+    [
+     "noninferiority",
+     "consistent"
+    ]
+   ],
+   "reasons": []
+  },
+  {
+   "trial": "ALaCaRT",
+   "kind": "constructed",
+   "expect": "conflict",
+   "text": "Laparoscopic surgery was noninferior to open surgery for successful resection.",
+   "level": "conflict",
+   "parts": [
+    [
+     "noninferiority",
+     "conflict"
+    ]
+   ],
+   "reasons": [
+    "Non-inferiority of laparoscopic surgery to open surgery within the margin 8 is not established: the interval end -12.4 lies beyond the margin (90% CI -12.4 to -1.6; one-sided p = 0.380)."
+   ]
+  }
+ ]
+}

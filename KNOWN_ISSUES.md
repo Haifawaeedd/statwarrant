@@ -1,4 +1,4 @@
-# Known issues in statwarrant 0.7.0 (experimental alpha)
+# Known issues in statwarrant 0.7.1 (experimental alpha)
 
 The sentence checker can bind a narrow set of complete comparisons that name
 the declared outcome and both groups (including some significant higher/lower
@@ -12,6 +12,25 @@ of how often errors occur. Use statwarrant as an aid, not an automated validator
 independently check calculations and the full text of research claims.
 
 
+## New in 0.7.1, with limitations
+
+Regression tests: `tests/test_071.py`; data: `evaluation/published_trials/`.
+
+* **"A was superior / inferior to B"** is judged only when both groups can be matched to the
+  declared contrast. Groups named by other words ("the lower dose" for "35 to 50 mg/kg per
+  day") go to review. With a non-inferiority margin, "inferior" is read in the trial's sense
+  (worse by more than the margin); "worse than zero but within the margin" goes to review with
+  an explanation, because "inferior" is used both ways.
+* **Labels**: a direction word joined to another by a hyphen ("gram-negative", "lower-limb",
+  "glucose-lowering") or before a noun such as "bacteremia", "tumours" or "cultures" is read as a
+  label. A real claim written that way ("a lower-than-expected rate") is no longer read as a
+  direction.
+* **Word forms** of group names are matched by a shared stem of at least six letters
+  ("laparoscopy" / "laparoscopic"). Unrelated words with a long shared stem would be confused.
+* **Small evaluation.** On 11 held-out sentences from five further trials, the first 0.7.1 run
+  caught 3 of 4 false claims and gave one false conflict on 7 correct sentences (since fixed).
+  These are 11 sentences, not an accuracy estimate.
+
 ## New in 0.7.0, with limitations
 
 Regression tests: `tests/test_070.py`.
@@ -19,7 +38,7 @@ Regression tests: `tests/test_070.py`.
 * **Which group is non-inferior** is read from the words of the declared contrast ("aspirin
   minus low-molecular-weight heparin"). Pronouns, abbreviations and drug classes are not
   matched; such claims go to review unless non-inferiority holds (or fails) for both groups.
-  Negated and hedged non-inferiority claims always go to review.
+  Hedged non-inferiority claims go to review; since 0.7.1 negated ones are judged.
 * **The margin is on the scale of the analysis.** For `ratio=True`, pass the log of the ratio
   margin; the report states the ratio it was read as.
 * **Other outcomes** are recognised from a fixed English vocabulary weighted towards clinical

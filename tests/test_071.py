@@ -1,0 +1,154 @@
+"""0.7.1: wording from real non-inferiority trial reports.
+
+Each case comes from a failure found by running 0.7.0 on published trial abstracts
+(PREVENT CLOT, BALANCE, Yahav 2019, APPAC, ACOSOG Z6051, ALaCaRT and others).
+"""
+import math
+
+import pytest
+from scipy.stats import norm
+
+import statwarrant as sw
+from statwarrant.noninferiority import FIRST, SECOND, arm_in, contrast_arms
+
+
+def plan(contrast, better="higher", margin=6.0, alpha=0.10, outcome="successful resection"):
+    return sw.declare(units="percentage points", better=better, outcome=outcome, contrast=contrast,
+                      alpha=alpha, ni_margin=margin, ni_margin_source="the trial's prespecified margin")
+
+
+def one_sided_se(est, bound):
+    return abs(est - bound) / norm.ppf(0.95)
+
+
+ACOSOG = plan("laparoscopic resection minus open resection").analyze(
+    estimate=-5.3, se=one_sided_se(-5.3, -10.8))                       # NI not shown, inconclusive
+ALACART = plan("laparoscopic surgery minus open surgery", margin=8.0).analyze(
+    estimate=-7.0, se=one_sided_se(-7.0, -12.4))                       # NI not shown, worse than zero
+YAHAV = plan("7-day course minus 14-day course", better="lower", margin=10.0, alpha=0.05,
+             outcome="90-day composite failure").analyze(ci=(-10.5, 5.3))
+BALANCE = plan("7-day treatment minus 14-day treatment", better="lower", margin=4.0, alpha=0.043,
+               outcome="death at 90 days").analyze(ci=(-4.0, 0.8), ci_level=0.957)
+
+
+def rules(out):
+    return {(p.rule, p.status) for p in out.parts}
+
+
+def level(out):
+    if any(p.status == "conflict" for p in out.parts):
+        return "conflict"
+    return "review" if any(p.status == "check" for p in out.parts) else "consistent"
+
+
+# ------------------------------------------------------------------ labels are not claims
+@pytest.mark.parametrize("text", [
+    "In patients hospitalized with gram-negative bacteremia achieving clinical stability before day 7, "
+    "an antibiotic course of 7 days was noninferior to 14 days.",
+    "In patients with gram negative bacteremia, an antibiotic course of 7 days was noninferior to 14 days.",
+])
+def test_gram_negative_is_a_label_not_a_direction(text):
+    assert level(YAHAV.check(text, record=False)) == "consistent"
+
+
+def test_compound_direction_words_are_labels():
+    res = sw.declare(contrast="A minus B").analyze(estimate=0.2, se=1.0)
+    for text in ("Patients with lower-limb fractures were enrolled.", "The higher-dose arm was stopped early.",
+                 "Women with HER2-negative tumours were included."):
+        assert not any(p.rule == "direction" for p in res.check(text, record=False).parts), text
+
+
+def test_a_real_direction_word_is_still_read():
+    res = sw.declare(contrast="A minus B").analyze(estimate=0.2, se=1.0)
+    assert level(res.check("A significantly lowered the score compared with B.", record=False)) == "conflict"
+
+
+# ------------------------------------------------------------------ negated non-inferiority claims
+@pytest.mark.parametrize("res,text", [
+    (ALACART, "Among patients with T1-T3 rectal tumors, noninferiority of laparoscopic surgery compared with "
+              "open surgery for successful resection was not established."),
+    (ACOSOG, "Among patients with stage II or III rectal cancer, the use of laparoscopic resection compared with "
+             "open resection failed to meet the criterion for noninferiority for pathologic outcomes."),
+    (ACOSOG, "Two recent randomized clinical trials failed to show that laparoscopy was noninferior to open "
+             "surgery in a composite score of immediate oncologic outcomes."),
+    (ACOSOG, "Laparoscopic resection was not shown to be noninferior to open resection."),
+])
+def test_correct_negated_claims_are_consistent(res, text):
+    out = res.check(text, record=False)
+    assert ("noninferiority", "consistent") in rules(out), out.parts
+    assert level(out) != "conflict"
+
+
+def test_a_false_negated_claim_is_a_conflict():
+    out = YAHAV.check("A 7-day course was not shown to be noninferior to a 14-day course.", record=False)
+    assert ("noninferiority", "conflict") in rules(out)
+
+
+# ------------------------------------------------------------------ superior / inferior
+def test_inferior_is_a_conflict_when_the_result_is_inconclusive():
+    # the misreading counted by Acuna et al. (JAMA Surg 2018) in 20 of 71 citing articles
+    out = ACOSOG.check("Laparoscopic resection was inferior to open resection.", record=False)
+    assert ("superior-inferior", "conflict") in rules(out)
+
+
+def test_inferior_goes_to_review_when_worse_but_within_the_margin():
+    out = ALACART.check("Laparoscopic surgery was inferior to open surgery.", record=False)
+    assert ("superior-inferior", "check") in rules(out)
+
+
+def test_superior_needs_a_difference_in_that_direction():
+    aristotle = sw.declare(units="log hazard ratio", better="lower", outcome="stroke or systemic embolism",
+                           contrast="apixaban minus warfarin", ni_margin=math.log(1.38),
+                           ni_margin_source="protocol").analyze(ci=(0.66, 0.95), ratio=True)
+    assert ("superior-inferior", "consistent") in rules(
+        aristotle.check("Apixaban was superior to warfarin in preventing stroke.", record=False))
+    assert ("superior-inferior", "conflict") in rules(
+        aristotle.check("Warfarin was superior to apixaban in preventing stroke.", record=False))
+    assert ("superior-inferior", "conflict") in rules(
+        BALANCE.check("Seven days of treatment was superior to 14 days.", record=False))
+
+
+def test_superior_without_a_contrast_or_with_hedges_goes_to_review():
+    bare = sw.declare().analyze(estimate=3, se=1)
+    assert ("superior-inferior", "check") in rules(bare.check("The new drug was superior to placebo.", record=False))
+    assert ("superior-inferior", "check") in rules(
+        ACOSOG.check("Open resection may be superior to laparoscopic resection.", record=False))
+
+
+# ------------------------------------------------------------------ group names with numbers
+def test_numbered_groups_are_matched():
+    arms = contrast_arms("7-day treatment minus 14-day treatment")
+    assert arm_in("treatment for 7 days", arms) == FIRST
+    assert arm_in("treatment for fourteen days", arms) == SECOND
+    out = BALANCE.check("Among hospitalized patients with bloodstream infection, antibiotic treatment for 7 days "
+                        "was noninferior to treatment for 14 days.", record=False)
+    assert level(out) == "consistent", out.parts
+
+
+def test_word_forms_of_a_group_name_are_matched():
+    arms = contrast_arms("laparoscopic resection minus open resection")
+    assert arm_in("laparoscopy", arms) == FIRST
+    assert arm_in("open surgery", arms) == SECOND
+
+
+# ------------------------------------------------------------------ other phrasing
+def test_the_population_is_not_another_outcome():
+    out = BALANCE.check("Among hospitalized patients with bloodstream infection, mortality did not differ.",
+                        record=False)
+    assert not any(p.rule == "other-outcome" for p in out.parts)
+
+
+def test_important_to_realize_is_not_an_importance_claim():
+    out = ACOSOG.check("However, it is important to realize that failure to show non-inferiority cannot be used "
+                       "to imply inferiority.", record=False)
+    assert not any(p.rule == "importance" for p in out.parts)
+
+
+def test_the_margin_restated_is_consistent():
+    appac = plan("antibiotic therapy minus appendectomy", margin=24.0).analyze(
+        estimate=-27.0, se=one_sided_se(-27.0, -31.6))
+    out = appac.check("Given the prespecified noninferiority margin of 24%, we were unable to demonstrate "
+                      "noninferiority of antibiotic treatment relative to surgery.", record=False)
+    assert level(out) == "consistent", out.parts
+    out = appac.check("The noninferiority margin of 15% was not met.", record=False)
+    assert ("percentage", "check") in rules(out)

@@ -1,0 +1,39 @@
+# Published non-inferiority trials (0.7.0 → 0.7.1)
+
+An exploratory check of the rule checker on wording from real non-inferiority trial reports.
+It is small, chosen by one person working with an AI system, and its ground truth is mechanical:
+the CONSORT reading of each published interval against its pre-specified margin. It tests
+whether statwarrant reads the sentences correctly, not whether that rule is right.
+
+* `trials.py`: 10 trials (PREVENT CLOT, BALANCE, CODA, APPAC, AcT, Yahav 2019, ROCKET AF,
+  ORIGINAL, ACOSOG Z6051, ALaCaRT) and 22 sentences: each trial's own conclusion (or a
+  published summary where the abstract was not accessible), one published misreading type
+  (Acuna et al., JAMA Surg 2018: 20 of 71 citing articles called laparoscopic surgery
+  "inferior" after these two inconclusive trials), and constructed false claims.
+  **Development data**: the 0.7.1 fixes were written after seeing these failures.
+* `heldout.py`: written before it was first run, with trials and sentences not used for the
+  fixes (TRACE-2, ARISTOTLE, CAP-IT dose and duration, ATTEST-2, and two published sentences
+  about ACOSOG Z6051 quoted by Acuna et al.). After the first run on the 0.7.1 code, three
+  further fixes were made from its failures ("important to realize", "failed to show that ... was
+  noninferior", "laparoscopy" vs "laparoscopic"), so only the first 0.7.1 run counts as held-out.
+
+Statistical decisions: statwarrant's non-inferiority decision matched the published one in 10 of
+10 trials; non-inferiority p-values matched the published ones where reported (0.42 vs 0.41,
+0.38 vs 0.38, <0.001), except APPAC (0.86 vs 0.89), whose standard error was reconstructed
+from a one-sided bound.
+
+| Sentences | Version | Correct: consistent / review / conflict | False: conflict / review |
+|---|---|---|---|
+| Development (10 + 11 + 1 other-outcome) | 0.7.0 | 5 / 3 / **2** | 6 / **5** |
+| Development | 0.7.1 | 10 / 0 / 0 | 11 / 0 |
+| Held-out (7 correct, 4 false) | 0.7.0 | 1 / 5 / **1** | 2 / **2** |
+| Held-out, first 0.7.1 run | 0.7.1 | 2 / 4 / **1** | 3 / **1** |
+| Held-out after three more fixes (now development) | 0.7.1 | 3 / 4 / 0 | 3 / 1 |
+
+The held-out row is the honest estimate: on 11 new sentences, 0.7.1 caught 3 of 4 false
+claims (0.7.0: 2 of 4) and gave one false conflict on 7 correct sentences (as did 0.7.0),
+fixed afterwards. The remaining miss, "The lower dose was inferior to the higher dose", names
+the groups by words ("lower dose") that the declared contrast ("35 to 50 mg/kg per day minus 70
+to 90 mg/kg per day") does not contain, so it goes to review. Four correct sentences still go to
+review, mostly for parts about other outcomes ("caused less bleeding") or for doses written as
+numbers. Run `python trials.py` and `python heldout.py out.json` to reproduce.
