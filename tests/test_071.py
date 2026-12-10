@@ -311,3 +311,11 @@ def test_group_name_words_do_not_bind_another_outcome():
                    contrast="3-day treatment minus 7-day treatment", alpha=0.10, ni_margin=8, ni_margin_source="x")
     r = p.analyze(estimate=0.1, se=(3.9 - 0.1) / 1.6448536)
     assert _parts(r, "3-day treatment was noninferior to 7-day treatment for all-cause mortality.")["noninferiority"] == "check"
+
+
+# Found by the second binding pilot (pilot2.py); development data from then on.
+def test_met_the_criterion_for_noninferiority_is_a_claim():
+    assert _level(ACOSOG, "Laparoscopic resection met the criterion for noninferiority compared with open resection.") == "conflict"
+    r = _ni("rifapentine without moxifloxacin minus control", (1.2, 7.7))
+    assert _level(r, "Rifapentine without moxifloxacin met the criterion for noninferiority compared with control.") == "conflict"
+    assert _parts(_dose((-2, 5)), "P<0.001 for noninferiority.").get("noninferiority") == "consistent"

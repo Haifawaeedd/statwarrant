@@ -25,6 +25,12 @@ Regression tests: `tests/test_071.py`; data: `evaluation/published_trials/`.
   "glucose-lowering") or before a noun such as "bacteremia", "tumours" or "cultures" is read as a
   label. A real claim written that way ("a lower-than-expected rate") is no longer read as a
   direction.
+* **Outcome binding is by shared words.** A comparison claim that names an outcome ("for X", "with
+  respect to X", "in terms of X") is judged only if X shares a word with the declared outcome and,
+  when both give one, the same time point. Synonyms are not known: "pathologic outcomes" for
+  "successful resection" goes to review. A claim that names no outcome is read as being about the
+  declared one.
+* **"Proved"** is always flagged ("statistics does not prove"), also in "A proved noninferior to B".
 * **Numeric group labels** need the number and its unit: "35 mg/kg" matches "35 mg/kg" but not
   "35 mg" or "35 days" (those go to review). Units outside a fixed list (mg, mg/kg, mcg, g, kg, ml,
   IU, units, %, days, weeks, months, years, hours, minutes, doses, cycles, sessions, fractions,

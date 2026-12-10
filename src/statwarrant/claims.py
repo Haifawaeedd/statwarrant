@@ -1852,6 +1852,9 @@ _NI_TEST_AFTER = re.compile(r"\s*(?:tests?|testing|analys[ie]s|margins?|hypothes
 def _ni_test_mention(h: "_Hit", original: str) -> bool:
     """'P<0.001 for noninferiority', 'the noninferiority test': the test named, not a claim."""
     before, after = _ni_clause(original, h.start, h.end)
+    # "met the criterion for noninferiority" is a claim that the test succeeded, not its name (0.7.1)
+    if re.search(r"\b(?:criteri(?:on|a)|threshold|requirements?|standard|conditions?)\s+for\s*$", before):
+        return False
     return bool(re.search(r"\bfor\s*$", before) or _NI_TEST_AFTER.match(after))
 
 

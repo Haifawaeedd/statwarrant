@@ -41,6 +41,19 @@ false conflicts on 2 of 10 correct conclusions and missed 5 of 11 false claims. 
   the same unit. "35 days was noninferior to 70 days" against the contrast "35 mg/kg minus 70
   mg/kg" goes to review; before this fix the pre-release 0.7.1 judged it consistent. No result in
   the evaluations changed.
+* **Bind before judging** (after an independent audit of the release candidate, and two binding
+  pilots in `evaluation/binding_pilot/`): a comparison claim is judged only when it names the
+  declared groups and outcome. A range is one group label ("35 mg/kg per day" is not the group "35
+  to 50 mg/kg per day"); "per day" is part of the unit; a claim that names another outcome ("... for
+  mortality"), another time point of the declared outcome ("death at 180 days" for "at 90 days"),
+  or a specific outcome against a generic declared one ("primary composite outcome") goes to
+  review. "Compared with B, A was noninferior" is read with A as the subject (the pre-release 0.7.1
+  read B). "A met the criterion for noninferiority" is a claim, not the test's name (wrong since
+  0.7.0). "All-cause" no longer triggers the generalization rule; a range that names a group is not
+  an interval. On the second pilot's only run before its fixes, no sentence about another outcome,
+  time point, unit or margin was judged consistent (0.7.0: 36 of 109).
+  Cost: correct conclusions that name the outcome in other words ("pathologic outcomes" for
+  "successful resection", "adverse events" for "primary composite outcome") go to review.
 
 ## 0.7.0
 
