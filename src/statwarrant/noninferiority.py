@@ -152,6 +152,64 @@ _NUMBER_WORDS = {w: str(i) for i, w in enumerate(
 _NUMBER_WORDS.update({"thirty": "30", "sixty": "60", "ninety": "90"})
 
 
+# A number in a group's name is a label only together with its unit: "35 mg/kg" is not "35 days".
+_UNIT = (r"(?:mg/kg(?:/d(?:ay)?)?|mg/m2|mg|mcg|µg|g|kg|ml|iu|units?|%|percent|days?|weeks?|months?|years?|"
+         r"hours?|h|minutes?|min|doses?|cycles?|sessions?|fractions?|visits?|times?)")
+_NUMERIC_LABEL = re.compile(
+    r"(?<![\d.])(\d+(?:\.\d+)?)(?:\s*(?:to|-|–|or|and)\s*(\d+(?:\.\d+)?))?(?:\s*-?\s*(" + _UNIT + r"))?(?![a-z0-9/])",
+    re.IGNORECASE)
+_NUMBER_WORD_RE = re.compile(r"\b(" + "|".join(sorted(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+    "seventeen eighteen nineteen twenty thirty sixty ninety".split(), key=len, reverse=True)) + r")\b", re.IGNORECASE)
+
+
+def _unit(u: Optional[str]) -> str:
+    if not u:
+        return ""
+    u = u.lower().replace("µg", "mcg")
+    u = {"h": "hour", "min": "minute", "percent": "%", "mg/kg/d": "mg/kg/day"}.get(u, u)
+    if "/" not in u and len(u) > 3 and u.endswith("s"):
+        u = u[:-1]                       # days -> day, doses -> dose, units -> unit
+    return u
+
+
+def _digits(text: str) -> str:
+    """Number words as digits, keeping positions roughly ("seven days" -> "7 days")."""
+    return _NUMBER_WORD_RE.sub(lambda m: _NUMBER_WORDS[m.group(1).lower()], text)
+
+
+def numeric_labels(text: str) -> set:
+    """(number, unit) pairs written in ``text``; a range shares its unit ("35 to 50 mg/kg")."""
+    out = set()
+    for m in _NUMERIC_LABEL.finditer(_digits(text or "")):
+        u = _unit(m.group(3))
+        out.add((float(m.group(1)), u))
+        if m.group(2):
+            out.add((float(m.group(2)), u))
+    return out
+
+
+def unit_mismatch(text: str, arms: Optional[Tuple[str, str]]) -> Optional[tuple]:
+    """A (number, unit) in ``text`` whose number belongs to a group's label but whose unit does not
+    ("35 days" when the groups are "35 mg/kg" and "70 mg/kg"), or None."""
+    if not arms:
+        return None
+    labels = numeric_labels(arms[0]) | numeric_labels(arms[1])
+    numbers = {n for n, _ in labels}
+    for n, u in sorted(numeric_labels(text)):
+        if n in numbers and u and (n, u) not in labels:
+            return n, u
+    return None
+
+
+def numeric_label_at(text: str, start: int) -> Optional[tuple]:
+    """The (number, unit) pair of the number that starts at ``start``, or None."""
+    m = _NUMERIC_LABEL.match(text, start)
+    if not m:
+        return None
+    return float(m.group(1)), _unit(m.group(3))
+
+
 def _words(text: str) -> list:
     """Lower-case words, number words as digits ("seven days" -> "7", "days")."""
     return [_NUMBER_WORDS.get(w, w) for w in re.findall(r"[a-z0-9][a-z0-9-]*", text.lower())]
@@ -160,12 +218,15 @@ def _words(text: str) -> list:
 def _tokens(name: str, stop: Optional[set] = None) -> set:
     stop = _NAME_STOP if stop is None else stop
     words = _words(name)
-    # numbers are kept: "7-day" and "14-day" groups differ only by them (0.7.1)
-    out = {w for w in words if (w not in stop and len(w) > 1) or w.isdigit()}
-    # hyphenated names also match their parts ("low-molecular-weight heparin", "7-day")
+    # numbers are not words here: they are matched with their unit by numeric_labels (0.7.1)
+    out = {w for w in words if w not in stop and len(w) > 1 and not w.isdigit()}
+    # hyphenated names also match their parts ("low-molecular-weight heparin")
     for w in list(out):
         if "-" in w:
-            out.update(p for p in w.split("-") if p and ((p not in stop and len(p) > 2) or p.isdigit()))
+            parts = [p for p in w.split("-") if p]
+            if any(p.isdigit() for p in parts):
+                out.discard(w)          # "7-day": a numeric label, not a word
+            out.update(p for p in parts if p not in stop and len(p) > 2 and not p.isdigit())
     return out
 
 
@@ -208,6 +269,16 @@ def arm_in(text: str, arms: Optional[Tuple[str, str]]) -> Optional[str]:
     words |= {p for w in list(words) if "-" in w for p in w.split("-")}
     in_a = _matches(a, words)
     in_b = _matches(b, words)
+    # numeric labels: the number and its unit together ("35 mg/kg", "7 days")
+    la_, lb_ = numeric_labels(arms[0]), numeric_labels(arms[1])
+    na, nb = la_ - lb_, lb_ - la_
+    if na or nb:
+        said = numeric_labels(text)
+        # a group's number with another unit ("35 days" for "35 mg/kg") names neither group
+        if unit_mismatch(text, arms):
+            return None
+        in_a = in_a or bool(said & na)
+        in_b = in_b or bool(said & nb)
     if in_a and not in_b:
         return FIRST
     if in_b and not in_a:

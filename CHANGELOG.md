@@ -34,7 +34,13 @@ false conflicts on 2 of 10 correct conclusions and missed 5 of 11 false claims. 
   is tied to the contrast, also for hyphenated outcomes and outcomes written without their time
   point ("disease-free survival" for "disease-free survival at 4.5 years"). A third held-out set,
   committed after these fixes and run once (four trials, 20 sentences): 10 of 10 wrong readings
-  flagged (0.7.0: 2 of 10), no false conflicts (0.7.0: 1). Tests: `tests/test_071.py`.
+  flagged (0.7.0: 2 of 10), no false conflicts (0.7.0: 1), 6 of 10 correct sentences sent to
+  review. Tests: `tests/test_071.py`.
+* **Numeric group labels are matched with their unit.** A number in a group's name ("35 mg/kg",
+  "7 days", "seven days", "35 to 50 mg/kg per day") names that group only when the sentence writes
+  the same unit. "35 days was noninferior to 70 days" against the contrast "35 mg/kg minus 70
+  mg/kg" goes to review; before this fix the pre-release 0.7.1 judged it consistent. No result in
+  the evaluations changed.
 
 ## 0.7.0
 

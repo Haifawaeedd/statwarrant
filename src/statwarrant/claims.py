@@ -34,7 +34,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Dict, List, Optional, Tuple
 
 from ._core import Evidence, level_text, sesoi_bound_direction
-from .noninferiority import FIRST, SECOND, arm_in, contrast_arms
+from .noninferiority import FIRST, SECOND, arm_in, contrast_arms, numeric_label_at, numeric_labels, unit_mismatch
 
 CONSISTENT = "consistent"
 CHECK = "check"
@@ -1214,9 +1214,12 @@ def _descriptive_count(original: str, start: int, end: int, ctx: "Context") -> b
     num = original[start:end]
     # "7 days was noninferior to 14 days", contrast "7-day treatment minus 14-day treatment":
     # a group's name, not a result (0.7.1)
-    if (ctx.contrast and re.search(r"(?<![\d.])" + re.escape(num) + r"(?![\d.])", ctx.contrast.lower())
-            and _LABEL_UNIT.match(original, end)):
-        return True
+    # The number counts as a label only with the same unit as in the contrast ("35 days" is not
+    # the group "35 mg/kg").
+    if ctx.contrast:
+        here = numeric_label_at(original, start)
+        if here and here[1] and here in numeric_labels(ctx.contrast):
+            return True
     # "before day 7", "at week 12": a time point
     if re.search(r"\b(?:day|week|month|year|cycle|visit|hour)\s*$", original[:start]):
         return True
@@ -1897,6 +1900,11 @@ def _judge_noninferiority(h: "_Hit", original: str, ctx: Context) -> Tuple[str, 
     names = _ni_names(ctx)
     if _ni_test_mention(h, original):
         return CONSISTENT, "Names the non-inferiority test; any claim or p-value about it is judged separately."
+    _mm = unit_mismatch(original, contrast_arms(ctx.contrast) if ctx.contrast else None)
+    if _mm:
+        return CHECK, (f"The sentence writes {_mm[0]:g} {_mm[1]}, but in the declared contrast ({ctx.contrast}) "
+                       f"{_mm[0]:g} has another unit, so the groups it names are not the declared ones. "
+                       "Not judged; check which comparison the sentence is about.")
     before, after = _ni_clause(original, h.start, h.end)
     before, after = _mask_arm_negations(before, ctx), _mask_arm_negations(after, ctx)
     own = h.phrase.lower()
@@ -1948,6 +1956,11 @@ def _judge_relative(h: "_Hit", original: str, ctx: Context) -> Tuple[str, str]:
     ev = ctx.evidence
     z = ctx.ci_text()
     word = "superior" if "superior" in h.phrase.lower() else "inferior"
+    _mm = unit_mismatch(original, contrast_arms(ctx.contrast) if ctx.contrast else None)
+    if _mm:
+        return CHECK, (f"The sentence writes {_mm[0]:g} {_mm[1]}, but in the declared contrast ({ctx.contrast}) "
+                       f"{_mm[0]:g} has another unit, so the groups it names are not the declared ones. "
+                       "Not judged; check which comparison the sentence is about.")
     if not arms:
         return CHECK, (f"'{word}' compares two groups, but no contrast 'A minus B' was declared, so the groups "
                        "could not be matched.")

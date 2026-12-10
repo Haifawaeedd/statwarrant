@@ -64,9 +64,15 @@ direction word next to a dose ("150 mg twice daily was superior"); a reviewer th
 flagged part, not the whole sentence. Results: `heldout2_results_0.7.0.json`,
 `heldout2_results_0.7.1.json`.
 
-## Third held-out set (committed before its only run, after all fixes)
+## Third held-out set
 
-`heldout3.py` was committed (a5b3065) after the last code change and before it was run once:
+A reserved test set: four published trials, with wrong claims constructed for testing.
+`heldout3.py`, with its expected labels, was committed (a5b3065) after the code it was first run
+on and before any of its results were committed (dea03cf adds only results and documentation;
+see `git diff a5b3065 dea03cf`). That the first local run came after a5b3065 is the account of
+whoever ran it; git does not record runs.
+
+Contents:
 four further trials and five comparisons (NOBLE, PARTNER 3, REMoxTB with two regimens, EXCEL),
 20 sentences, 10 correct readings (authors' conclusions and results, ACC summaries, some
 constructed) and 10 wrong ones (constructed). NOBLE and REMoxTB failed non-inferiority; in
@@ -75,7 +81,8 @@ REMoxTB one regimen was worse by more than the margin.
 | Version | Correct: consistent / review / conflict | Wrong: conflict / review / consistent |
 |---|---|---|
 | 0.7.0 | 2 / 7 / **1** | 2 / 8 / 0 |
-| 0.7.1 | 4 / 6 / 0 | **10** / 0 / 0 |
+| 0.7.1 at commit 614f9d5..a9dc1e6 code (results in dea03cf) | 4 / 6 / 0 | **10** / 0 / 0 |
+| 0.7.1 after the numeric-label fix below | 4 / 6 / 0 | **10** / 0 / 0 (no sentence changed) |
 
 This is the result to quote for 0.7.1: on trials not used in development, every wrong reading
 was flagged and no correct one was, though 6 of 10 correct sentences still need a person to
@@ -85,6 +92,16 @@ inferior" where the difference is beyond zero but not beyond the margin, a popul
 as a subgroup ("among low-risk patients"), and "these regimens" when the two regimens' results
 differ. Results: `heldout3_results_0.7.0.json`, `heldout3_results_0.7.1.json`.
 
-Margins of POET (10 percentage points) and RE-LY (relative risk 1.46) were taken from the trial
-reports as known to the authors of this check, not re-read from the source for this evaluation;
-all other numbers are from the published abstracts or ACC summaries.
+The margins of POET (10 percentage points) and RE-LY (relative risk 1.46), first entered from
+memory, were since checked against the original papers. All other numbers are from the published
+abstracts or ACC summaries.
+
+## Numeric group labels (fixed before the 0.7.1 release)
+
+A review of the release found that 0.7.1 matched group names by their numbers alone: with the
+contrast "35 mg/kg minus 70 mg/kg", the sentence "35 days was noninferior to 70 days." was judged
+consistent, with an explanation about doses (0.7.0 sent it to review). A number in a group's name
+is now a label only together with its unit; a group's number written with another unit makes the
+non-inferiority or superior/inferior part go to review, and the number is flagged as unverified.
+Tests: `tests/test_071.py`. None of the 64 sentences of the four sets changed its result, and the
+MedLitSpin and outside-benchmark results are unchanged (`heldout3_results_0.7.1_after_unit_fix.json`).

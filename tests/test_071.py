@@ -187,3 +187,44 @@ def test_verb_comparison_with_hyphenated_outcome_and_time_qualifier():
     assert _level(r, "Minimally invasive surgery reduced disease-free survival compared with open surgery.") == "consistent"
     assert _level(r, "Open surgery improved disease-free survival compared with minimally invasive surgery.") == "consistent"
     assert _level(r, "Disease-free survival was lower with minimally invasive surgery than with open surgery.") == "consistent"
+
+
+# Numeric group labels are matched with their unit (reported before the 0.7.1 release).
+def _dose(ci):
+    import statwarrant as sw
+    p = sw.declare(units="percentage points", better="lower", outcome="treatment failure",
+                   contrast="35 mg/kg minus 70 mg/kg", alpha=0.05, ni_margin=10, ni_margin_source="prespecified")
+    return p.analyze(ci=ci)
+
+
+def _parts(res, text):
+    return dict((p.rule, p.status) for p in res.check(text, record=False).parts)
+
+
+def test_numeric_label_with_the_declared_unit_is_matched():
+    from statwarrant.noninferiority import arm_in, FIRST, SECOND
+    arms = ("35 mg/kg", "70 mg/kg")
+    assert arm_in("35 mg/kg was noninferior", arms) == FIRST
+    assert arm_in("the 70 mg/kg dose", arms) == SECOND
+    assert _parts(_dose((-2, 5)), "35 mg/kg was noninferior to 70 mg/kg.") == {"noninferiority": "consistent"}
+    assert _parts(_dose((-2, 12)), "35 mg/kg was noninferior to 70 mg/kg.")["noninferiority"] == "conflict"
+
+
+def test_numeric_label_with_another_unit_goes_to_review():
+    from statwarrant.noninferiority import arm_in
+    arms = ("35 mg/kg", "70 mg/kg")
+    for text in ("35 days was noninferior to 70 days.", "35 mg was noninferior to 70 mg."):
+        assert arm_in(text, arms) is None
+        for ci in ((-2, 5), (-2, 12)):
+            parts = _parts(_dose(ci), text)
+            assert parts["noninferiority"] == "check"
+            assert parts.get("unverified-number") == "check"
+    r = _dose((-2, 5))
+    assert _parts(r, "35 days was superior to 70 days.")["superior-inferior"] == "check"
+
+
+def test_numeric_labels_ranges_and_number_words():
+    from statwarrant.noninferiority import numeric_labels, arm_in, FIRST
+    assert numeric_labels("35 to 50 mg/kg per day") == {(35.0, "mg/kg"), (50.0, "mg/kg")}
+    assert numeric_labels("seven days") == {(7.0, "day")} == numeric_labels("7-day treatment")
+    assert arm_in("Seven days of treatment was noninferior", ("7-day treatment", "14-day treatment")) == FIRST

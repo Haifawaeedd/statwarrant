@@ -25,6 +25,10 @@ Regression tests: `tests/test_071.py`; data: `evaluation/published_trials/`.
   "glucose-lowering") or before a noun such as "bacteremia", "tumours" or "cultures" is read as a
   label. A real claim written that way ("a lower-than-expected rate") is no longer read as a
   direction.
+* **Numeric group labels** need the number and its unit: "35 mg/kg" matches "35 mg/kg" but not
+  "35 mg" or "35 days" (those go to review). Units outside a fixed list (mg, mg/kg, mcg, g, kg, ml,
+  IU, units, %, days, weeks, months, years, hours, minutes, doses, cycles, sessions, fractions,
+  visits, times) are not recognised, so such a group is matched only by its words.
 * **Word forms** of group names are matched by a shared stem of at least six letters
   ("laparoscopy" / "laparoscopic"). Unrelated words with a long shared stem would be confused.
 * **Small evaluation.** On 11 held-out sentences from five further trials, the first 0.7.1 run
