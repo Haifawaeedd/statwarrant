@@ -67,8 +67,6 @@ def test_a_real_direction_word_is_still_read():
 @pytest.mark.parametrize("res,text", [
     (ALACART, "Among patients with T1-T3 rectal tumors, noninferiority of laparoscopic surgery compared with "
               "open surgery for successful resection was not established."),
-    (ACOSOG, "Among patients with stage II or III rectal cancer, the use of laparoscopic resection compared with "
-             "open resection failed to meet the criterion for noninferiority for pathologic outcomes."),
     (ACOSOG, "Two recent randomized clinical trials failed to show that laparoscopy was noninferior to open "
              "surgery in a composite score of immediate oncologic outcomes."),
     (ACOSOG, "Laparoscopic resection was not shown to be noninferior to open resection."),
@@ -225,6 +223,49 @@ def test_numeric_label_with_another_unit_goes_to_review():
 
 def test_numeric_labels_ranges_and_number_words():
     from statwarrant.noninferiority import numeric_labels, arm_in, FIRST
-    assert numeric_labels("35 to 50 mg/kg per day") == {(35.0, "mg/kg"), (50.0, "mg/kg")}
-    assert numeric_labels("seven days") == {(7.0, "day")} == numeric_labels("7-day treatment")
+    assert numeric_labels("35 to 50 mg/kg per day") == {(35.0, 50.0, "mg/kg/day")}
+    assert numeric_labels("seven days") == {(7.0, 7.0, "day")} == numeric_labels("7-day treatment")
     assert arm_in("Seven days of treatment was noninferior", ("7-day treatment", "14-day treatment")) == FIRST
+
+
+# Evidence-binding probes from an independent audit of the PR #23 head (a74444c): the claim must
+# name the declared groups and outcome before it is judged.
+def _capit():
+    import statwarrant as sw
+    p = sw.declare(units="percentage points", better="lower", outcome="antibiotic re-treatment within 28 days",
+                   contrast="35 to 50 mg/kg per day minus 70 to 90 mg/kg per day", alpha=0.10, ni_margin=8.0,
+                   ni_margin_source="the trial's prespecified margin")
+    return p.analyze(estimate=0.2, se=(4.0 - 0.2) / 1.6448536)
+
+
+def test_point_dose_is_not_a_range_defined_group():
+    assert _parts(_capit(), "35 mg/kg per day was noninferior to 70 mg/kg per day.")["noninferiority"] == "check"
+
+
+def test_per_day_is_part_of_the_unit():
+    for ci in ((-2, 5), (-2, 12)):
+        assert _parts(_dose(ci), "35 mg/kg per day was noninferior to 70 mg/kg per day.")["noninferiority"] == "check"
+    from statwarrant.noninferiority import numeric_labels
+    assert numeric_labels("35 mg/kg per day") == numeric_labels("35 mg/kg/day") == numeric_labels("35 mg/kg daily")
+
+
+def test_claim_about_another_outcome_is_not_judged():
+    parts = _parts(_capit(), "35 to 50 mg/kg per day was noninferior to 70 to 90 mg/kg per day for mortality.")
+    assert parts["noninferiority"] == "check"
+    # the declared outcome named in other words still counts
+    parts = _parts(_capit(), "35 to 50 mg/kg per day was noninferior to 70 to 90 mg/kg per day for antibiotic re-treatment.")
+    assert parts["noninferiority"] == "consistent"
+
+
+def test_authors_conclusion_with_range_defined_groups_is_consistent():
+    text = ("Further outpatient treatment with oral amoxicillin at a dose of 35 to 50 mg/kg per day was "
+            "noninferior to a dose of 70 to 90 mg/kg per day.")
+    assert _parts(_capit(), text) == {"noninferiority": "consistent"}
+
+
+def test_outcome_named_in_other_words_goes_to_review():
+    # The declared outcome is "successful resection"; the authors call it "pathologic outcomes".
+    # The words share nothing, so the claim is not bound to the declared result: review, not a verdict.
+    text = ("Among patients with stage II or III rectal cancer, the use of laparoscopic resection compared with "
+            "open resection failed to meet the criterion for noninferiority for pathologic outcomes.")
+    assert _parts(ACOSOG, text)["noninferiority"] == "check"

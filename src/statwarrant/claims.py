@@ -34,7 +34,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Dict, List, Optional, Tuple
 
 from ._core import Evidence, level_text, sesoi_bound_direction
-from .noninferiority import FIRST, SECOND, arm_in, contrast_arms, numeric_label_at, numeric_labels, unit_mismatch
+from .noninferiority import FIRST, SECOND, _same_word, arm_in, contrast_arms, label_text, numeric_label_at, numeric_labels, unit_mismatch
 
 CONSISTENT = "consistent"
 CHECK = "check"
@@ -927,6 +927,9 @@ def _scan(sentence: str, ctx: Context):
         for m in list(pat.finditer(text)):
             if name == "percentage" and _DESCRIPTIVE_SHARE.search(original[:m.start()]):
                 continue  # "421 patients (27.0%)": a group's share, not an effect; left unchecked
+            if name == "range" and _group_label_range(original, m.start(), m.end(), ctx):
+                blank(m.start(), m.end())  # "a dose of 35 to 50 mg/kg per day": a group's name (0.7.1)
+                continue
             if name != "_skip":
                 # context: the words before the match and inside it, up to its first number
                 first = min((m.start(i) for i in range(1, (m.lastindex or 0) + 1) if m.group(i) is not None),
@@ -1186,6 +1189,19 @@ _ATTRIBUTE_NOUNS = re.compile(r"\s+(?:patients?|participants?|cases?|bacteri(?:a
                               r"strains?|isolates?|infections?|samples?|swabs?|screens?|individuals?|women|men)\b")
 
 
+def _group_label_range(original: str, start: int, end: int, ctx: "Context") -> bool:
+    """A range that is the name of a declared group ("35 to 50 mg/kg per day"), not an interval."""
+    if not ctx.contrast:
+        return False
+    labels = numeric_labels(ctx.contrast)
+    span = original[start:end]
+    first = re.search(r"\d", span)
+    if not first:
+        return False
+    here = numeric_label_at(original, start + first.start())
+    return bool(here and here[2] and here[0] != here[1] and here in labels)
+
+
 def _attribute_word(original: str, start: int, end: int) -> bool:
     """A direction word used as part of a name or label, not as a claim (0.7.1).
 
@@ -1218,7 +1234,7 @@ def _descriptive_count(original: str, start: int, end: int, ctx: "Context") -> b
     # the group "35 mg/kg").
     if ctx.contrast:
         here = numeric_label_at(original, start)
-        if here and here[1] and here in numeric_labels(ctx.contrast):
+        if here and here[2] and here in numeric_labels(ctx.contrast):
             return True
     # "before day 7", "at week 12": a time point
     if re.search(r"\b(?:day|week|month|year|cycle|visit|hour)\s*$", original[:start]):
@@ -1688,6 +1704,41 @@ _NI_NEGATION = re.compile(r"\b(?:not|no|never|neither|nor|failed|fail|fails|cann
                           r"|\bwithout\s+(?:\w+\s+){0,2}$")
 _NI_HEDGE = re.compile(r"\b(?:may|might|could|appear(?:s|ed)?|seem(?:s|ed)?|suggest(?:s|ed|ing)?|likely|possibly|"
                        r"probably|potentially|trend)\b")
+_OUTCOME_NAMED = re.compile(
+    r"\b(?:for|with\s+respect\s+to|in\s+terms\s+of|regarding|on|at\s+(?:preventing|reducing|lowering))\s+"
+    r"(?:the\s+)?(?:(?:rates?|risks?|incidence|occurrence)\s+of\s+)?(?P<o>[a-z][a-z\-/]*(?:\s+[a-z][a-z\-/]*){0,6})")
+_OUTCOME_NOT = re.compile(r"^(?:patients?|participants?|people|persons?|women|men|children|adults|infants|those|"
+                          r"subjects|individuals|everyone|all|each|both|either|this|these|that|use|treatment|"
+                          r"the\s+treatment)\b")
+_OUTCOME_STOP = {"the", "of", "at", "within", "by", "after", "rate", "rates", "risk", "incidence", "outcome",
+                 "outcomes", "composite", "end", "point", "endpoint", "day", "days", "week", "weeks", "month",
+                 "months", "year", "years", "and", "or", "a", "an", "in", "to", "with", "per", "any", "cause",
+                 "all", "from", "for", "on", "as", "assessed", "measured", "primary", "secondary", "total"}
+
+
+def _content_words(text: str) -> set:
+    return {w for w in re.findall(r"[a-z][a-z\-]+", text.lower())
+            for w in ([w] + w.split("-")) if w not in _OUTCOME_STOP and len(w) > 2}
+
+
+def _names_other_outcome(after: str, ctx: "Context") -> Optional[str]:
+    """The outcome a comparison claim names after the comparator ("... noninferior to B for
+    mortality"), when it shares no word with the declared outcome (0.7.1). None otherwise."""
+    if not ctx.outcome:
+        return None
+    declared = _content_words(ctx.outcome)
+    if not declared:
+        return None
+    named = [m.group("o") for m in _OUTCOME_NAMED.finditer(after.lower())
+             if not _OUTCOME_NOT.match(m.group("o")) and "primary" not in m.group(0)]
+    if not named:
+        return None
+    said = _content_words(after)
+    if any(_same_word(d, s) for d in declared for s in said):
+        return None
+    return named[0].strip()
+
+
 def _mask_arm_negations(text: str, ctx: "Context") -> str:
     """Blank negation words that are part of a declared group's name (0.7.1).
 
@@ -1902,9 +1953,13 @@ def _judge_noninferiority(h: "_Hit", original: str, ctx: Context) -> Tuple[str, 
         return CONSISTENT, "Names the non-inferiority test; any claim or p-value about it is judged separately."
     _mm = unit_mismatch(original, contrast_arms(ctx.contrast) if ctx.contrast else None)
     if _mm:
-        return CHECK, (f"The sentence writes {_mm[0]:g} {_mm[1]}, but in the declared contrast ({ctx.contrast}) "
-                       f"{_mm[0]:g} has another unit, so the groups it names are not the declared ones. "
+        return CHECK, (f"The sentence writes {label_text(_mm)}, which is not a group of the declared contrast "
+                       f"({ctx.contrast}), so the groups it names are not the declared ones. "
                        "Not judged; check which comparison the sentence is about.")
+    _other = _names_other_outcome(_ni_clause(original, h.start, h.end)[1], ctx)
+    if _other:
+        return CHECK, (f"The claim is about '{_other}', which does not look like the declared outcome "
+                       f"({ctx.outcome}). Not judged against this result; declare that outcome's result to check it.")
     before, after = _ni_clause(original, h.start, h.end)
     before, after = _mask_arm_negations(before, ctx), _mask_arm_negations(after, ctx)
     own = h.phrase.lower()
@@ -1958,9 +2013,13 @@ def _judge_relative(h: "_Hit", original: str, ctx: Context) -> Tuple[str, str]:
     word = "superior" if "superior" in h.phrase.lower() else "inferior"
     _mm = unit_mismatch(original, contrast_arms(ctx.contrast) if ctx.contrast else None)
     if _mm:
-        return CHECK, (f"The sentence writes {_mm[0]:g} {_mm[1]}, but in the declared contrast ({ctx.contrast}) "
-                       f"{_mm[0]:g} has another unit, so the groups it names are not the declared ones. "
+        return CHECK, (f"The sentence writes {label_text(_mm)}, which is not a group of the declared contrast "
+                       f"({ctx.contrast}), so the groups it names are not the declared ones. "
                        "Not judged; check which comparison the sentence is about.")
+    _other = _names_other_outcome(_ni_clause(original, h.start, h.end)[1], ctx)
+    if _other:
+        return CHECK, (f"The claim is about '{_other}', which does not look like the declared outcome "
+                       f"({ctx.outcome}). Not judged against this result; declare that outcome's result to check it.")
     if not arms:
         return CHECK, (f"'{word}' compares two groups, but no contrast 'A minus B' was declared, so the groups "
                        "could not be matched.")

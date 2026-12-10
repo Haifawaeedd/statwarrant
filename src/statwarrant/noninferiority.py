@@ -152,11 +152,13 @@ _NUMBER_WORDS = {w: str(i) for i, w in enumerate(
 _NUMBER_WORDS.update({"thirty": "30", "sixty": "60", "ninety": "90"})
 
 
-# A number in a group's name is a label only together with its unit: "35 mg/kg" is not "35 days".
-_UNIT = (r"(?:mg/kg(?:/d(?:ay)?)?|mg/m2|mg|mcg|µg|g|kg|ml|iu|units?|%|percent|days?|weeks?|months?|years?|"
-         r"hours?|h|minutes?|min|doses?|cycles?|sessions?|fractions?|visits?|times?)")
+# A number in a group's name is a label only together with its unit: "35 mg/kg" is not "35 days",
+# "35 mg/kg per day" is not "35 mg/kg", and "35 mg/kg per day" is not the range "35 to 50 mg/kg per day".
+_UNIT = (r"(?:mg/kg|mg/m2|mg|mcg|µg|g|kg|ml|iu|units?|%|percent|days?|weeks?|months?|years?|"
+         r"hours?|h|minutes?|min|doses?|cycles?|sessions?|fractions?|visits?|times?)"
+         r"(?:\s*(?:/|per)\s*(?:day|d|week|wk|month|dose|kg)\b|\s+(?:daily|weekly))?")
 _NUMERIC_LABEL = re.compile(
-    r"(?<![\d.])(\d+(?:\.\d+)?)(?:\s*(?:to|-|–|or|and)\s*(\d+(?:\.\d+)?))?(?:\s*-?\s*(" + _UNIT + r"))?(?![a-z0-9/])",
+    r"(?<![\d.])(\d+(?:\.\d+)?)(?:\s*(?:to|-|–)\s*(\d+(?:\.\d+)?))?(?:\s*-?\s*(" + _UNIT + r"))?(?![a-z0-9/])",
     re.IGNORECASE)
 _NUMBER_WORD_RE = re.compile(r"\b(" + "|".join(sorted(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
@@ -166,48 +168,60 @@ _NUMBER_WORD_RE = re.compile(r"\b(" + "|".join(sorted(
 def _unit(u: Optional[str]) -> str:
     if not u:
         return ""
-    u = u.lower().replace("µg", "mcg")
-    u = {"h": "hour", "min": "minute", "percent": "%", "mg/kg/d": "mg/kg/day"}.get(u, u)
-    if "/" not in u and len(u) > 3 and u.endswith("s"):
-        u = u[:-1]                       # days -> day, doses -> dose, units -> unit
-    return u
+    u = re.sub(r"\s+", " ", u.lower().replace("µg", "mcg")).strip()
+    u = re.sub(r"\s*(?:/|\bper\b)\s*", "/", u)
+    u = re.sub(r"\s+daily$", "/day", u)
+    u = re.sub(r"\s+weekly$", "/week", u)
+    u = re.sub(r"/d$", "/day", u).replace("/wk", "/week")
+    parts = u.split("/")
+    head = {"h": "hour", "min": "minute", "percent": "%"}.get(parts[0], parts[0])
+    if len(head) > 3 and head.endswith("s"):
+        head = head[:-1]                 # days -> day, doses -> dose, units -> unit
+    return "/".join([head] + parts[1:])
 
 
 def _digits(text: str) -> str:
-    """Number words as digits, keeping positions roughly ("seven days" -> "7 days")."""
+    """Number words as digits ("seven days" -> "7 days")."""
     return _NUMBER_WORD_RE.sub(lambda m: _NUMBER_WORDS[m.group(1).lower()], text)
 
 
+def _label(m) -> tuple:
+    lo = float(m.group(1))
+    hi = float(m.group(2)) if m.group(2) else lo
+    return lo, hi, _unit(m.group(3))
+
+
 def numeric_labels(text: str) -> set:
-    """(number, unit) pairs written in ``text``; a range shares its unit ("35 to 50 mg/kg")."""
-    out = set()
-    for m in _NUMERIC_LABEL.finditer(_digits(text or "")):
-        u = _unit(m.group(3))
-        out.add((float(m.group(1)), u))
-        if m.group(2):
-            out.add((float(m.group(2)), u))
-    return out
+    """(low, high, unit) labels written in ``text``; a range is one label ("35 to 50 mg/kg")."""
+    return {_label(m) for m in _NUMERIC_LABEL.finditer(_digits(text or ""))}
 
 
 def unit_mismatch(text: str, arms: Optional[Tuple[str, str]]) -> Optional[tuple]:
-    """A (number, unit) in ``text`` whose number belongs to a group's label but whose unit does not
-    ("35 days" when the groups are "35 mg/kg" and "70 mg/kg"), or None."""
+    """A number label in ``text`` that reuses a number of a group's label but is not that label
+    ("35 days" or "35 mg/kg per day" for the group "35 mg/kg"; "35 mg/kg per day" for the group
+    "35 to 50 mg/kg per day"), or None. A bare number without a unit is not counted."""
     if not arms:
         return None
     labels = numeric_labels(arms[0]) | numeric_labels(arms[1])
-    numbers = {n for n, _ in labels}
-    for n, u in sorted(numeric_labels(text)):
-        if n in numbers and u and (n, u) not in labels:
-            return n, u
+    numbers = {x for lo, hi, _ in labels for x in (lo, hi)}
+    for lab in sorted(numeric_labels(text)):
+        lo, hi, u = lab
+        if u and (lo in numbers or hi in numbers) and lab not in labels:
+            return lab
     return None
 
 
+def label_text(lab: tuple) -> str:
+    lo, hi, u = lab
+    return (f"{lo:g}" if lo == hi else f"{lo:g} to {hi:g}") + (f" {u}" if u else "")
+
+
 def numeric_label_at(text: str, start: int) -> Optional[tuple]:
-    """The (number, unit) pair of the number that starts at ``start``, or None."""
-    m = _NUMERIC_LABEL.match(text, start)
-    if not m:
-        return None
-    return float(m.group(1)), _unit(m.group(3))
+    """The label covering the number that starts at ``start`` (the whole range for either end)."""
+    for m in _NUMERIC_LABEL.finditer(text):
+        if m.start() <= start < m.end():
+            return _label(m)
+    return None
 
 
 def _words(text: str) -> list:

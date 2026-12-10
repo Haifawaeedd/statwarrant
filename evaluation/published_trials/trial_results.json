@@ -249,14 +249,16 @@
    "kind": "authors",
    "expect": "ok",
    "text": "For the treatment of appendicitis, antibiotics were noninferior to appendectomy on the basis of results of a standard health-status measure.",
-   "level": "consistent",
+   "level": "review",
    "parts": [
     [
      "noninferiority",
-     "consistent"
+     "check"
     ]
    ],
-   "reasons": []
+   "reasons": [
+    "The claim is about 'basis of results of a standard health-status', which does not look like the declared outcome (30-day EQ-5D score). Not judged against this result; declare that outcome's result to check it."
+   ]
   },
   {
    "trial": "CODA",
@@ -443,14 +445,16 @@
    "kind": "authors",
    "expect": "ok",
    "text": "Among patients with stage II or III rectal cancer, the use of laparoscopic resection compared with open resection failed to meet the criterion for noninferiority for pathologic outcomes.",
-   "level": "consistent",
+   "level": "review",
    "parts": [
     [
      "noninferiority",
-     "consistent"
+     "check"
     ]
    ],
-   "reasons": []
+   "reasons": [
+    "The claim is about 'pathologic outcomes', which does not look like the declared outcome (successful resection). Not judged against this result; declare that outcome's result to check it."
+   ]
   },
   {
    "trial": "ACOSOG Z6051",
